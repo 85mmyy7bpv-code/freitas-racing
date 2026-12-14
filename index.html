@@ -3,32 +3,175 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#07111f">
-<meta name="description" content="Freitas Racing — good energy, big goals, and Northern California side-by-side racing.">
-<title>Freitas Racing | Good Vibes. Full Throttle.</title>
+<meta name="theme-color" content="#111311">
+<meta name="description" content="Freitas Racing is a Northern California side-by-side racing program led by Mason Freitas. Follow the driver, the program, and the next chapter.">
+<meta property="og:title" content="Freitas Racing — Built to Progress">
+<meta property="og:description" content="Northern California side-by-side racing. Meet the driver, follow the program, and explore partnership opportunities.">
+<meta property="og:type" content="website">
+<title>Freitas Racing | Built to Progress</title>
 <style>
-:root{--navy:#07111f;--blue:#1268ff;--cyan:#38e6ff;--lime:#c7ff4a;--white:#f7fbff;--muted:#b9c9dc;--line:#294463}
-*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--navy);color:var(--white);font-family:Inter,Arial,Helvetica,sans-serif;line-height:1.65}a{color:inherit;text-decoration:none}.wrap{width:min(1120px,calc(100% - 40px));margin:auto}
-.top{position:sticky;top:0;z-index:10;background:rgba(7,17,31,.94);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}.nav{min-height:74px;display:flex;align-items:center;justify-content:space-between;gap:20px}.brand{font-weight:1000;letter-spacing:.12em;font-size:18px}.brand span{color:var(--lime)}.links{display:flex;gap:20px;flex-wrap:wrap;font-size:11px;font-weight:900;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}.links a:hover{color:var(--cyan)}
-.hero{position:relative;overflow:hidden;padding:110px 0 100px;background:radial-gradient(ellipse at 80% 15%,#174b91 0,transparent 38%),radial-gradient(ellipse at 10% 95%,#174e59 0,transparent 38%),linear-gradient(135deg,#081323,#101e37 55%,#081323)}.hero:before,.hero:after{content:"";position:absolute;border-radius:50%;pointer-events:none}.hero:before{width:300px;height:300px;right:-90px;bottom:-120px;border:35px solid rgba(56,230,255,.12)}.hero:after{width:180px;height:180px;left:-90px;top:40px;border:25px solid rgba(199,255,74,.1)}.hero-inner{position:relative;z-index:1}.eyebrow{font-size:11px;font-weight:1000;letter-spacing:.24em;text-transform:uppercase;color:var(--cyan)}.hero h1{font-size:clamp(54px,10vw,112px);line-height:.88;letter-spacing:-.075em;margin:22px 0;max-width:900px}.hero h1 span{color:var(--lime)}.hero p{max-width:650px;color:#d5e3f4;font-size:18px}
-.actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}.btn{display:inline-flex;align-items:center;justify-content:center;padding:13px 19px;border-radius:999px;border:1px solid #76dfff;background:rgba(9,29,54,.65);font-size:11px;font-weight:1000;letter-spacing:.12em;text-transform:uppercase;transition:transform .2s,box-shadow .2s}.btn.primary{background:var(--lime);color:#10200a;border-color:var(--lime)}.btn:hover{transform:translateY(-3px);box-shadow:0 8px 28px rgba(56,230,255,.22)}
-section{padding:78px 0;border-bottom:1px solid rgba(67,111,155,.25)}.section-head{display:flex;align-items:end;justify-content:space-between;gap:22px;margin-bottom:28px}.section-head h2{font-size:clamp(34px,6vw,62px);letter-spacing:-.06em;line-height:.98;margin:9px 0}.section-head p{max-width:430px;color:var(--muted);margin:0}
-.good-vibes{background:linear-gradient(120deg,#142d4b,#102c35 60%,#172b42);border:1px solid #32617e;border-radius:22px;padding:clamp(24px,5vw,48px);position:relative;overflow:hidden}.good-vibes:after{content:"✦";position:absolute;right:25px;top:-40px;font-size:190px;color:rgba(199,255,74,.08)}.good-vibes h3{position:relative;z-index:1;font-size:clamp(30px,5vw,52px);line-height:1.05;letter-spacing:-.05em;margin:8px 0 14px}.good-vibes p{position:relative;z-index:1;max-width:760px;color:#d2e2f2}.vibe-strip,.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:18px}.vibe-card,.tile{border:1px solid var(--line);border-radius:16px;padding:23px;background:linear-gradient(145deg,#12243b,#0b1728)}.vibe-card .emoji{font-size:30px}.vibe-card h3,.tile h3{margin:10px 0 5px;font-size:20px}.vibe-card p,.tile p{margin:0;color:var(--muted);font-size:14px}.tile small{color:var(--lime);font-weight:1000;letter-spacing:.16em}.backstory{max-width:900px;border-left:4px solid var(--cyan);padding:4px 0 4px 24px}.backstory p{color:#d0ddeb}.pill{display:inline-block;border:1px solid #4a7399;border-radius:999px;padding:6px 12px;color:var(--lime);font-size:10px;font-weight:1000;letter-spacing:.13em;text-transform:uppercase}
-.contact{display:flex;align-items:center;justify-content:space-between;gap:25px;padding:clamp(24px,5vw,42px);border:1px solid #3d6d91;border-radius:20px;background:radial-gradient(ellipse at 100% 0,#174c79,transparent 50%),#101f34}.contact h2{font-size:clamp(34px,6vw,60px);line-height:.95;letter-spacing:-.06em;margin:12px 0}.contact p{color:var(--muted)}.contact-links{display:flex;flex-direction:column;gap:12px;overflow-wrap:anywhere}.contact-links a{color:var(--cyan);font-weight:800}.footer{padding:25px 0;color:#8fa4bc;font-size:11px;letter-spacing:.1em;text-transform:uppercase;display:flex;justify-content:space-between;gap:12px}.spark{color:var(--lime)}
-@media(max-width:760px){.nav{padding:14px 0;align-items:flex-start;flex-direction:column}.links{gap:12px}.hero{padding:78px 0}.section-head{align-items:flex-start;flex-direction:column}.grid,.vibe-strip{grid-template-columns:1fr}.contact{align-items:flex-start;flex-direction:column}section{padding:58px 0}.footer{flex-direction:column}}
-@media(prefers-reduced-motion:no-preference){.hero h1{animation:rise .8s ease both}.btn{animation:fadein .8s ease both}@keyframes rise{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:translateY(0)}}@keyframes fadein{from{opacity:0}to{opacity:1}}}
+:root{color-scheme:dark;--bg:#111311;--panel:#191d19;--panel2:#20251f;--ink:#f4f2e9;--muted:#a9afa4;--line:#343b32;--accent:#d5ff43;--accent2:#a8c82b;--max:1180px}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:90px}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;line-height:1.6;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+a:focus-visible{outline:2px solid var(--accent);outline-offset:5px}
+.wrap{width:min(var(--max),calc(100% - 48px));margin-inline:auto}
+.topbar{position:sticky;top:0;z-index:20;background:rgba(17,19,17,.92);backdrop-filter:blur(16px);border-bottom:1px solid rgba(255,255,255,.08)}
+.nav{min-height:78px;display:flex;align-items:center;justify-content:space-between;gap:28px}
+.brand{display:flex;align-items:center;gap:12px;font-size:13px;font-weight:900;letter-spacing:.17em;text-transform:uppercase;white-space:nowrap}
+.brand-mark{width:34px;height:34px;display:grid;place-items:center;background:var(--accent);color:#11150c;font-size:17px;font-weight:1000;clip-path:polygon(0 0,100% 0,100% 72%,72% 100%,0 100%)}
+.nav-links{display:flex;align-items:center;gap:clamp(14px,2.6vw,32px);font-size:10px;font-weight:800;letter-spacing:.13em;text-transform:uppercase;color:#c4c9bf}
+.nav-links a{transition:color .2s}.nav-links a:hover{color:var(--accent)}
+.nav-cta{border:1px solid var(--line);padding:10px 14px;color:var(--accent);font-size:10px;font-weight:900;letter-spacing:.12em;text-transform:uppercase}
+.hero{position:relative;isolation:isolate;min-height:650px;display:flex;align-items:center;overflow:hidden;border-bottom:1px solid var(--line);background:radial-gradient(ellipse at 77% 45%,rgba(213,255,67,.12),transparent 31%),linear-gradient(115deg,#111311 0%,#191e17 58%,#111311 100%)}
+.hero:before{content:"";position:absolute;z-index:-1;inset:0;background-image:linear-gradient(rgba(255,255,255,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.035) 1px,transparent 1px);background-size:58px 58px;mask-image:linear-gradient(90deg,black,transparent 88%)}
+.hero:after{content:"FR";position:absolute;z-index:-1;right:-.06em;bottom:-.32em;font-size:clamp(300px,53vw,760px);font-weight:1000;line-height:1;letter-spacing:-.12em;color:rgba(255,255,255,.025);pointer-events:none}
+.hero-content{padding:100px 0 112px;max-width:850px}
+.kicker{display:flex;align-items:center;gap:12px;color:var(--accent);font-size:10px;font-weight:900;letter-spacing:.23em;text-transform:uppercase}
+.kicker:before{content:"";width:34px;height:2px;background:var(--accent)}
+.hero h1{margin:27px 0 22px;font-size:clamp(58px,10.3vw,130px);line-height:.83;letter-spacing:-.085em;font-weight:950;text-transform:uppercase}
+.hero h1 span{display:block;color:var(--accent)}
+.hero-copy{max-width:560px;color:#c0c6bb;font-size:clamp(15px,1.6vw,18px);line-height:1.8}
+.hero-actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:34px}
+.button{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 20px;border:1px solid var(--line);font-size:10px;font-weight:900;letter-spacing:.14em;text-transform:uppercase;transition:transform .2s,border-color .2s,background .2s}
+.button:hover{transform:translateY(-2px);border-color:var(--accent)}
+.button.primary{background:var(--accent);border-color:var(--accent);color:#151910}
+.hero-meta{position:absolute;right:max(24px,calc((100vw - var(--max))/2));bottom:36px;display:flex;gap:34px;color:#9ca397;font-size:9px;font-weight:800;letter-spacing:.16em;text-transform:uppercase}
+.hero-meta strong{display:block;color:var(--ink);font-size:13px;letter-spacing:.06em;margin-top:5px}
+.section{padding:105px 0;border-bottom:1px solid var(--line)}
+.section-top{display:flex;justify-content:space-between;align-items:end;gap:36px;margin-bottom:42px}
+.section-index{color:var(--accent);font-size:10px;font-weight:900;letter-spacing:.2em}
+h2{margin:10px 0 0;font-size:clamp(42px,6.3vw,76px);line-height:.92;letter-spacing:-.075em;text-transform:uppercase}
+.section-intro{max-width:430px;margin:0;color:var(--muted);font-size:15px;line-height:1.85}
+.profile-grid{display:grid;grid-template-columns:1fr 1.05fr;gap:16px}
+.profile-visual{min-height:430px;position:relative;overflow:hidden;background:linear-gradient(145deg,#30382a,#171c16 60%,#252c20);border:1px solid #3a4433;display:flex;align-items:end;padding:30px}
+.profile-visual:before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(135deg,transparent 0 22px,rgba(255,255,255,.035) 22px 23px)}
+.profile-visual:after{content:"15";position:absolute;right:-.03em;top:-.22em;font-size:clamp(210px,31vw,390px);font-weight:1000;line-height:1;color:rgba(213,255,67,.13);letter-spacing:-.12em}
+.visual-caption{position:relative;z-index:1}
+.visual-caption span{display:block;color:var(--accent);font-size:10px;font-weight:900;letter-spacing:.2em;text-transform:uppercase}
+.visual-caption strong{display:block;margin-top:8px;font-size:30px;line-height:1;letter-spacing:-.05em;text-transform:uppercase}
+.profile-copy{padding:clamp(24px,4vw,48px);background:var(--panel);border:1px solid var(--line)}
+.profile-copy h3{margin:0 0 18px;font-size:30px;letter-spacing:-.05em;text-transform:uppercase}
+.profile-copy p{color:var(--muted);font-size:14px;line-height:1.9}
+.fact-row{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-top:28px}
+.fact{padding:16px;background:#111511;border:1px solid var(--line)}
+.fact small{display:block;color:var(--accent);font-size:9px;font-weight:900;letter-spacing:.16em;text-transform:uppercase}
+.fact strong{display:block;margin-top:6px;font-size:15px}
+.timeline{display:grid;grid-template-columns:repeat(3,1fr);border:1px solid var(--line)}
+.timeline article{padding:28px;background:var(--panel);min-height:205px}
+.timeline article+article{border-left:1px solid var(--line)}
+.year{color:var(--accent);font-size:11px;font-weight:900;letter-spacing:.18em}
+.timeline h3{margin:18px 0 8px;font-size:24px;letter-spacing:-.05em;text-transform:uppercase}
+.timeline p{margin:0;color:var(--muted);font-size:13px;line-height:1.8}
+.program{display:grid;grid-template-columns:1.1fr .9fr;gap:16px}
+.program-main{padding:clamp(28px,5vw,55px);background:var(--accent);color:#171b12;min-height:330px;display:flex;flex-direction:column;justify-content:space-between}
+.program-main .section-index{color:#394a16}
+.program-main h3{max-width:650px;margin:32px 0 15px;font-size:clamp(40px,6.3vw,76px);line-height:.9;letter-spacing:-.08em;text-transform:uppercase}
+.program-main p{max-width:540px;color:#354027;font-size:14px;line-height:1.8}
+.program-side{padding:32px;background:var(--panel);border:1px solid var(--line);display:flex;flex-direction:column;justify-content:space-between}
+.program-side .label{color:var(--accent);font-size:10px;font-weight:900;letter-spacing:.18em;text-transform:uppercase}
+.program-side strong{display:block;margin:18px 0;font-size:clamp(28px,4vw,43px);line-height:1;letter-spacing:-.06em;text-transform:uppercase}
+.program-side p{color:var(--muted);font-size:13px;line-height:1.8}
+.partner-panel{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.partner-copy,.partner-cta{padding:clamp(28px,4vw,48px);border:1px solid var(--line);background:var(--panel)}
+.partner-copy h3{margin:0 0 15px;font-size:30px;letter-spacing:-.05em;text-transform:uppercase}
+.partner-copy p{margin:0;color:var(--muted);font-size:14px;line-height:1.9}
+.partner-cta{background:linear-gradient(145deg,#252c20,#171b16)}
+.partner-cta .section-index{color:var(--accent)}
+.partner-cta h3{margin:18px 0;font-size:clamp(35px,5vw,58px);line-height:.9;letter-spacing:-.07em;text-transform:uppercase}
+.partner-cta p{color:var(--muted);font-size:13px;line-height:1.8}
+.contact-band{display:flex;align-items:center;justify-content:space-between;gap:30px;padding:clamp(28px,5vw,55px);background:#d5ff43;color:#151910}
+.contact-band h2{max-width:600px;font-size:clamp(38px,6vw,70px)}
+.contact-band p{max-width:470px;color:#3b4827;font-size:14px}
+.contact-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.contact-actions .button{border-color:#20291a;color:#17200e}
+.contact-actions .button.primary{background:#171d13;color:var(--ink);border-color:#171d13}
+.footer{padding:28px 0 34px;display:flex;justify-content:space-between;gap:20px;color:#818a7e;font-size:9px;font-weight:800;letter-spacing:.16em;text-transform:uppercase}
+.footer strong{color:var(--ink)}
+@media(max-width:850px){.nav{align-items:flex-start;padding:17px 0;flex-direction:column;gap:15px}.nav-links{width:100%;flex-wrap:wrap;gap:13px 20px}.nav-cta{display:none}.hero{min-height:600px}.hero-meta{left:24px;right:auto}.section{padding:75px 0}.section-top{align-items:flex-start;flex-direction:column}.profile-grid,.program,.partner-panel{grid-template-columns:1fr}.profile-visual{min-height:330px}.timeline{grid-template-columns:1fr}.timeline article+article{border-left:0;border-top:1px solid var(--line)}.contact-band{align-items:flex-start;flex-direction:column}}
+@media(max-width:520px){.wrap{width:min(var(--max),calc(100% - 32px))}.brand{font-size:11px}.nav-links{font-size:9px;gap:11px 15px}.hero-content{padding:82px 0 145px}.hero h1{font-size:clamp(54px,16vw,84px)}.hero-meta{bottom:24px;gap:22px}.fact-row{grid-template-columns:1fr 1fr}.footer{flex-direction:column}.section{padding:65px 0}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{transition:none!important}}
 </style>
 </head>
 <body>
-<header class="top"><div class="wrap nav"><a class="brand" href="#home">FREITAS <span>RACING ✦</span></a><nav class="links" aria-label="Main navigation"><a href="#welcome">Good Vibes</a><a href="#story">My Story</a><a href="#team">The Team</a><a href="#program">The Ride</a><a href="#partners">Partners</a><a href="#contact">Contact</a></nav></div></header>
+<header class="topbar">
+  <div class="wrap nav">
+    <a class="brand" href="#home" aria-label="Freitas Racing home"><span class="brand-mark">FR</span><span>Freitas Racing</span></a>
+    <nav class="nav-links" aria-label="Main navigation">
+      <a href="#driver">Driver</a><a href="#journey">Journey</a><a href="#program">2027 Program</a><a href="#partners">Partners</a><a href="#contact">Contact</a>
+    </nav>
+    <a class="nav-cta" href="#partners">Partnership inquiries ↗</a>
+  </div>
+</header>
 <main>
-<section class="hero" id="home"><div class="wrap hero-inner"><div class="eyebrow">Northern California · Side-by-Side Racing</div><h1>GOOD VIBES.<br><span>FULL THROTTLE.</span></h1><p>Welcome to Freitas Racing! A little racing, a lot of heart, big goals, and good energy. This is where the journey lives—and the best chapters are still ahead.</p><div class="actions"><a class="btn primary" href="#story">Meet Mason ✦</a><a class="btn" href="#partners">Join the journey</a></div></div></section>
-<section id="welcome"><div class="wrap"><div class="section-head"><div><div class="eyebrow">A little reminder</div><h2>YOU'VE GOT THIS.</h2></div><p>Bad day? Take a breath, reset, and remember: one rough lap never defines the whole race.</p></div><div class="good-vibes"><span class="pill">Freitas Racing energy</span><h3>KEEP YOUR HEAD UP.<br>KEEP YOUR HEART IN IT.</h3><p>Every champion starts somewhere. Every setback can teach you something. Keep showing up, keep learning, be good to people, and never forget to enjoy the ride. You belong in the driver's seat of your own story. <span class="spark">✦</span></p></div><div class="vibe-strip"><article class="vibe-card"><div class="emoji">🏁</div><h3>Chase the goal</h3><p>Big dreams are built one step and one lap at a time.</p></article><article class="vibe-card"><div class="emoji">💙</div><h3>Stay grateful</h3><p>Remember the people who cheer you on and help you grow.</p></article><article class="vibe-card"><div class="emoji">⚡</div><h3>Bring the energy</h3><p>Work hard, have fun, and make today count.</p></article></div></div></section>
-<section id="story"><div class="wrap"><div class="section-head"><div><div class="eyebrow">The driver behind the wheel</div><h2>MY STORY.</h2></div><p>I'm Mason Freitas. Here's a quick look at how I found my way into side-by-side racing.</p></div><div class="backstory"><p>My family has been a big part of my journey, and I'm especially grateful to my mom for always encouraging me to keep working toward my goals. Their support has helped me stay focused, keep learning, and enjoy every step of the racing experience.</p><p>I got into NorCal SxS racing in 2024 after family friends Josh and Karrin Blevins introduced me to the sport. I started in a stock Polaris RZR 200 and quickly learned that racing takes patience, preparation, and persistence. An early practice setback brought my 2024 season to a stop, and my 2025 season also ended sooner than planned.</p><p>In 2026, TCS Suspension in Modesto helped prepare my RZR 200 for a return to the track. My first race back came with its share of mechanical challenges, but I stayed focused and finished fourth out of five. More importantly, I was back doing what I love and gaining experience to carry into the next season.</p><p>Today, I'm focused on building Freitas Racing the right way: continuing to learn, showing good sportsmanship, preparing responsibly, and representing every supporter with professionalism and gratitude. I'm looking forward to the next chapter and the move to a 2018 Polaris RZR RS1 for the 2027 season.</p><p><strong>— Mason Freitas</strong></p></div></div></section>
-<section id="team"><div class="wrap"><div class="section-head"><div><div class="eyebrow">One driver · One growing program</div><h2>THE TEAM.</h2></div><p>Freitas Racing is a Northern California side-by-side racing program built around learning, consistency, and earning every step forward.</p></div><div class="grid"><article class="tile"><small>THE DRIVER</small><h3>Mason Freitas</h3><p>A young racer focused on improving, competing, and representing the people who support the journey.</p></article><article class="tile"><small>THE HOME TRACKS</small><h3>NorCal SxS</h3><p>Building on the experience gained through the 2026 racing season.</p></article><article class="tile"><small>THE MINDSET</small><h3>Keep progressing</h3><p>Good sportsmanship, preparation, determination, and a positive attitude.</p></article></div></div></section>
-<section id="program"><div class="wrap"><div class="section-head"><div><div class="eyebrow">Next chapter</div><h2>THE RIDE.</h2></div><p>New goals, new experiences, and a new machine as the program prepares for its next stage.</p></div><div class="good-vibes"><span class="pill">2027 program</span><h3>2018 POLARIS RZR RS1</h3><p>After completing the 2026 NorCal SxS season, Freitas Racing is preparing to move up from the beginner RZR 200 to a Polaris RZR RS1.</p></div></div></section>
-<section id="partners"><div class="wrap"><div class="section-head"><div><div class="eyebrow">Good people. Great partnerships.</div><h2>LET'S TEAM UP.</h2></div><p>Freitas Racing welcomes genuine partnerships with companies that support off-road racing and young driver development.</p></div><div class="contact"><div><span class="pill">Sponsors · Supporters · Brands</span><h2>BE PART OF<br>THE JOURNEY.</h2><p>Interested in sponsorship, support, or learning more about the program? We'd love to hear from you.</p></div><div class="contact-links"><a href="mailto:freitasracing.team@gmail.com">freitasracing.team@gmail.com</a><a href="https://www.instagram.com/mason_freitxs119/" target="_blank" rel="noopener noreferrer">Instagram · @mason_freitxs119 ↗</a><p>A parent/guardian will help coordinate contributions.</p></div></div></div></section>
-<section id="contact"><div class="wrap"><div class="eyebrow">Thanks for stopping by</div><h2 style="font-size:clamp(38px,7vw,76px);letter-spacing:-.06em;line-height:1;margin:12px 0">KEEP IT POSITIVE. KEEP IT MOVING.</h2><p style="color:var(--muted)">Thanks for supporting Freitas Racing. See you at the track!</p><div class="actions"><a class="btn primary" href="mailto:freitasracing.team@gmail.com">Email the team</a><a class="btn" href="https://www.instagram.com/mason_freitxs119/" target="_blank" rel="noopener noreferrer">Follow on Instagram</a></div></div></section>
+  <section class="hero" id="home">
+    <div class="wrap hero-content">
+      <div class="kicker">Northern California · Side-by-side racing</div>
+      <h1>Built to<span>Progress.</span></h1>
+      <p class="hero-copy">A driver with a reason to race, a program with room to grow, and a commitment to earn every next step. This is Freitas Racing.</p>
+      <div class="hero-actions"><a class="button primary" href="#driver">Meet the driver ↗</a><a class="button" href="#partners">Explore partnerships</a></div>
+    </div>
+    <div class="hero-meta"><div>Driver<strong>Mason Freitas</strong></div><div>Based in<strong>Northern California</strong></div><div>Next chapter<strong>2027 · RZR RS1</strong></div></div>
+  </section>
+
+  <section class="section" id="driver">
+    <div class="wrap">
+      <div class="section-top"><div><div class="section-index">01 / The driver</div><h2>Meet Mason.</h2></div><p class="section-intro">A young Northern California racer building experience, developing as a competitor, and taking the next step in side-by-side racing.</p></div>
+      <div class="profile-grid">
+        <div class="profile-visual"><div class="visual-caption"><span>Freitas Racing · Driver profile</span><strong>Mason Freitas</strong></div></div>
+        <div class="profile-copy">
+          <h3>Driven by the journey.</h3>
+          <p>I'm Mason Freitas, a 15-year-old side-by-side racer from Northern California. I got into NorCal SxS racing in 2024 after family friends introduced me to the sport. Since then, I've learned that racing is about more than the result: it's preparation, patience, sportsmanship, and continuing to improve.</p>
+          <p>I'm grateful to my family and everyone who has encouraged me along the way. My focus is to represent the sport and its supporters with respect while building a stronger racing program season by season.</p>
+          <div class="fact-row"><div class="fact"><small>Discipline</small><strong>Side-by-side racing</strong></div><div class="fact"><small>Region</small><strong>Northern California</strong></div><div class="fact"><small>2026 season</small><strong>Completed</strong></div><div class="fact"><small>Next step</small><strong>RZR RS1 program</strong></div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="journey">
+    <div class="wrap">
+      <div class="section-top"><div><div class="section-index">02 / The journey</div><h2>Earn every lap.</h2></div><p class="section-intro">Every season adds experience. The goal is steady progress, a professional attitude, and making the most of every opportunity to compete.</p></div>
+      <div class="timeline">
+        <article><div class="year">2024</div><h3>First steps.</h3><p>Entered the world of NorCal SxS racing and began learning the fundamentals in a beginner Polaris RZR 200.</p></article>
+        <article><div class="year">2025</div><h3>Keep learning.</h3><p>A season that brought challenges and lessons, strengthening the commitment to return and keep progressing.</p></article>
+        <article><div class="year">2026</div><h3>Back on track.</h3><p>Returned to competition, gained valuable seat time, and completed the NorCal SxS season with experience to build on.</p></article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="program">
+    <div class="wrap">
+      <div class="section-top"><div><div class="section-index">03 / The next chapter</div><h2>The 2027 program.</h2></div><p class="section-intro">A new platform and a new stage of development. The focus stays on preparation, learning, and building the program the right way.</p></div>
+      <div class="program">
+        <div class="program-main"><div class="section-index">2027 · Vehicle program</div><div><h3>2018 Polaris RZR RS1.</h3><p>Following the completion of the 2026 season in the beginner RZR 200, Freitas Racing is preparing to move up to a 2018 Polaris RZR RS1.</p></div></div>
+        <div class="program-side"><div><div class="label">Program priorities</div><strong>Preparation.<br>Progress.<br>Professionalism.</strong><p>Build a dependable racing program, continue developing as a driver, and represent every partner with care and gratitude.</p></div><a class="button" href="#partners">Support the next chapter ↗</a></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="partners">
+    <div class="wrap">
+      <div class="section-top"><div><div class="section-index">04 / Partner with us</div><h2>Built together.</h2></div><p class="section-intro">Freitas Racing is open to genuine relationships with brands and businesses that believe in off-road racing and the development of emerging drivers.</p></div>
+      <div class="partner-panel">
+        <div class="partner-copy"><h3>A partnership with purpose.</h3><p>Freitas Racing values reliable products, honest communication, and long-term relationships. Partnership support can help strengthen the racing program while giving brands an opportunity to be represented through race participation, team content, and respectful brand exposure. All proposed support and deliverables are discussed directly with the team and a parent/guardian.</p></div>
+        <div class="partner-cta"><div class="section-index">Sponsorship &amp; support</div><h3>Let's build the next season.</h3><p>Interested in discussing product support, a partnership, or the Freitas Racing program? Get in touch.</p><a class="button primary" href="mailto:freitasracing.team@gmail.com?subject=Freitas%20Racing%20Partnership%20Inquiry">Start a conversation ↗</a></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="contact">
+    <div class="wrap">
+      <div class="contact-band">
+        <div><div class="section-index">Freitas Racing · Get in touch</div><h2>Let's talk racing.</h2><p>For sponsorship inquiries, team information, or messages of support, contact Freitas Racing directly.</p>
+          <div class="contact-actions"><a class="button primary" href="mailto:freitasracing.team@gmail.com">Email the team ↗</a><a class="button" href="https://www.instagram.com/masonfreitas119/" target="_blank" rel="noopener noreferrer">Instagram ↗</a></div>
+        </div>
+        <div><div class="section-index">Direct contact</div><p><strong>freitasracing.team@gmail.com</strong><br>Northern California, USA</p></div>
+      </div>
+    </div>
+  </section>
 </main>
-<footer class="wrap footer"><span>© 2026 Freitas Racing</span><span>Northern California · Good vibes, full throttle ✦</span></footer>
-</body></html>
+<footer class="wrap footer"><span>© 2026 <strong>Freitas Racing</strong>. All rights reserved.</span><span>Northern California · Side-by-side racing</span></footer>
+</body>
+</html>
