@@ -122,9 +122,9 @@ h2{margin:10px 0 0;font-size:clamp(42px,6.3vw,76px);line-height:.92;letter-spaci
 @media(max-width:520px){.intro{min-height:590px}.paint-name{letter-spacing:.07em}}
 
 
-.secret-access{position:fixed;right:20px;bottom:20px;z-index:60;display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 18px;background:#d5ff43;color:#11150c;border:1px solid #d5ff43;border-radius:3px;font-size:10px;font-weight:950;letter-spacing:.16em;text-transform:uppercase;box-shadow:0 8px 30px rgba(0,0,0,.45)}
-.secret-access:hover{background:#e5ff87;transform:translateY(-2px)}
-@media(max-width:520px){.secret-access{right:12px;bottom:12px;min-height:44px;padding:0 14px;font-size:9px}}
+
+.quiet-secret{display:inline-flex;align-items:center;justify-content:center;width:25px;height:25px;margin-left:2px;border:1px solid rgba(213,255,67,.24);border-radius:2px;color:#858d7e!important;font-size:9px;font-weight:800;letter-spacing:.04em;opacity:.72;transition:all .2s}.quiet-secret:hover{color:var(--accent)!important;border-color:rgba(213,255,67,.7);opacity:1}
+@media(max-width:760px){.nav{gap:10px}.nav-links{gap:10px}.quiet-secret{width:23px;height:23px;flex:0 0 auto}.nav-cta{display:none}}
 </style>
 </head>
 <body>
@@ -132,7 +132,7 @@ h2{margin:10px 0 0;font-size:clamp(42px,6.3vw,76px);line-height:.92;letter-spaci
   <div class="wrap nav">
     <a class="brand" href="#home" aria-label="Freitas Racing home"><span class="brand-mark">FR</span><span>Freitas Racing</span></a>
     <nav class="nav-links" aria-label="Main navigation">
-      <a href="#driver">Driver</a><a href="#journey">Journey</a><a href="#program">2027 Program</a><a href="#radio">Radio</a><a href="#partners">Partners</a><a href="#contact">Contact</a>
+      <a href="#driver">Driver</a><a href="#journey">Journey</a><a href="#program">2027 Program</a><a href="#radio">Radio</a><a href="#partners">Partners</a><a href="#contact">Contact</a><a class="quiet-secret" href="secret/" aria-label="Open alternate website">MF</a>
     </nav>
     <a class="nav-cta" href="#partners">Partnership inquiries ↗</a>
   </div>
