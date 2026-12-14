@@ -92,6 +92,33 @@ h2{margin:10px 0 0;font-size:clamp(42px,6.3vw,76px);line-height:.92;letter-spaci
 @media(max-width:850px){.nav{align-items:flex-start;padding:17px 0;flex-direction:column;gap:15px}.nav-links{width:100%;flex-wrap:wrap;gap:13px 20px}.nav-cta{display:none}.hero{min-height:600px}.hero-meta{left:24px;right:auto}.section{padding:75px 0}.section-top{align-items:flex-start;flex-direction:column}.profile-grid,.program,.radio-panel,.partner-panel{grid-template-columns:1fr}.profile-visual{min-height:330px}.timeline{grid-template-columns:1fr}.timeline article+article{border-left:0;border-top:1px solid var(--line)}.contact-band{align-items:flex-start;flex-direction:column}}
 @media(max-width:520px){.wrap{width:min(var(--max),calc(100% - 32px))}.brand{font-size:11px}.nav-links{font-size:9px;gap:11px 15px}.hero-content{padding:82px 0 145px}.hero h1{font-size:clamp(54px,16vw,84px)}.hero-meta{bottom:24px;gap:22px}.fact-row{grid-template-columns:1fr 1fr}.footer{flex-direction:column}.section{padding:65px 0}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{transition:none!important}}
+
+/* Cinematic brand intro */
+.intro{position:relative;isolation:isolate;min-height:min(720px,calc(100svh - 78px));display:grid;place-items:center;overflow:hidden;background:#090b09;border-bottom:1px solid var(--line);text-align:center}
+.intro:before{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(ellipse at 50% 52%,rgba(213,255,67,.10),transparent 38%),linear-gradient(rgba(255,255,255,.025) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.025) 1px,transparent 1px);background-size:auto,48px 48px,48px 48px;animation:intro-grid 30s linear both}
+.intro:after{content:"";position:absolute;z-index:-1;width:min(70vw,700px);aspect-ratio:1;border:1px solid rgba(213,255,67,.12);border-radius:50%;box-shadow:0 0 0 55px rgba(213,255,67,.025),0 0 0 110px rgba(213,255,67,.018);animation:intro-ring 30s ease both}
+.intro-inner{width:min(100% - 36px,900px);padding:60px 0;position:relative}
+.intro-overline{font-size:10px;font-weight:900;letter-spacing:.32em;text-transform:uppercase;color:#aab09f;opacity:0;animation:intro-fade 2s ease 1s forwards}
+.intro-monogram{font-size:clamp(70px,17vw,170px);font-weight:1000;letter-spacing:-.12em;line-height:.8;color:rgba(255,255,255,.055);opacity:0;animation:intro-monogram 4s ease 2s forwards}
+.paint-name{position:relative;margin:24px auto 0;width:fit-content;max-width:100%;font-size:clamp(25px,6.4vw,68px);font-weight:1000;letter-spacing:.12em;line-height:1.2;color:var(--accent);text-shadow:0 0 24px rgba(213,255,67,.2);opacity:0;clip-path:inset(0 100% 0 0);animation:paint-reveal 6s cubic-bezier(.2,.75,.2,1) 5s forwards}
+.paint-name:before{content:"";position:absolute;z-index:-1;left:-5%;right:-5%;top:12%;height:75%;background:radial-gradient(ellipse at 20% 50%,rgba(213,255,67,.48),transparent 36%),radial-gradient(ellipse at 70% 40%,rgba(213,255,67,.35),transparent 38%);filter:blur(13px);opacity:0;animation:paint-mist 5s ease 5.3s forwards}
+.intro-sub{margin:20px 0 0;color:#aeb5a7;font-size:11px;font-weight:800;letter-spacing:.24em;text-transform:uppercase;opacity:0;animation:intro-fade 2s ease 12s forwards}
+.intro-rule{width:0;height:2px;margin:28px auto;background:var(--accent);animation:intro-rule 2s ease 14s forwards}
+.intro-program{margin:0;color:#f4f2e9;font-size:clamp(20px,4vw,38px);font-weight:950;letter-spacing:.05em;text-transform:uppercase;opacity:0;animation:intro-fade 2s ease 17s forwards}
+.intro-program span{display:block;margin-top:10px;color:var(--accent);font-size:11px;letter-spacing:.25em}
+.intro-enter{display:inline-flex;margin-top:32px;padding:13px 20px;border:1px solid rgba(213,255,67,.6);color:var(--accent);font-size:10px;font-weight:900;letter-spacing:.18em;text-transform:uppercase;opacity:0;animation:intro-fade 2s ease 21s forwards;transition:background .2s,color .2s}
+.intro-enter:hover{background:var(--accent);color:#111}
+.intro-foot{position:absolute;bottom:22px;left:0;right:0;color:#72796d;font-size:9px;font-weight:800;letter-spacing:.2em;text-transform:uppercase;opacity:0;animation:intro-fade 2s ease 22s forwards}
+@keyframes intro-fade{to{opacity:1}}
+@keyframes intro-grid{0%{transform:scale(1.12);opacity:0}15%,85%{opacity:1}100%{transform:scale(1);opacity:.45}}
+@keyframes intro-ring{0%{transform:scale(.55);opacity:0}25%{opacity:1}100%{transform:scale(1.2);opacity:.35}}
+@keyframes intro-monogram{0%{opacity:0;transform:scale(.86);filter:blur(18px)}100%{opacity:1;transform:scale(1);filter:blur(0)}}
+@keyframes paint-reveal{0%{opacity:0;clip-path:inset(0 100% 0 0);filter:blur(8px)}20%{opacity:1}100%{opacity:1;clip-path:inset(0 0 0 0);filter:blur(0)}}
+@keyframes paint-mist{0%{opacity:0;transform:scaleX(.2)}45%,100%{opacity:1;transform:scaleX(1)}}
+@keyframes intro-rule{to{width:min(180px,45vw)}}
+@media(prefers-reduced-motion:reduce){.intro:before,.intro:after,.intro-overline,.intro-monogram,.paint-name,.paint-name:before,.intro-sub,.intro-rule,.intro-program,.intro-enter,.intro-foot{animation:none!important;opacity:1!important;clip-path:none!important;filter:none!important;transform:none!important}.intro-rule{width:180px}}
+@media(max-width:520px){.intro{min-height:590px}.paint-name{letter-spacing:.07em}}
+
 </style>
 </head>
 <body>
@@ -104,6 +131,18 @@ h2{margin:10px 0 0;font-size:clamp(42px,6.3vw,76px);line-height:.92;letter-spaci
     <a class="nav-cta" href="#partners">Partnership inquiries ↗</a>
   </div>
 </header>
+<section class="intro" aria-label="Freitas Racing cinematic brand introduction">
+  <div class="intro-inner">
+    <div class="intro-overline">Northern California · Est. in the pursuit of progress</div>
+    <div class="intro-monogram" aria-hidden="true">FR</div>
+    <div class="paint-name">M A S O N&nbsp; F R E I T A S</div>
+    <p class="intro-sub">Freitas Racing</p>
+    <div class="intro-rule"></div>
+    <p class="intro-program">Built to progress.<span>2027 · The next chapter</span></p>
+    <a class="intro-enter" href="#home">Enter Freitas Racing ↗</a>
+  </div>
+  <div class="intro-foot">Independent driver · Northern California</div>
+</section>
 <main>
   <section class="hero" id="home">
     <div class="wrap hero-content">
@@ -158,7 +197,7 @@ h2{margin:10px 0 0;font-size:clamp(42px,6.3vw,76px);line-height:.92;letter-spaci
       <div class="radio-panel">
         <div class="radio-copy"><div class="section-index">Now playing · Apple Music</div><h3>One track.<br>All gas.</h3><p>Listen to the featured Freitas Racing track right here on the site. Playback is controlled by the listener, so nothing starts automatically.</p></div>
         <div class="radio-player">
-          <iframe title="Apple Music player — Impulsive" allow="autoplay *; encrypted-media *; fullscreen *; clipboard-write" height="175" frameborder="0" sandbox="allow-forms allow-popups allow-same-origin allow-scripts allow-top-navigation-by-user-activation" src="https://embed.music.apple.com/us/album/impulsive/6820201965?i=6820201970"></iframe>
+          <iframe title="Apple Music player — Impulsive" allow="autoplay *; encrypted-media *; fullscreen *; clipboard-write" height="175" frameborder="0" loading="lazy" allow="autoplay *; encrypted-media *; fullscreen *; clipboard-write" src="https://embed.music.apple.com/us/song/impulsive/6820201970"></iframe>
           <div class="radio-note">Apple Music may ask listeners to sign in or subscribe for full-song playback. Availability and previews can vary by region and account.</div>
         </div>
       </div>
@@ -167,7 +206,7 @@ h2{margin:10px 0 0;font-size:clamp(42px,6.3vw,76px);line-height:.92;letter-spaci
 
   <section class="section" id="partners">
     <div class="wrap">
-      <div class="section-top"><div><div class="section-index">04 / Partner with us</div><h2>Built together.</h2></div><p class="section-intro">Freitas Racing is open to genuine relationships with brands and businesses that believe in off-road racing and the development of emerging drivers.</p></div>
+      <div class="section-top"><div><div class="section-index">05 / Partner with us</div><h2>Built together.</h2></div><p class="section-intro">Freitas Racing is open to genuine relationships with brands and businesses that believe in off-road racing and the development of emerging drivers.</p></div>
       <div class="partner-panel">
         <div class="partner-copy"><h3>A partnership with purpose.</h3><p>Freitas Racing values reliable products, honest communication, and long-term relationships. Partnership support can help strengthen the racing program while giving brands an opportunity to be represented through race participation, team content, and respectful brand exposure. All proposed support and deliverables are discussed directly with the team and a parent/guardian.</p></div>
         <div class="partner-cta"><div class="section-index">Sponsorship &amp; support</div><h3>Let's build the next season.</h3><p>Interested in discussing product support, a partnership, or the Freitas Racing program? Get in touch.</p><a class="button primary" href="mailto:freitasracing.team@gmail.com?subject=Freitas%20Racing%20Partnership%20Inquiry">Start a conversation ↗</a></div>
