@@ -25,7 +25,7 @@ a:focus-visible{outline:2px solid var(--accent);outline-offset:5px}
 .brand-mark{width:34px;height:34px;display:grid;place-items:center;background:var(--accent);color:#11150c;font-size:17px;font-weight:1000;clip-path:polygon(0 0,100% 0,100% 72%,72% 100%,0 100%)}
 .nav-links{display:flex;align-items:center;gap:clamp(14px,2.6vw,32px);font-size:10px;font-weight:800;letter-spacing:.13em;text-transform:uppercase;color:#c4c9bf}
 .nav-links a{transition:color .2s}.nav-links a:hover{color:var(--accent)}
-.nav-cta{border:1px solid var(--line);padding:10px 14px;color:var(--accent);font-size:10px;font-weight:900;letter-spacing:.12em;text-transform:uppercase}
+.nav-cta{border:1px solid var(--line);padding:10px 14px;color:var(--accent);font-size:10px;font-weight:900;letter-spacing:.12em;text-transform:uppercase}\n.nav-secret{display:inline-flex;align-items:center;justify-content:center;width:34px;height:34px;flex:0 0 34px;border:1px solid rgba(213,255,67,.28);border-radius:2px;color:#9ba28f;font-size:10px;font-weight:900;letter-spacing:.08em;transition:color .2s,border-color .2s,background .2s}\n.nav-secret:hover{color:var(--accent);border-color:rgba(213,255,67,.75);background:rgba(213,255,67,.06)}
 .hero{position:relative;isolation:isolate;min-height:650px;display:flex;align-items:center;overflow:hidden;border-bottom:1px solid var(--line);background:radial-gradient(ellipse at 77% 45%,rgba(213,255,67,.12),transparent 31%),linear-gradient(115deg,#111311 0%,#191e17 58%,#111311 100%)}
 .hero:before{content:"";position:absolute;z-index:-1;inset:0;background-image:linear-gradient(rgba(255,255,255,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.035) 1px,transparent 1px);background-size:58px 58px;mask-image:linear-gradient(90deg,black,transparent 88%)}
 .hero:after{content:"FR";position:absolute;z-index:-1;right:-.06em;bottom:-.32em;font-size:clamp(300px,53vw,760px);font-weight:1000;line-height:1;letter-spacing:-.12em;color:rgba(255,255,255,.025);pointer-events:none}
@@ -132,9 +132,9 @@ h2{margin:10px 0 0;font-size:clamp(42px,6.3vw,76px);line-height:.92;letter-spaci
   <div class="wrap nav">
     <a class="brand" href="#home" aria-label="Freitas Racing home"><span class="brand-mark">FR</span><span>Freitas Racing</span></a>
     <nav class="nav-links" aria-label="Main navigation">
-      <a href="#driver">Driver</a><a href="#journey">Journey</a><a href="#program">2027 Program</a><a href="#radio">Radio</a><a href="#partners">Partners</a><a href="#contact">Contact</a><a class="quiet-secret" href="secret/" aria-label="Open alternate website">MF</a>
+      <a href="#driver">Driver</a><a href="#journey">Journey</a><a href="#program">2027 Program</a><a href="#radio">Radio</a><a href="#partners">Partners</a><a href="#contact">Contact</a>
     </nav>
-    <a class="nav-cta" href="#partners">Partnership inquiries ↗</a>
+    <div style="display:flex;align-items:center;gap:12px"><a class="nav-secret" href="secret/" aria-label="Open alternate website" title="MF">MF</a><a class="nav-cta" href="#partners">Partnership inquiries ↗</a></div>
   </div>
 </header>
 <section class="intro" aria-label="Freitas Racing cinematic brand introduction">
@@ -232,6 +232,6 @@ h2{margin:10px 0 0;font-size:clamp(42px,6.3vw,76px);line-height:.92;letter-spaci
   </section>
 </main>
 <a class="secret-access" href="secret/" aria-label="Open the Mason Freitas hidden website">MASON FREITAS ↗</a>
-<footer class="wrap footer"><span>© 2026 <strong>Freitas Racing</strong>. All rights reserved.</span><span>Northern California · Side-by-side racing · <a href="secret/" aria-label="Open the Mason Freitas alternate website" style="display:inline-flex;align-items:center;justify-content:center;margin-left:10px;padding:10px 16px;border:1px solid #b6f500;background:rgba(182,245,0,.09);color:#b6f500;font-size:10px;font-weight:900;letter-spacing:.18em;text-decoration:none;border-radius:3px;transition:background .2s ease">MASON FREITAS ↗</a></span></footer>
+<footer class="wrap footer"><span>© 2026 <strong>Freitas Racing</strong>. All rights reserved.</span><span>Northern California · Side-by-side racing</span></footer>
 </body>
 </html>
