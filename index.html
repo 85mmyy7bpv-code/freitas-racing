@@ -73,7 +73,7 @@ h2{margin:10px 0 0;font-size:clamp(42px,6.3vw,76px);line-height:.92;letter-spaci
 .program-side .label{color:var(--accent);font-size:10px;font-weight:900;letter-spacing:.18em;text-transform:uppercase}
 .program-side strong{display:block;margin:18px 0;font-size:clamp(28px,4vw,43px);line-height:1;letter-spacing:-.06em;text-transform:uppercase}
 .program-side p{color:var(--muted);font-size:13px;line-height:1.8}
-.partner-panel{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.radio-panel{display:grid;grid-template-columns:1fr 1fr;gap:16px;align-items:stretch}.radio-copy,.radio-player{padding:clamp(28px,4vw,48px);border:1px solid var(--line);background:var(--panel)}.radio-copy h3{margin:16px 0;font-size:clamp(32px,4.5vw,52px);line-height:.95;letter-spacing:-.06em;text-transform:uppercase}.radio-copy p{color:var(--muted);font-size:14px;line-height:1.85}.radio-player{display:flex;flex-direction:column;justify-content:center;gap:18px;background:linear-gradient(145deg,#252c20,#171b16)}.radio-player iframe{display:block;width:100%;height:175px;border:0;border-radius:12px;background:#111}.radio-note{color:var(--muted);font-size:11px;line-height:1.7}.partner-panel{display:grid;grid-template-columns:1fr 1fr;gap:16px}
 .partner-copy,.partner-cta{padding:clamp(28px,4vw,48px);border:1px solid var(--line);background:var(--panel)}
 .partner-copy h3{margin:0 0 15px;font-size:30px;letter-spacing:-.05em;text-transform:uppercase}
 .partner-copy p{margin:0;color:var(--muted);font-size:14px;line-height:1.9}
@@ -89,7 +89,7 @@ h2{margin:10px 0 0;font-size:clamp(42px,6.3vw,76px);line-height:.92;letter-spaci
 .contact-actions .button.primary{background:#171d13;color:var(--ink);border-color:#171d13}
 .footer{padding:28px 0 34px;display:flex;justify-content:space-between;gap:20px;color:#818a7e;font-size:9px;font-weight:800;letter-spacing:.16em;text-transform:uppercase}
 .footer strong{color:var(--ink)}
-@media(max-width:850px){.nav{align-items:flex-start;padding:17px 0;flex-direction:column;gap:15px}.nav-links{width:100%;flex-wrap:wrap;gap:13px 20px}.nav-cta{display:none}.hero{min-height:600px}.hero-meta{left:24px;right:auto}.section{padding:75px 0}.section-top{align-items:flex-start;flex-direction:column}.profile-grid,.program,.partner-panel{grid-template-columns:1fr}.profile-visual{min-height:330px}.timeline{grid-template-columns:1fr}.timeline article+article{border-left:0;border-top:1px solid var(--line)}.contact-band{align-items:flex-start;flex-direction:column}}
+@media(max-width:850px){.nav{align-items:flex-start;padding:17px 0;flex-direction:column;gap:15px}.nav-links{width:100%;flex-wrap:wrap;gap:13px 20px}.nav-cta{display:none}.hero{min-height:600px}.hero-meta{left:24px;right:auto}.section{padding:75px 0}.section-top{align-items:flex-start;flex-direction:column}.profile-grid,.program,.radio-panel,.partner-panel{grid-template-columns:1fr}.profile-visual{min-height:330px}.timeline{grid-template-columns:1fr}.timeline article+article{border-left:0;border-top:1px solid var(--line)}.contact-band{align-items:flex-start;flex-direction:column}}
 @media(max-width:520px){.wrap{width:min(var(--max),calc(100% - 32px))}.brand{font-size:11px}.nav-links{font-size:9px;gap:11px 15px}.hero-content{padding:82px 0 145px}.hero h1{font-size:clamp(54px,16vw,84px)}.hero-meta{bottom:24px;gap:22px}.fact-row{grid-template-columns:1fr 1fr}.footer{flex-direction:column}.section{padding:65px 0}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{transition:none!important}}
 </style>
@@ -99,7 +99,7 @@ h2{margin:10px 0 0;font-size:clamp(42px,6.3vw,76px);line-height:.92;letter-spaci
   <div class="wrap nav">
     <a class="brand" href="#home" aria-label="Freitas Racing home"><span class="brand-mark">FR</span><span>Freitas Racing</span></a>
     <nav class="nav-links" aria-label="Main navigation">
-      <a href="#driver">Driver</a><a href="#journey">Journey</a><a href="#program">2027 Program</a><a href="#partners">Partners</a><a href="#contact">Contact</a>
+      <a href="#driver">Driver</a><a href="#journey">Journey</a><a href="#program">2027 Program</a><a href="#radio">Radio</a><a href="#partners">Partners</a><a href="#contact">Contact</a>
     </nav>
     <a class="nav-cta" href="#partners">Partnership inquiries ↗</a>
   </div>
@@ -147,6 +147,20 @@ h2{margin:10px 0 0;font-size:clamp(42px,6.3vw,76px);line-height:.92;letter-spaci
       <div class="program">
         <div class="program-main"><div class="section-index">2027 · Vehicle program</div><div><h3>2018 Polaris RZR RS1.</h3><p>Following the completion of the 2026 season in the beginner RZR 200, Freitas Racing is preparing to move up to a 2018 Polaris RZR RS1.</p></div></div>
         <div class="program-side"><div><div class="label">Program priorities</div><strong>Preparation.<br>Progress.<br>Professionalism.</strong><p>Build a dependable racing program, continue developing as a driver, and represent every partner with care and gratitude.</p></div><a class="button" href="#partners">Support the next chapter ↗</a></div>
+      </div>
+    </div>
+  </section>
+
+
+  <section class="section" id="radio">
+    <div class="wrap">
+      <div class="section-top"><div><div class="section-index">04 / Freitas Racing radio</div><h2>Turn it up.</h2></div><p class="section-intro">The soundtrack to the racing program. Press play when you're ready to listen.</p></div>
+      <div class="radio-panel">
+        <div class="radio-copy"><div class="section-index">Now playing · Apple Music</div><h3>One track.<br>All gas.</h3><p>Listen to the featured Freitas Racing track right here on the site. Playback is controlled by the listener, so nothing starts automatically.</p></div>
+        <div class="radio-player">
+          <iframe title="Apple Music player — Impulsive" allow="autoplay *; encrypted-media *; fullscreen *; clipboard-write" height="175" frameborder="0" sandbox="allow-forms allow-popups allow-same-origin allow-scripts allow-top-navigation-by-user-activation" src="https://embed.music.apple.com/us/album/impulsive/6820201965?i=6820201970"></iframe>
+          <div class="radio-note">Apple Music may ask listeners to sign in or subscribe for full-song playback. Availability and previews can vary by region and account.</div>
+        </div>
       </div>
     </div>
   </section>
