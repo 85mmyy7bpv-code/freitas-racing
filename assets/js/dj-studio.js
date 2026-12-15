@@ -7,7 +7,7 @@ const presets={
  "assets/audio/arpmedia-club-party-dance-music.mp3":"ARPMedia — Club Party Dance Music"
 };
 const fmt=n=>{n=Number.isFinite(n)&&n>0?n:0;return String(Math.floor(n/60)).padStart(2,"0")+":"+String(Math.floor(n%60)).padStart(2,"0")};
-function draw(canvas,seed){const c=canvas.getContext("2d"),w=Math.max(1,canvas.clientWidth),h=Math.max(1,canvas.clientHeight),d=window.devicePixelRatio||1;canvas.width=w*d;canvas.height=h*d;c.scale(d,d);c.fillStyle="#090a0b";c.fillRect(0,0,w,h);c.strokeStyle="#bfc4c7";c.globalAlpha=.7;for(let i=0;i<88;i++){const v=Math.abs(Math.sin((i+seed)*.31)*Math.cos((i+seed)*.13)),bh=5+v*h*.72,x=i/88*w;c.beginPath();c.moveTo(x,(h-bh)/2);c.lineTo(x,(h+bh)/2);c.stroke()}c.globalAlpha=1}
+function draw(canvas,seed){const c=canvas.getContext("2d"),w=Math.max(1,canvas.clientWidth),h=Math.max(1,canvas.clientHeight),d=window.devicePixelRatio||1;canvas.width=w*d;canvas.height=h*d;c.scale(d,d);c.fillStyle="#090a0b";c.fillRect(0,0,w,h);c.strokeStyle="#bfc4c7";c.globalAlpha=.7;for(let i=0;i<56;i++){const v=Math.abs(Math.sin((i+seed)*.31)*Math.cos((i+seed)*.13)),bh=5+v*h*.72,x=i/56*w;c.beginPath();c.moveTo(x,(h-bh)/2);c.lineTo(x,(h+bh)/2);c.stroke()}c.globalAlpha=1}
 function initAudio(){
  if(ctx){if(ctx.state==="suspended")ctx.resume().catch(()=>{});return true}
  const AC=window.AudioContext||window.webkitAudioContext;
