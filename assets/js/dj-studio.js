@@ -66,3 +66,17 @@ function setup(k){
 $("stop-all").addEventListener("click",()=>{["a","b"].forEach(k=>{const d=decks[k];d.audio.pause();d.audio.currentTime=0;d.loop=false;$("loop-"+k).classList.remove("active");$("loop-"+k).textContent="LOOP 4";clock(k)});$("dj-status").textContent="ALL DECKS STOPPED"});
 mix();equalize();window.addEventListener("resize",()=>{draw($("wave-a"),3);draw($("wave-b"),11)});
 })();
+
+// Freitas Racing welcome and sponsorship film
+(() => {
+  const hero = document.querySelector(".hero");
+  if (!hero || document.getElementById("welcome-video")) return;
+  const style = document.createElement("style");
+  style.textContent = `.welcome-film{background:linear-gradient(145deg,rgba(16,25,37,.96),rgba(8,13,20,.98));border:1px solid var(--line);padding:clamp(20px,4vw,42px)}.welcome-film-head{display:flex;justify-content:space-between;align-items:end;gap:24px;margin-bottom:24px}.welcome-film-kicker{color:var(--accent);font-size:10px;font-weight:900;letter-spacing:.2em;text-transform:uppercase}.welcome-film h2{margin:10px 0 0;font-size:clamp(34px,5vw,58px);line-height:.95;letter-spacing:-.07em}.welcome-film p{max-width:680px;color:var(--muted);font-size:14px;line-height:1.8}.welcome-film video{display:block;width:100%;max-height:72vh;background:#030609;border:1px solid var(--line);aspect-ratio:16/9}.welcome-film-foot{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-top:14px;color:var(--muted);font-size:11px;letter-spacing:.08em;text-transform:uppercase}@media(max-width:700px){.welcome-film-head{display:block}}`;
+  document.head.appendChild(style);
+  const section = document.createElement("section");
+  section.className = "section";
+  section.id = "welcome-video";
+  section.innerHTML = `<div class="wrap"><div class="welcome-film"><div class="welcome-film-head"><div><div class="welcome-film-kicker">Freitas Racing · Welcome film</div><h2>Happy life.<br>Happy racing.</h2></div><div class="welcome-film-kicker">90 seconds · #119</div></div><p>Meet the driver, look back at the 2026 season, and discover the planned 2027 RS1 program and partnership opportunities.</p><video controls playsinline preload="metadata" poster="assets/images/race-photo-01.jpg" aria-label="Freitas Racing welcome and sponsorship video"><source src="assets/video/freitas-racing-welcome-sponsorship.mp4" type="video/mp4">Your browser does not support MP4 video.</video><div class="welcome-film-foot"><span>Original drumbeat soundtrack</span><span>Partnership inquiries · freitasracing.team@gmail.com</span></div></div></div>`;
+  hero.insertAdjacentElement("afterend", section);
+})();
