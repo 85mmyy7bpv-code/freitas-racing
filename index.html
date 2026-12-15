@@ -581,15 +581,19 @@ body{background:#080b0f}
         <p class="section-intro">A look at the driver, the racing journey and the next chapter for Freitas Racing.</p>
       </div>
       <div class="team-film" id="freitas-film">
-        <button class="film-launch" id="film-launch" type="button" aria-label="Play the Freitas Racing 95-second team film">
-          <img src="assets/images/hero-racing.png" alt="" loading="lazy">
-          <span class="film-launch-shade"></span>
-          <span class="film-play-icon" aria-hidden="true">▶</span>
-          <span class="film-launch-label">PLAY THE FILM <small>95-SECOND TEAM VIDEO</small></span>
-        </button>
+        <video
+          controls
+          playsinline
+          preload="metadata"
+          poster="assets/images/hero-racing.png"
+          aria-label="Freitas Racing team film"
+        >
+          <source src="assets/Freitas_Racing_New_95_Second_Video.mp4" type="video/mp4">
+          Your browser does not support HTML5 video.
+        </video>
         <div class="team-film-caption">
-          <div><strong>Freitas Racing · 95-second team film</strong><p>Race story. Team identity. The road to the RS1.</p></div>
-          <span class="film-caption-note">Press play to start</span>
+          <div><strong>Freitas Racing · Team film</strong><p>Race story. Team identity. The road to the RS1.</p></div>
+          <span class="film-caption-note">Use the player controls to watch</span>
         </div>
       </div>
     </div>
@@ -686,42 +690,6 @@ body{background:#080b0f}
 })();
 </script>
 
-
-<script>
-/* Freitas Racing film player — reveal native iPhone controls; no autoplay. */
-(()=>{
-  const launch=document.getElementById('film-launch');
-  const frame=document.getElementById('freitas-film');
-  if(!launch||!frame)return;
-  launch.addEventListener('click',()=>{
-    if(launch.disabled)return;
-    launch.disabled=true;
-    const player=document.createElement('video');
-    player.controls=true;
-    player.playsInline=true;
-    player.setAttribute('webkit-playsinline','');
-    player.preload='metadata';
-    player.setAttribute('aria-label','Freitas Racing 95-second team film');
-    player.poster='assets/images/hero-racing.png';
-    player.style.cssText='display:block;width:100%;height:auto;max-height:720px;aspect-ratio:16/9;background:#030609;object-fit:contain';
-    const source=document.createElement('source');
-    source.src='assets/video/Freitas_Racing_New_95_Second_Video%202.MP4';
-    source.type='video/mp4';
-    player.appendChild(source);
-    const caption=frame.querySelector('.team-film-caption');
-    frame.insertBefore(player,caption);
-    launch.remove();
-    player.addEventListener('error',()=>{
-      const notice=document.createElement('p');
-      notice.className='team-film-error';
-      notice.setAttribute('role','alert');
-      notice.textContent='The team film could not load. Please refresh the page and try again.';
-      player.insertAdjacentElement('afterend',notice);
-    },{once:true});
-    player.load();
-  },{once:true});
-})();
-</script>
 
 </body>
 </html>
