@@ -26,7 +26,7 @@ a:focus-visible{outline:2px solid var(--accent);outline-offset:5px}
 .nav-links{display:flex;align-items:center;gap:clamp(14px,2.6vw,32px);font-size:10px;font-weight:800;letter-spacing:.13em;text-transform:uppercase;color:#c4c9bf}
 .nav-links a{transition:color .2s}.nav-links a:hover{color:var(--accent)}
 .nav-cta{border:1px solid var(--line);padding:10px 14px;color:var(--accent);font-size:10px;font-weight:900;letter-spacing:.12em;text-transform:uppercase}
-.nav-secret{display:inline-flex;align-items:center;justify-content:center;width:34px;height:34px;flex:0 0 34px;border:1px solid rgba(213,255,67,.28);border-radius:2px;color:#9ba28f;font-size:10px;font-weight:900;letter-spacing:.08em;transition:color .2s,border-color .2s,background .2s}
+.nav-secret{display:inline-flex;align-items:center;justify-content:center;width:36px;height:36px;flex:0 0 36px;border:1px solid rgba(213,255,67,.28);border-radius:2px;color:#9ba28f;font-size:10px;font-weight:900;letter-spacing:.08em;transition:color .2s,border-color .2s,background .2s}
 .nav-secret:hover{color:var(--accent);border-color:rgba(213,255,67,.75);background:rgba(213,255,67,.06)}
 .hero{position:relative;isolation:isolate;min-height:650px;display:flex;align-items:center;overflow:hidden;border-bottom:1px solid var(--line);background:radial-gradient(ellipse at 77% 45%,rgba(213,255,67,.12),transparent 31%),linear-gradient(115deg,#111311 0%,#191e17 58%,#111311 100%)}
 .hero:before{content:"";position:absolute;z-index:-1;inset:0;background-image:linear-gradient(rgba(255,255,255,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.035) 1px,transparent 1px);background-size:58px 58px;mask-image:linear-gradient(90deg,black,transparent 88%)}
@@ -104,7 +104,7 @@ h2{margin:10px 0 0;font-size:clamp(42px,6.3vw,76px);line-height:.92;letter-spaci
 .intro-inner{width:min(100% - 36px,900px);padding:60px 0;position:relative}
 .intro-overline{font-size:10px;font-weight:900;letter-spacing:.32em;text-transform:uppercase;color:#aab09f;opacity:0;animation:intro-fade 2s ease 1s forwards}
 .intro-monogram{font-size:clamp(70px,17vw,170px);font-weight:1000;letter-spacing:-.12em;line-height:.8;color:rgba(255,255,255,.055);opacity:0;animation:intro-monogram 4s ease 2s forwards}
-.paint-name{position:relative;margin:24px auto 0;width:fit-content;max-width:100%;font-size:clamp(25px,6.4vw,68px);font-weight:1000;letter-spacing:.12em;line-height:1.2;color:var(--accent);text-shadow:0 0 24px rgba(213,255,67,.2);opacity:0;clip-path:inset(0 100% 0 0);animation:paint-reveal 6s cubic-bezier(.2,.75,.2,1) 5s forwards}
+.paint-name{position:relative;margin:24px auto 0;width:fit-content;max-width:100%;font-size:clamp(25px,6.4vw,68px);font-weight:1000;letter-spacing:.12em;line-height:1.2;color:var(--accent);text-shadow:none;opacity:0;clip-path:inset(0 100% 0 0);animation:paint-reveal 6s cubic-bezier(.2,.75,.2,1) 5s forwards}
 .paint-name:before{content:"";position:absolute;z-index:-1;left:-5%;right:-5%;top:12%;height:75%;background:radial-gradient(ellipse at 20% 50%,rgba(213,255,67,.48),transparent 36%),radial-gradient(ellipse at 70% 40%,rgba(213,255,67,.35),transparent 38%);filter:blur(13px);opacity:0;animation:paint-mist 5s ease 5.3s forwards}
 .intro-sub{margin:20px 0 0;color:#aeb5a7;font-size:11px;font-weight:800;letter-spacing:.24em;text-transform:uppercase;opacity:0;animation:intro-fade 2s ease 12s forwards}
 .intro-rule{width:0;height:2px;margin:28px auto;background:var(--accent);animation:intro-rule 2s ease 14s forwards}
@@ -125,8 +125,7 @@ h2{margin:10px 0 0;font-size:clamp(42px,6.3vw,76px);line-height:.92;letter-spaci
 
 
 
-.quiet-secret{display:inline-flex;align-items:center;justify-content:center;width:25px;height:25px;margin-left:2px;border:1px solid rgba(213,255,67,.24);border-radius:2px;color:#858d7e!important;font-size:9px;font-weight:800;letter-spacing:.04em;opacity:.72;transition:all .2s}.quiet-secret:hover{color:var(--accent)!important;border-color:rgba(213,255,67,.7);opacity:1}
-@media(max-width:760px){.nav{gap:10px}.nav-links{gap:10px}.quiet-secret{width:23px;height:23px;flex:0 0 auto}.nav-cta{display:none}}
+@media(max-width:760px){.nav{gap:10px}.nav-links{gap:10px}.nav-secret{width:40px;height:40px;flex-basis:40px}.nav-cta{display:none}}
 </style>
 </head>
 <body>
@@ -205,7 +204,7 @@ h2{margin:10px 0 0;font-size:clamp(42px,6.3vw,76px);line-height:.92;letter-spaci
       <div class="radio-panel">
         <div class="radio-copy"><div class="section-index">Now playing · Apple Music</div><h3>One track.<br>All gas.</h3><p>Listen to the featured Freitas Racing track right here on the site. Playback is controlled by the listener, so nothing starts automatically.</p></div>
         <div class="radio-player">
-          <iframe title="Apple Music player — Impulsive" allow="autoplay *; encrypted-media *; fullscreen *; clipboard-write" height="175" frameborder="0" loading="lazy" src="https://embed.music.apple.com/us/song/impulsive/6820201970"></iframe>
+          <iframe title="Apple Music album player — Impulsive" allow="autoplay *; encrypted-media *; fullscreen *; clipboard-write" height="175" frameborder="0" loading="lazy" src="https://embed.music.apple.com/us/album/impulsive/6820201965"></iframe>
           <div class="radio-note">Apple Music may ask listeners to sign in or subscribe for full-song playback. Availability and previews can vary by region and account.</div>
         </div>
       </div>
