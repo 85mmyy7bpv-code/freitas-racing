@@ -1,5 +1,7 @@
-# Freitas Racing welcome video
+# Freitas Racing team film
 
-The homepage video player loads `assets/video/freitas-racing-welcome-sponsorship.mp4`.
+The homepage video player uses the exact case-sensitive path:
 
-Place the finished 90-second MP4 at that exact path to activate the player on the live website.
+`assets/video/Freitas_Racing_New_95_Second_Video.MP4`
+
+The homepage player is configured for MP4 playback (`video/mp4`).
