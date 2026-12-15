@@ -444,6 +444,60 @@ body{background:#090a0d}
 @media(max-width:700px){.hero{min-height:720px;align-items:flex-start}.hero-content{padding-top:95px;padding-bottom:170px}.hero-number-card{top:auto;right:24px;bottom:100px;transform:none;width:132px;padding:12px}.hero-number-card strong{font-size:52px}.hero-number-card span{font-size:7px}.hero-number-card small{font-size:6px}.hero-meta{left:24px;right:auto;bottom:28px;gap:18px;max-width:calc(100% - 48px)}.hero-meta div{font-size:7px}.hero-meta strong{font-size:10px}.partner-opportunities{grid-template-columns:1fr}.partner-opportunity{min-height:0}.partner-opportunity h3{margin:16px 0 9px}.hero:after{right:-.12em;bottom:-.08em;font-size:clamp(280px,88vw,480px)}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.button{transition:none}}
 
+
+/* Team HQ, partner center, store and high-refresh responsive polish */
+:root{--max:1440px;scrollbar-gutter:stable}
+html{scroll-behavior:smooth;scroll-padding-top:96px}
+body{min-width:320px;text-rendering:optimizeLegibility}
+img,video,canvas{max-width:100%}
+img{height:auto}
+.section{content-visibility:auto;contain-intrinsic-size:auto 760px}
+.topbar{contain:paint}
+.nav-links{gap:clamp(10px,1.35vw,22px);font-size:clamp(9px,.66vw,10px)}
+.nav{gap:clamp(14px,1.8vw,28px)}
+.wrap{width:min(var(--max),calc(100% - clamp(32px,5vw,88px)))}
+.hq-section{padding-top:72px;padding-bottom:72px}
+.hq-grid{display:grid;grid-template-columns:1.2fr 1fr 1fr 1fr;gap:12px}
+.hq-card{min-height:230px;padding:26px;display:flex;flex-direction:column;align-items:flex-start;justify-content:space-between;gap:18px;background:linear-gradient(145deg,#152438,#0a111b);border:1px solid var(--line);transition:border-color .18s ease,transform .18s ease}
+.hq-card:hover{border-color:var(--accent);transform:translateY(-3px)}
+.hq-card-feature{background:linear-gradient(145deg,#183958,#0c1724)}
+.hq-card-kicker,.proposal-label{color:var(--accent);font-size:9px;font-weight:950;letter-spacing:.19em;text-transform:uppercase}
+.hq-card strong{font-size:clamp(23px,2vw,34px);line-height:.98;letter-spacing:-.06em;text-transform:uppercase}
+.hq-card>span:not(.hq-card-kicker){color:var(--muted);font-size:12px;line-height:1.7}
+.hq-card b{font-size:9px;letter-spacing:.13em;color:var(--ink)}
+.hq-statusbar{display:grid;grid-template-columns:1.5fr repeat(3,1fr);gap:12px;margin-top:14px;padding:18px 22px;background:#0b121c;border:1px solid var(--line)}
+.hq-statusbar>div{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.hq-statusbar strong{font-size:11px;letter-spacing:.1em}
+.hq-statusbar small{color:var(--muted);font-size:10px}
+.hq-dot{width:8px;height:8px;border-radius:50%;background:#73d69b;box-shadow:0 0 10px rgba(115,214,155,.55)}
+.proposal-layout{display:grid;grid-template-columns:.9fr 1.1fr;gap:16px}
+.proposal-copy,.proposal-builder{padding:clamp(26px,4vw,48px);background:var(--panel);border:1px solid var(--line)}
+.proposal-copy{background:linear-gradient(145deg,#14283d,#0a111b)}
+.proposal-copy h3{margin:22px 0;font-size:clamp(34px,4vw,56px);line-height:.94;letter-spacing:-.07em;text-transform:uppercase}
+.proposal-copy p,.proposal-copy li{color:var(--muted);font-size:13px;line-height:1.85}
+.proposal-copy ul{padding-left:18px;margin:22px 0 28px}
+.proposal-form-head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:22px;padding-bottom:15px;border-bottom:1px solid var(--line)}
+.proposal-form-head span{color:var(--accent);font-size:9px;font-weight:900;letter-spacing:.17em}
+.proposal-form-head strong{font-size:11px;letter-spacing:.08em;text-transform:uppercase}
+.proposal-builder>label:not(.proposal-options label){display:block;margin:15px 0 7px;color:#dbe2e8;font-size:10px;font-weight:850;letter-spacing:.1em;text-transform:uppercase}
+.proposal-builder input:not([type=checkbox]),.proposal-builder textarea{width:100%;padding:13px 14px;background:#080f18;border:1px solid #2c4054;color:var(--ink);font:inherit;font-size:13px;border-radius:0}
+.proposal-builder input:focus,.proposal-builder textarea:focus{outline:2px solid var(--accent);outline-offset:1px}
+.proposal-options{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:12px 0 22px}
+.proposal-options label{display:flex;align-items:center;gap:9px;padding:12px;background:#0b121c;border:1px solid var(--line);color:#c9d1d8;font-size:11px;cursor:pointer}
+.proposal-options input{accent-color:var(--accent);width:16px;height:16px}
+.proposal-disclaimer{color:var(--muted);font-size:10px;line-height:1.7}
+.store-preview{display:grid;grid-template-columns:.8fr 1.2fr;min-height:320px;background:linear-gradient(125deg,#101b29,#080d14);border:1px solid var(--line);overflow:hidden}
+.store-number{display:grid;place-items:center;font-size:clamp(180px,27vw,360px);font-weight:1000;line-height:.8;letter-spacing:-.14em;color:rgba(89,184,255,.14);background:radial-gradient(circle at 50% 50%,rgba(89,184,255,.12),transparent 60%)}
+.store-copy{padding:clamp(28px,5vw,60px);align-self:center}
+.store-copy h3{margin:18px 0;font-size:clamp(34px,4vw,58px);line-height:.94;letter-spacing:-.07em;text-transform:uppercase}
+.store-copy p{max-width:600px;color:var(--muted);font-size:14px;line-height:1.85}
+.button,.hq-card{will-change:auto;transform:translateZ(0)}
+@media(min-width:1600px){:root{--max:1520px}.hero-content{max-width:980px}.section{padding-top:118px;padding-bottom:118px}}
+@media(max-width:1120px){.hq-grid{grid-template-columns:repeat(2,1fr)}.nav-links{gap:10px 14px}.proposal-layout{grid-template-columns:1fr 1fr}}
+@media(max-width:760px){.hq-statusbar{grid-template-columns:1fr 1fr}.proposal-layout,.store-preview{grid-template-columns:1fr}.store-number{min-height:190px;font-size:220px}.proposal-options{grid-template-columns:1fr 1fr}}
+@media(max-width:520px){.hq-grid{grid-template-columns:1fr}.hq-card{min-height:180px}.hq-statusbar{grid-template-columns:1fr 1fr;padding:14px}.proposal-options{grid-template-columns:1fr}.store-number{min-height:150px;font-size:180px}.wrap{width:calc(100% - 32px)}}
+@media(prefers-reduced-motion:reduce){.hq-card{transition:none}.hq-card:hover{transform:none}}
+
 </style>
 </head>
 <body>
@@ -454,7 +508,7 @@ body{background:#090a0d}
     <a class="brand" href="#home" aria-label="Freitas Racing home"><span class="brand-mark">FR</span><span>Freitas Racing</span></a>
     <button class="mobile-menu-toggle" type="button" aria-expanded="false" aria-controls="main-navigation">Menu ☰</button>
     <nav class="nav-links" id="main-navigation" aria-label="Main navigation">
-      <a href="#driver">Driver</a><a href="#program">2027 Program</a><a href="#build">RS1 Build</a><a href="#gallery">Media Gallery</a><a href="#results">Results</a><a href="#team-film">Team Film</a><a href="#team-news">News</a><a href="#media-kit">Media Kit</a><a href="#sponsors">Sponsors</a><a href="#partner-wall">Partners</a><a href="#fans">Fan Zone</a><a href="#contact">Contact</a>
+      <a href="#team-hq">Team HQ</a><a href="#driver">Driver</a><a href="#program">2027 Program</a><a href="#build">RS1 Build</a><a href="#gallery">Media Gallery</a><a href="#results">Results</a><a href="#team-film">Team Film</a><a href="#team-news">News</a><a href="#media-kit">Media Kit</a><a href="#sponsors">Sponsors</a><a href="#partner-proposal">Proposal</a><a href="#partner-wall">Partners</a><a href="#team-store">Team Store</a><a href="#fans">Fan Zone</a><a href="#contact">Contact</a>
     </nav>
     <div style="display:flex;align-items:center;gap:12px"> <a class="nav-cta" href="#sponsors">Partnership inquiries ↗</a></div>
   </div>
@@ -480,6 +534,20 @@ body{background:#090a0d}
     </div>
     <div class="hero-number-card" aria-label="Freitas Racing driver number 119"><span>DRIVER NUMBER</span><strong>119</strong><small>FREITAS RACING · NORCAL</small></div>
     <div class="hero-meta"><div>Driver<strong>Mason Freitas</strong></div><div>Based in<strong>Northern California</strong></div><div>Next chapter<strong>2027 · RZR RS1</strong></div></div>
+  </section>
+
+
+  <section class="section hq-section" id="team-hq">
+    <div class="wrap">
+      <div class="section-top"><div><div class="section-index">TEAM HQ / QUICK ACCESS</div><h2>One team.<br>One direction.</h2></div><p class="section-intro">A clean starting point for sponsors, media contacts, supporters, and the people following the #119 program. Confirmed information only.</p></div>
+      <div class="hq-grid">
+        <a class="hq-card hq-card-feature" href="#media-kit"><span class="hq-card-kicker">FOR BUSINESSES</span><strong>Partner with #119.</strong><span>Meet the program, review the media kit, and start a conversation.</span><b>OPEN PARTNER CENTER ↗</b></a>
+        <a class="hq-card" href="#build"><span class="hq-card-kicker">2027 PROGRAM</span><strong>RS1 development</strong><span>Follow the 2018 Polaris RZR RS1 program and upcoming build milestones.</span><b>VIEW BUILD TRACKER ↗</b></a>
+        <a class="hq-card" href="#gallery"><span class="hq-card-kicker">MEDIA ROOM</span><strong>Photos & film</strong><span>Browse real race photos and the Freitas Racing team film.</span><b>OPEN MEDIA ROOM ↗</b></a>
+        <a class="hq-card" href="#team-news"><span class="hq-card-kicker">TEAM UPDATES</span><strong>What's confirmed</strong><span>Read program notes, partner recognition, and verified milestones.</span><b>READ NEWSROOM ↗</b></a>
+      </div>
+      <div class="hq-statusbar"><div><span class="hq-dot"></span><strong>PROGRAM STATUS</strong><small>2026 season complete</small></div><div><strong>#119</strong><small>Driver number</small></div><div><strong>2027</strong><small>RS1 program in development</small></div><div><strong>NORCAL</strong><small>Home region</small></div></div>
+    </div>
   </section>
 
   <section class="section" id="driver">
@@ -582,6 +650,33 @@ body{background:#090a0d}
         <div class="dj-eq"><div class="dj-control"><label for="eq-low">LOW / BASS <output id="eq-low-value">0 dB</output></label><input id="eq-low" type="range" min="-12" max="12" value="0"></div><div class="dj-control"><label for="eq-mid">MID <output id="eq-mid-value">0 dB</output></label><input id="eq-mid" type="range" min="-12" max="12" value="0"></div><div class="dj-control"><label for="eq-high">HIGH / TREBLE <output id="eq-high-value">0 dB</output></label><input id="eq-high" type="range" min="-12" max="12" value="0"></div></div>
         <div class="dj-master"><strong>MASTER OUTPUT</strong><span>Use your device volume for final output level · Headphones recommended</span><button class="dj-btn" id="stop-all" type="button">STOP ALL</button></div>
         <p class="dj-note">Audio stays on your device. Choose audio files you have permission to use. Tracks are not uploaded or stored on the website. Some iPhone browsers require a tap on Play before audio can start.</p>
+      </div>
+    </div>
+  </section>
+
+
+  <section class="section proposal-section" id="partner-proposal">
+    <div class="wrap">
+      <div class="section-top"><div><div class="section-index">PARTNER CENTER / COLLABORATION BUILDER</div><h2>Let's build<br>something real.</h2></div><p class="section-intro">A starting point for a business conversation. Choose the areas you would like to discuss and prepare a clear outline for the team. All ideas are subject to discussion and approval.</p></div>
+      <div class="proposal-layout">
+        <div class="proposal-copy"><span class="proposal-label">FREITAS RACING · #119</span><h3>A partnership should make sense for both sides.</h3><p>Freitas Racing is open to conversations about equipment, parts, apparel, decals, services, and financial support. We focus on genuine relationships, clear communication, and realistic opportunities.</p><ul><li>No invented audience figures or sales promises.</li><li>Partner placement is agreed before being displayed.</li><li>A parent or guardian is involved in partnership decisions.</li></ul><a class="button" href="assets/documents/freitas-racing-sponsor-media-kit.pdf" target="_blank" rel="noopener noreferrer">Read the sponsor media kit ↗</a></div>
+        <form class="proposal-builder" id="proposal-builder">
+          <div class="proposal-form-head"><span>01 / YOUR BUSINESS</span><strong>Start a conversation</strong></div>
+          <label for="proposal-company">Business / brand name</label><input id="proposal-company" name="company" required autocomplete="organization" placeholder="Company name">
+          <label for="proposal-contact">Contact person</label><input id="proposal-contact" name="contact" required autocomplete="name" placeholder="Your name">
+          <label for="proposal-email">Business email</label><input id="proposal-email" name="email" type="email" required autocomplete="email" placeholder="you@company.com">
+          <span class="proposal-label">02 / WHAT WOULD YOU LIKE TO DISCUSS?</span>
+          <div class="proposal-options">
+            <label><input type="checkbox" name="support" value="Product or equipment support"> Product / equipment</label>
+            <label><input type="checkbox" name="support" value="Parts or services"> Parts / services</label>
+            <label><input type="checkbox" name="support" value="Apparel or custom decals"> Apparel / decals</label>
+            <label><input type="checkbox" name="support" value="Financial sponsorship"> Financial support</label>
+            <label><input type="checkbox" name="support" value="Content or promotional collaboration"> Content collaboration</label>
+          </div>
+          <label for="proposal-notes">Anything else we should know? (optional)</label><textarea id="proposal-notes" name="notes" rows="3" placeholder="Share a few details about your idea..."></textarea>
+          <button class="button primary" type="submit">Prepare partnership email ↗</button>
+          <p class="proposal-disclaimer" id="proposal-status" role="status" aria-live="polite">This prepares an email draft for review. It does not send anything automatically.</p>
+        </form>
       </div>
     </div>
   </section>
@@ -694,6 +789,14 @@ body{background:#090a0d}
   </section>
   <div class="gallery-lightbox" id="gallery-lightbox" role="dialog" aria-modal="true" aria-label="Expanded race photograph"><button type="button" id="lightbox-close">CLOSE ✕</button><img id="lightbox-image" alt="Expanded Freitas Racing photograph"></div>
   <button class="back-top" id="back-top" type="button" aria-label="Back to top">↑</button>
+
+
+  <section class="section store-section" id="team-store">
+    <div class="wrap">
+      <div class="section-top"><div><div class="section-index">FREITAS RACING / TEAM STORE</div><h2>Wear the number.</h2></div><p class="section-intro">A future home for official team apparel and #119 gear. No products are listed for sale until designs, availability, and ordering details are confirmed.</p></div>
+      <div class="store-preview"><div class="store-number" aria-hidden="true">119</div><div class="store-copy"><span class="proposal-label">MERCHANDISE PROGRAM · IN DEVELOPMENT</span><h3>Official team gear is on the roadmap.</h3><p>Freitas Racing is developing its team identity and apparel program with its official custom apparel partner, DYEWAVE. Product drops and ordering information will be posted here when they're ready.</p><a class="button primary" href="mailto:freitasracing.team@gmail.com?subject=Freitas%20Racing%20Team%20Merchandise%20Interest">Ask about future team gear ↗</a></div></div>
+    </div>
+  </section>
 
   <section class="section" id="contact">
     <div class="wrap">
