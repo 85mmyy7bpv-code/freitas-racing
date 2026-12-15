@@ -222,6 +222,22 @@ body{background:#080b0f}
 .rs1-photo{display:grid;grid-template-columns:1fr 1fr;gap:8px;overflow:hidden;min-height:360px;background:#080b10;border:1px solid rgba(255,255,255,.16);}
 .rs1-photo img{display:block;width:100%;height:100%;min-height:360px;object-fit:cover;object-position:center;}
 @media(max-width:760px){.rs1-photo{min-height:260px;gap:5px}.rs1-photo img{min-height:260px}}
+
+/* Sponsor-accurate refresh + fan zone */
+.supporter-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:16px}
+.supporter-card{min-height:330px;padding:clamp(28px,4vw,48px);display:flex;flex-direction:column;justify-content:space-between;background:linear-gradient(145deg,#202b39,#0d131c);border:1px solid rgba(255,255,255,.15);box-shadow:0 24px 70px rgba(0,0,0,.25)}
+.supporter-eyebrow,.fans-label{color:var(--accent);font-size:10px;font-weight:900;letter-spacing:.2em;text-transform:uppercase}
+.supporter-name{margin:26px 0;font-size:clamp(36px,5vw,58px);font-weight:950;line-height:.94;letter-spacing:-.065em;text-transform:uppercase}
+.supporter-card p,.supporter-note{color:var(--muted);font-size:13px;line-height:1.8}
+.supporter-status{align-self:flex-start;padding:8px 11px;border:1px solid rgba(213,255,67,.4);color:var(--accent);font-size:9px;font-weight:900;letter-spacing:.14em;text-transform:uppercase}
+.supporter-note{margin:18px 0 0}
+.fans-panel{display:grid;grid-template-columns:1fr .8fr;gap:18px;padding:clamp(28px,5vw,55px);background:linear-gradient(120deg,#172536,#0a1018);border:1px solid rgba(255,255,255,.14);box-shadow:0 24px 70px rgba(0,0,0,.22)}
+.fans-panel h3{margin:18px 0;font-size:clamp(42px,6vw,72px);line-height:.88;letter-spacing:-.075em;text-transform:uppercase}
+.fans-panel p{max-width:450px;color:var(--muted);font-size:14px;line-height:1.85;margin-bottom:25px}
+.fans-side{min-height:250px;display:flex;flex-direction:column;align-items:center;justify-content:center;border:1px solid rgba(255,255,255,.1);background:radial-gradient(circle,rgba(213,255,67,.12),transparent 60%)}
+.fans-number{font-size:clamp(120px,20vw,230px);font-weight:1000;line-height:.8;letter-spacing:-.1em;color:rgba(255,255,255,.12)}
+.fans-side span{margin-top:24px;color:var(--accent);font-size:9px;font-weight:900;letter-spacing:.16em;text-align:center}
+@media(max-width:760px){.supporter-grid,.fans-panel{grid-template-columns:1fr}.fans-side{min-height:190px}}
 </style>
 </head>
 <body>
@@ -229,9 +245,9 @@ body{background:#080b0f}
   <div class="wrap nav">
     <a class="brand" href="#home" aria-label="Freitas Racing home"><span class="brand-mark">FR</span><span>Freitas Racing</span></a>
     <nav class="nav-links" aria-label="Main navigation">
-      <a href="#driver">Driver</a><a href="#journey">Journey</a><a href="#program">2027 Program</a><a href="#rs1">RS1</a><a href="#results">Results</a><a href="#media-kit">Media Kit</a><a href="#dj">DJ Studio</a><a href="#partners">Partners</a><a href="#contact">Contact</a>
+      <a href="#driver">Driver</a><a href="#program">2027 Program</a><a href="#rs1">Race Machine</a><a href="#results">Results</a><a href="#sponsors">Sponsors</a><a href="#fans">Fans</a><a href="#contact">Contact</a>
     </nav>
-    <div style="display:flex;align-items:center;gap:12px"><a class="nav-secret" href="secret/" aria-label="Open alternate website" title="MF">MF</a><a class="nav-cta" href="#partners">Partnership inquiries ↗</a></div>
+    <div style="display:flex;align-items:center;gap:12px"><a class="nav-secret" href="secret/" aria-label="Open alternate website" title="MF">MF</a><a class="nav-cta" href="#sponsors">Partnership inquiries ↗</a></div>
   </div>
 </header>
 <section class="intro" aria-label="Freitas Racing cinematic brand introduction">
@@ -252,7 +268,7 @@ body{background:#080b0f}
       <div class="kicker">Northern California · Side-by-side racing</div>
       <h1>Built to<span>Progress.</span></h1>
       <p class="hero-copy">A driver with a reason to race, a program with room to grow, and a commitment to earn every next step. This is Freitas Racing.</p>
-      <div class="hero-actions"><a class="button primary" href="#driver">Meet the driver ↗</a><a class="button" href="#partners">Explore partnerships</a></div>
+      <div class="hero-actions"><a class="button primary" href="#driver">Meet the driver ↗</a><a class="button" href="#sponsors">Explore partnerships</a></div>
     </div>
     <div class="hero-meta"><div>Driver<strong>Mason Freitas</strong></div><div>Based in<strong>Northern California</strong></div><div>Next chapter<strong>2027 · RZR RS1</strong></div></div>
   </section>
@@ -332,12 +348,33 @@ body{background:#080b0f}
     </div>
   </section>
 
-  <section class="section" id="partners">
+  <section class="section" id="sponsors">
     <div class="wrap">
-      <div class="section-top"><div><div class="section-index">06 / Partner with us</div><h2>Built together.</h2></div><p class="section-intro">Freitas Racing is open to genuine relationships with brands and businesses that believe in off-road racing and the development of emerging drivers.</p></div>
-      <div class="partner-panel">
-        <div class="partner-copy"><h3>A partnership with purpose.</h3><p>Freitas Racing values reliable products, honest communication, and long-term relationships. Partnership support can help strengthen the racing program while giving brands an opportunity to be represented through race participation, team content, and respectful brand exposure. All proposed support and deliverables are discussed directly with the team and a parent/guardian.</p></div>
-        <div class="partner-cta"><div class="section-index">Sponsorship &amp; support</div><h3>Let's build the next season.</h3><p>Interested in discussing product support, a partnership, or the Freitas Racing program? Get in touch.</p><a class="button primary" href="mailto:freitasracing.team@gmail.com?subject=Freitas%20Racing%20Partnership%20Inquiry">Start a conversation ↗</a></div>
+      <div class="section-top"><div><div class="section-index">07 / Sponsors & supporters</div><h2>Earned. Not assumed.</h2></div><p class="section-intro">We believe every partnership should be genuine. This page recognizes the support we have today while making room for future relationships.</p></div>
+      <div class="supporter-grid">
+        <article class="supporter-card">
+          <div class="supporter-eyebrow">Current supporter</div>
+          <div class="supporter-name">Andy Rocha<br>Trucking</div>
+          <p>Freitas Racing appreciates the support of Andy Rocha Trucking.</p>
+          <span class="supporter-status">Recognized supporter</span>
+        </article>
+        <article class="partner-cta">
+          <div class="section-index">Future partnerships</div>
+          <h3>Make the next chapter possible.</h3>
+          <p>We are open to conversations with businesses and brands interested in supporting a developing Northern California side-by-side racing program. Every potential partnership is discussed honestly with the team and a parent/guardian.</p>
+          <a class="button primary" href="mailto:freitasracing.team@gmail.com?subject=Freitas%20Racing%20Partnership%20Inquiry">Discuss a partnership ↗</a>
+        </article>
+      </div>
+      <p class="supporter-note">Only confirmed supporters are displayed here. No other brand is represented as a sponsor or partner.</p>
+    </div>
+  </section>
+
+  <section class="section" id="fans">
+    <div class="wrap">
+      <div class="section-top"><div><div class="section-index">08 / The fan zone</div><h2>Follow the journey.</h2></div><p class="section-intro">From race-day moments to the work behind the scenes, this is where supporters can keep up with Freitas Racing.</p></div>
+      <div class="fans-panel">
+        <div><span class="fans-label">Follow along</span><h3>Every lap.<br>Every update.</h3><p>See photos, race updates, and behind-the-scenes moments from the Freitas Racing program.</p><a class="button primary" href="https://www.instagram.com/masonfreitas119/" target="_blank" rel="noopener noreferrer">Follow @masonfreitas119 ↗</a></div>
+        <div class="fans-side"><div class="fans-number">119</div><span>THANK YOU FOR BEING PART OF THE JOURNEY</span></div>
       </div>
     </div>
   </section>
