@@ -91,6 +91,43 @@ h2{margin:10px 0 0;font-size:clamp(42px,6.3vw,76px);line-height:.92;letter-spaci
 .contact-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
 .contact-actions .button{border-color:#20291a;color:#17200e}
 .contact-actions .button.primary{background:#171d13;color:var(--ink);border-color:#171d13}
+
+/* Freitas Racing DJ workstation */
+.dj-studio{background:linear-gradient(145deg,#111315,#08090a 70%);border:1px solid #45494d;padding:clamp(18px,3vw,30px);box-shadow:0 24px 70px rgba(0,0,0,.35)}
+.dj-topline{display:flex;justify-content:space-between;align-items:center;gap:16px;padding-bottom:18px;border-bottom:1px solid #34383c}
+.dj-brand{font-size:11px;font-weight:950;letter-spacing:.22em;text-transform:uppercase;color:#e6e8e9}
+.dj-status{display:flex;align-items:center;gap:8px;color:#aeb3b7;font-size:9px;font-weight:900;letter-spacing:.16em;text-transform:uppercase}
+.dj-led{width:7px;height:7px;border-radius:50%;background:#aeb3b7;box-shadow:0 0 12px currentColor}
+.dj-led.live{background:#d7dadd;color:#d7dadd}
+.dj-decks{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:16px}
+.dj-deck{min-width:0;padding:18px;background:linear-gradient(145deg,#222629,#111315);border:1px solid #42474b}
+.dj-deck-head{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:14px}
+.dj-deck-head strong{font-size:12px;letter-spacing:.16em}
+.dj-deck-head span{font-size:9px;color:#9da4a9;letter-spacing:.14em}
+.dj-track{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:#dce0e2;font-size:12px;font-weight:800;margin-bottom:12px}
+.dj-wave{display:block;width:100%;height:64px;background:#090a0b;border:1px solid #353a3e}
+.dj-time{display:flex;justify-content:space-between;color:#a2a9ae;font:10px ui-monospace,monospace;margin:8px 0}
+.dj-load{display:inline-flex;align-items:center;justify-content:center;min-height:36px;padding:0 12px;border:1px solid #777e84;color:#e7e9ea;font-size:9px;font-weight:900;letter-spacing:.12em;text-transform:uppercase;cursor:pointer}
+.dj-load input{display:none}
+.dj-controls{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.dj-btn{min-height:38px;padding:0 13px;background:#24292d;border:1px solid #565e64;color:#f0f1f2;font-size:9px;font-weight:900;letter-spacing:.1em;text-transform:uppercase;cursor:pointer}
+.dj-btn:hover,.dj-load:hover{background:#e4e7e9;color:#111315;border-color:#e4e7e9}
+.dj-btn:disabled{opacity:.35;cursor:not-allowed}
+.dj-btn.active{background:#cdd2d5;color:#111315}
+.dj-fader{width:100%;accent-color:#d5d9dc;cursor:pointer}
+.dj-mix{display:grid;grid-template-columns:1fr 1fr 1fr;gap:18px;margin-top:14px;padding:20px;background:#191d20;border:1px solid #444a4f}
+.dj-control label{display:flex;justify-content:space-between;gap:8px;color:#c4c9cd;font-size:9px;font-weight:900;letter-spacing:.12em;text-transform:uppercase;margin-bottom:9px}
+.dj-control output{color:#fff;font:10px ui-monospace,monospace}
+.dj-mix .dj-control input{width:100%;accent-color:#d5d9dc}
+.dj-eq{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:14px}
+.dj-eq .dj-control{padding:13px;background:#191d20;border:1px solid #444a4f}
+.dj-eq input{writing-mode:vertical-lr;direction:rtl;height:72px;width:100%;accent-color:#d5d9dc}
+.dj-master{display:flex;align-items:center;justify-content:space-between;gap:15px;margin-top:16px;padding-top:15px;border-top:1px solid #34383c;color:#aeb4b8;font-size:10px}
+.dj-master strong{color:#eef0f1;letter-spacing:.12em}
+.dj-note{margin:14px 0 0;color:#92999e;font-size:11px;line-height:1.7}
+.dj-hidden-audio{display:none}
+@media(max-width:700px){.dj-decks{grid-template-columns:1fr}.dj-mix{grid-template-columns:1fr}.dj-topline{align-items:flex-start;flex-direction:column}.dj-master{align-items:flex-start;flex-direction:column}}
+
 .footer{padding:28px 0 34px;display:flex;justify-content:space-between;gap:20px;color:#818a7e;font-size:9px;font-weight:800;letter-spacing:.16em;text-transform:uppercase}
 .footer strong{color:var(--ink)}
 @media(max-width:850px){.nav{align-items:flex-start;padding:17px 0;flex-direction:column;gap:15px}.nav-links{width:100%;flex-wrap:wrap;gap:13px 20px}.nav-cta{display:none}.hero{min-height:600px}.hero-meta{left:24px;right:auto}.section{padding:75px 0}.section-top{align-items:flex-start;flex-direction:column}.profile-grid,.program,.radio-panel,.partner-panel{grid-template-columns:1fr}.profile-visual{min-height:330px}.timeline{grid-template-columns:1fr}.timeline article+article{border-left:0;border-top:1px solid var(--line)}.contact-band{align-items:flex-start;flex-direction:column}}
@@ -133,7 +170,7 @@ h2{margin:10px 0 0;font-size:clamp(42px,6.3vw,76px);line-height:.92;letter-spaci
   <div class="wrap nav">
     <a class="brand" href="#home" aria-label="Freitas Racing home"><span class="brand-mark">FR</span><span>Freitas Racing</span></a>
     <nav class="nav-links" aria-label="Main navigation">
-      <a href="#driver">Driver</a><a href="#journey">Journey</a><a href="#program">2027 Program</a><a href="#radio">Radio</a><a href="#partners">Partners</a><a href="#contact">Contact</a>
+      <a href="#driver">Driver</a><a href="#journey">Journey</a><a href="#program">2027 Program</a><a href="#radio">Radio</a><a href="#dj">DJ Studio</a><a href="#partners">Partners</a><a href="#contact">Contact</a>
     </nav>
     <div style="display:flex;align-items:center;gap:12px"><a class="nav-secret" href="secret/" aria-label="Open alternate website" title="MF">MF</a><a class="nav-cta" href="#partners">Partnership inquiries ↗</a></div>
   </div>
@@ -211,9 +248,27 @@ h2{margin:10px 0 0;font-size:clamp(42px,6.3vw,76px);line-height:.92;letter-spaci
     </div>
   </section>
 
+
+  <section class="section" id="dj">
+    <div class="wrap">
+      <div class="section-top"><div><div class="section-index">05 / Freitas Racing DJ workstation</div><h2>Take control.</h2></div><p class="section-intro">A custom two-deck mixing desk. Load your own audio, cue tracks, blend both decks, and shape the sound with hands-on controls.</p></div>
+      <div class="dj-studio" aria-label="Freitas Racing DJ workstation">
+        <div class="dj-topline"><div class="dj-brand">FR / MIX LAB <span style="color:#92999e">— BLACK CHROME EDITION</span></div><div class="dj-status"><span class="dj-led" id="dj-led"></span><span id="dj-status">SYSTEM STANDBY</span></div></div>
+        <div class="dj-decks">
+          <article class="dj-deck"><div class="dj-deck-head"><strong>DECK A</strong><span>PLAYER 01</span></div><div class="dj-track" id="track-a">No track loaded</div><canvas class="dj-wave" id="wave-a" aria-label="Deck A waveform visualization"></canvas><div class="dj-time"><span id="time-a">00:00</span><span id="duration-a">00:00</span></div><label class="dj-load">LOAD AUDIO<input id="file-a" type="file" accept="audio/*"></label><div class="dj-controls"><button class="dj-btn" id="play-a" type="button" disabled>PLAY / PAUSE</button><button class="dj-btn" id="cue-a" type="button" disabled>CUE</button><button class="dj-btn" id="loop-a" type="button" disabled>LOOP 4</button></div><div class="dj-control" style="margin-top:14px"><label for="seek-a">TRACK POSITION</label><input class="dj-fader" id="seek-a" type="range" min="0" max="1000" value="0" disabled></div><audio class="dj-hidden-audio" id="audio-a" preload="metadata"></audio></article>
+          <article class="dj-deck"><div class="dj-deck-head"><strong>DECK B</strong><span>PLAYER 02</span></div><div class="dj-track" id="track-b">No track loaded</div><canvas class="dj-wave" id="wave-b" aria-label="Deck B waveform visualization"></canvas><div class="dj-time"><span id="time-b">00:00</span><span id="duration-b">00:00</span></div><label class="dj-load">LOAD AUDIO<input id="file-b" type="file" accept="audio/*"></label><div class="dj-controls"><button class="dj-btn" id="play-b" type="button" disabled>PLAY / PAUSE</button><button class="dj-btn" id="cue-b" type="button" disabled>CUE</button><button class="dj-btn" id="loop-b" type="button" disabled>LOOP 4</button></div><div class="dj-control" style="margin-top:14px"><label for="seek-b">TRACK POSITION</label><input class="dj-fader" id="seek-b" type="range" min="0" max="1000" value="0" disabled></div><audio class="dj-hidden-audio" id="audio-b" preload="metadata"></audio></article>
+        </div>
+        <div class="dj-mix"><div class="dj-control"><label for="gain-a">DECK A LEVEL <output id="gain-a-value">80%</output></label><input id="gain-a" type="range" min="0" max="100" value="80"></div><div class="dj-control"><label for="crossfader">CROSSFADER <output id="cross-value">CENTER</output></label><input id="crossfader" type="range" min="0" max="100" value="50"></div><div class="dj-control"><label for="gain-b">DECK B LEVEL <output id="gain-b-value">80%</output></label><input id="gain-b" type="range" min="0" max="100" value="80"></div></div>
+        <div class="dj-eq"><div class="dj-control"><label for="eq-low">LOW / BASS <output id="eq-low-value">0 dB</output></label><input id="eq-low" type="range" min="-12" max="12" value="0"></div><div class="dj-control"><label for="eq-mid">MID <output id="eq-mid-value">0 dB</output></label><input id="eq-mid" type="range" min="-12" max="12" value="0"></div><div class="dj-control"><label for="eq-high">HIGH / TREBLE <output id="eq-high-value">0 dB</output></label><input id="eq-high" type="range" min="-12" max="12" value="0"></div></div>
+        <div class="dj-master"><strong>MASTER OUTPUT</strong><span>Use your device volume for final output level · Headphones recommended</span><button class="dj-btn" id="stop-all" type="button">STOP ALL</button></div>
+        <p class="dj-note">Audio stays on your device. Choose audio files you have permission to use. Tracks are not uploaded or stored on the website. Some iPhone browsers require a tap on Play before audio can start.</p>
+      </div>
+    </div>
+  </section>
+
   <section class="section" id="partners">
     <div class="wrap">
-      <div class="section-top"><div><div class="section-index">05 / Partner with us</div><h2>Built together.</h2></div><p class="section-intro">Freitas Racing is open to genuine relationships with brands and businesses that believe in off-road racing and the development of emerging drivers.</p></div>
+      <div class="section-top"><div><div class="section-index">06 / Partner with us</div><h2>Built together.</h2></div><p class="section-intro">Freitas Racing is open to genuine relationships with brands and businesses that believe in off-road racing and the development of emerging drivers.</p></div>
       <div class="partner-panel">
         <div class="partner-copy"><h3>A partnership with purpose.</h3><p>Freitas Racing values reliable products, honest communication, and long-term relationships. Partnership support can help strengthen the racing program while giving brands an opportunity to be represented through race participation, team content, and respectful brand exposure. All proposed support and deliverables are discussed directly with the team and a parent/guardian.</p></div>
         <div class="partner-cta"><div class="section-index">Sponsorship &amp; support</div><h3>Let's build the next season.</h3><p>Interested in discussing product support, a partnership, or the Freitas Racing program? Get in touch.</p><a class="button primary" href="mailto:freitasracing.team@gmail.com?subject=Freitas%20Racing%20Partnership%20Inquiry">Start a conversation ↗</a></div>
@@ -233,5 +288,6 @@ h2{margin:10px 0 0;font-size:clamp(42px,6.3vw,76px);line-height:.92;letter-spaci
   </section>
 </main>
 <footer class="wrap footer"><span>© 2026 <strong>Freitas Racing</strong>. All rights reserved.</span><span>Northern California · Side-by-side racing</span></footer>
+  <script src="assets/dj-studio.js" defer></script>
 </body>
 </html>
