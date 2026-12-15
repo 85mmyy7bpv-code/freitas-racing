@@ -102,7 +102,7 @@ h2{margin:10px 0 0;font-size:clamp(42px,6.3vw,76px);line-height:.92;letter-spaci
 .dj-status{display:flex;align-items:center;gap:8px;color:#aeb3b7;font-size:9px;font-weight:900;letter-spacing:.16em;text-transform:uppercase}
 .dj-led{width:7px;height:7px;border-radius:50%;background:#aeb3b7;box-shadow:0 0 12px currentColor}
 .dj-led.live{background:#d7dadd;color:#d7dadd}
-.dj-decks{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:16px}
+.dj-decks{display:grid;grid-template-columns:minmax(0,1fr);gap:14px;margin-top:16px}.dj-single-deck{max-width:760px;margin-inline:auto}.dj-single-mix{grid-template-columns:minmax(0,1fr) auto;align-items:center;max-width:760px;margin-inline:auto}.dj-single-mix .dj-control{min-width:0}.dj-single-mix .dj-btn{min-width:110px}
 .dj-deck{min-width:0;padding:18px;background:linear-gradient(145deg,#222629,#111315);border:1px solid #42474b}
 .dj-deck-head{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:14px}
 .dj-deck-head strong{font-size:12px;letter-spacing:.16em}
@@ -129,7 +129,7 @@ h2{margin:10px 0 0;font-size:clamp(42px,6.3vw,76px);line-height:.92;letter-spaci
 .dj-master strong{color:#eef0f1;letter-spacing:.12em}
 .dj-note{margin:14px 0 0;color:#92999e;font-size:11px;line-height:1.7}
 .dj-hidden-audio{display:none}
-@media(max-width:700px){.dj-decks{grid-template-columns:1fr}.dj-mix{grid-template-columns:1fr}.dj-topline{align-items:flex-start;flex-direction:column}.dj-master{align-items:flex-start;flex-direction:column}}
+@media(max-width:700px){.dj-mix{grid-template-columns:1fr}.dj-single-mix{grid-template-columns:1fr}.dj-single-mix .dj-btn{width:100%}.dj-topline{align-items:flex-start;flex-direction:column}.dj-master{align-items:flex-start;flex-direction:column}}
 
 
 /* Editorial paint-art direction */
@@ -659,11 +659,36 @@ img{height:auto}
       <div class="section-top"><div><div class="section-index">EXTRA / Team workshop</div><h2>Team workshop.</h2></div><p class="section-intro">A separate behind-the-scenes extra. This is not part of the racing program or sponsor offering.</p></div>
       <div class="dj-studio" aria-label="Freitas Racing DJ workstation">
         <div class="dj-topline"><div class="dj-brand">FR / MIX LAB <span style="color:#92999e">— BLACK CHROME EDITION</span></div><div class="dj-status"><span class="dj-led" id="dj-led"></span><span id="dj-status">SYSTEM STANDBY</span></div></div>
-        <div class="dj-decks">
-          <article class="dj-deck"><div class="dj-deck-head"><strong>DECK A</strong><span>PLAYER 01</span></div><div class="dj-track" id="track-a">No track loaded</div><select class="dj-track-select" id="preset-a" aria-label="Choose a built-in track for Deck A"><option value="">SELECT BUILT-IN TRACK</option><option value="assets/audio/High%20Noon%20(feat.%20Gunna)%202.mp3">High Noon (feat. Gunna)</option></select><canvas class="dj-wave" id="wave-a" aria-label="Deck A waveform visualization"></canvas><div class="dj-time"><span id="time-a">00:00</span><span id="duration-a">00:00</span></div><label class="dj-load">LOAD AUDIO<input id="file-a" type="file" accept="audio/*"></label><div class="dj-controls"><button class="dj-btn" id="play-a" type="button" disabled>PLAY / PAUSE</button><button class="dj-btn" id="cue-a" type="button" disabled>CUE</button><button class="dj-btn" id="loop-a" type="button" disabled>LOOP 4</button></div><div class="dj-control" style="margin-top:14px"><label for="seek-a">TRACK POSITION</label><input class="dj-fader" id="seek-a" type="range" min="0" max="1000" value="0" disabled></div><audio class="dj-hidden-audio" id="audio-a" preload="metadata"></audio></article>
-          <article class="dj-deck"><div class="dj-deck-head"><strong>DECK B</strong><span>PLAYER 02</span></div><div class="dj-track" id="track-b">No track loaded</div><select class="dj-track-select" id="preset-b" aria-label="Choose a built-in track for Deck B"><option value="">SELECT BUILT-IN TRACK</option><option value="assets/audio/High%20Noon%20(feat.%20Gunna)%202.mp3">High Noon (feat. Gunna)</option></select><canvas class="dj-wave" id="wave-b" aria-label="Deck B waveform visualization"></canvas><div class="dj-time"><span id="time-b">00:00</span><span id="duration-b">00:00</span></div><label class="dj-load">LOAD AUDIO<input id="file-b" type="file" accept="audio/*"></label><div class="dj-controls"><button class="dj-btn" id="play-b" type="button" disabled>PLAY / PAUSE</button><button class="dj-btn" id="cue-b" type="button" disabled>CUE</button><button class="dj-btn" id="loop-b" type="button" disabled>LOOP 4</button></div><div class="dj-control" style="margin-top:14px"><label for="seek-b">TRACK POSITION</label><input class="dj-fader" id="seek-b" type="range" min="0" max="1000" value="0" disabled></div><audio class="dj-hidden-audio" id="audio-b" preload="metadata"></audio></article>
+        <div class="dj-decks dj-single-deck">
+          <article class="dj-deck">
+            <div class="dj-deck-head"><strong>DECK A</strong><span>PLAYER 01</span></div>
+            <div class="dj-track" id="track-a">No track loaded</div>
+            <select class="dj-track-select" id="preset-a" aria-label="Choose a built-in track for Deck A">
+              <option value="">SELECT BUILT-IN TRACK</option>
+              <option value="assets/audio/High%20Noon%20(feat.%20Gunna)%202.mp3">High Noon (feat. Gunna)</option>
+            </select>
+            <canvas class="dj-wave" id="wave-a" aria-label="Deck A waveform visualization"></canvas>
+            <div class="dj-time"><span id="time-a">00:00</span><span id="duration-a">00:00</span></div>
+            <label class="dj-load">LOAD AUDIO<input id="file-a" type="file" accept="audio/*"></label>
+            <div class="dj-controls">
+              <button class="dj-btn" id="play-a" type="button" disabled>PLAY</button>
+              <button class="dj-btn" id="cue-a" type="button" disabled>CUE</button>
+              <button class="dj-btn" id="loop-a" type="button" disabled>LOOP 4</button>
+            </div>
+            <div class="dj-control" style="margin-top:14px">
+              <label for="seek-a">TRACK POSITION</label>
+              <input class="dj-fader" id="seek-a" type="range" min="0" max="1000" value="0" disabled>
+            </div>
+            <audio class="dj-hidden-audio" id="audio-a" preload="metadata"></audio>
+          </article>
         </div>
-        <div class="dj-mix"><div class="dj-control"><label for="gain-a">DECK A LEVEL <output id="gain-a-value">80%</output></label><input id="gain-a" type="range" min="0" max="100" value="80"></div><div class="dj-control"><label for="crossfader">CROSSFADER <output id="cross-value">CENTER</output></label><input id="crossfader" type="range" min="0" max="100" value="50"></div><div class="dj-control"><label for="gain-b">DECK B LEVEL <output id="gain-b-value">80%</output></label><input id="gain-b" type="range" min="0" max="100" value="80"></div></div>
+        <div class="dj-mix dj-single-mix">
+          <div class="dj-control">
+            <label for="master-gain">MASTER LEVEL <output id="master-gain-value">80%</output></label>
+            <input id="master-gain" type="range" min="0" max="100" value="80">
+          </div>
+          <button class="dj-btn" id="stop-all" type="button">STOP</button>
+        </div>
         <div class="dj-eq"><div class="dj-control"><label for="eq-low">LOW / BASS <output id="eq-low-value">0 dB</output></label><input id="eq-low" type="range" min="-12" max="12" value="0"></div><div class="dj-control"><label for="eq-mid">MID <output id="eq-mid-value">0 dB</output></label><input id="eq-mid" type="range" min="-12" max="12" value="0"></div><div class="dj-control"><label for="eq-high">HIGH / TREBLE <output id="eq-high-value">0 dB</output></label><input id="eq-high" type="range" min="-12" max="12" value="0"></div></div>
         <div class="dj-master"><strong>MASTER OUTPUT</strong><span>Use your device volume for final output level · Headphones recommended</span><button class="dj-btn" id="stop-all" type="button">STOP ALL</button></div>
         <p class="dj-note">Audio stays on your device. Choose audio files you have permission to use. Tracks are not uploaded or stored on the website. Some iPhone browsers require a tap on Play before audio can start.</p>
