@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#090a0d">
 <meta name="referrer" content="strict-origin-when-cross-origin">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; object-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self' data:; connect-src 'self'; form-action 'self' mailto: https:; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; object-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self' data:; connect-src 'self'; frame-src https://form.jotform.com; form-action 'self' mailto: https:; upgrade-insecure-requests">
 <meta name="description" content="Freitas Racing is a Northern California side-by-side racing program led by Mason Freitas. Follow the driver, the program, and the next chapter.">
 <meta property="og:title" content="Freitas Racing #119 — Built to Progress">
 <meta property="og:description" content="Northern California side-by-side racing. Meet the driver, follow the program, and explore partnership opportunities.">
@@ -340,7 +340,7 @@ body{background:#080b0f}
 
 
 /* Partnership inquiry + mobile navigation refinements */
-.partnership-form{margin-top:18px;padding:clamp(22px,4vw,38px);background:linear-gradient(145deg,#121e2b,#090e15);border:1px solid rgba(255,255,255,.14)}
+.partnership-form{margin-top:18px;padding:clamp(22px,4vw,38px);background:linear-gradient(145deg,#121e2b,#090e15);border:1px solid rgba(255,255,255,.14)}\n.jotform-frame{width:100%;min-height:900px;margin-top:20px;overflow:hidden;background:#fff;border:1px solid rgba(255,255,255,.14)}\n.jotform-frame iframe{display:block;width:100%;min-height:900px;border:0;background:#fff}
 .partnership-form h3{margin:0 0 8px;font-size:clamp(25px,3vw,36px);letter-spacing:-.05em;text-transform:uppercase}
 .partnership-form>p{max-width:680px;color:var(--muted);font-size:13px;line-height:1.8}
 .inquiry-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:20px}
@@ -757,20 +757,14 @@ img{height:auto}
       </div>
       <p class="supporter-note">Freitas Racing recognizes Andy Rocha Trucking as a supporter and DYEWAVE as its official custom apparel partner.</p>
 
-      <form class="partnership-form" id="partnership-inquiry">
-        <h3>Start a partnership conversation.</h3>
-        <p>Tell us a little about your business and how you would like to connect. This form opens an email draft for the team; a parent or guardian is involved in partnership decisions.</p>
-        <div class="inquiry-grid">
-          <div class="inquiry-field"><label for="inquiry-business">Business / brand</label><input id="inquiry-business" name="business" autocomplete="organization" required placeholder="Your company name"></div>
-          <div class="inquiry-field"><label for="inquiry-contact">Your name</label><input id="inquiry-contact" name="contact" autocomplete="name" required placeholder="Contact person"></div>
-          <div class="inquiry-field"><label for="inquiry-email">Email address</label><input id="inquiry-email" name="email" type="email" autocomplete="email" required placeholder="you@company.com"></div>
-          <div class="inquiry-field"><label for="inquiry-interest">Partnership interest</label><select id="inquiry-interest" name="interest" required><option value="">Choose an area</option><option>Product or equipment support</option><option>Apparel or decals</option><option>Financial sponsorship</option><option>Media or promotional collaboration</option><option>Other</option></select></div>
-          <div class="inquiry-field full"><label for="inquiry-message">Message</label><textarea id="inquiry-message" name="message" required placeholder="Tell us what you have in mind..."></textarea></div>
+      <div class="partnership-form" id="partnership-inquiry">
+        <h3>Send a partnership inquiry.</h3>
+        <p>Brands and businesses can contact Freitas Racing directly through this secure form. Submissions are delivered to the team inbox. A parent or guardian is involved in partnership decisions.</p>
+        <div class="jotform-frame">
+          <iframe src="https://form.jotform.com/263484055517057" title="Freitas Racing Sponsor & Partnership Inquiry Form" loading="lazy" allow="geolocation; microphone; camera" style="width:100%;height:900px;border:0;" referrerpolicy="strict-origin-when-cross-origin"></iframe>
         </div>
-        <p class="form-footnote">Submitting opens your email app with the inquiry prepared. Nothing is sent automatically, and no partnership is confirmed until agreed with the team and parent/guardian.</p>
-        <button class="button primary" type="submit">Prepare inquiry email ↗</button>
-        <p class="form-status" id="inquiry-status" role="status" aria-live="polite"></p>
-      </form>
+        <p class="form-footnote">Your inquiry is submitted securely through Jotform. Please do not include private or sensitive information.</p>
+      </div>
 
     </div>
   </section>
