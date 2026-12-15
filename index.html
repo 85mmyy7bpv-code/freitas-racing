@@ -338,6 +338,23 @@ body{background:#080b0f}
 @media(max-width:700px){.premium-strip{grid-template-columns:repeat(2,1fr)}.premium-stat:nth-child(3){border-left:0;border-top:1px solid var(--line)}.premium-stat:nth-child(4){border-top:1px solid var(--line)}.news-grid{grid-template-columns:1fr}.sponsor-wall{grid-template-columns:1fr 1fr}}
 @media(prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}.media-gallery figure img{transition:none}}
 
+
+/* Partnership inquiry + mobile navigation refinements */
+.partnership-form{margin-top:18px;padding:clamp(22px,4vw,38px);background:linear-gradient(145deg,#121e2b,#090e15);border:1px solid rgba(255,255,255,.14)}
+.partnership-form h3{margin:0 0 8px;font-size:clamp(25px,3vw,36px);letter-spacing:-.05em;text-transform:uppercase}
+.partnership-form>p{max-width:680px;color:var(--muted);font-size:13px;line-height:1.8}
+.inquiry-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:20px}
+.inquiry-field{display:flex;flex-direction:column;gap:7px}
+.inquiry-field.full{grid-column:1/-1}
+.inquiry-field label{color:var(--accent);font-size:9px;font-weight:900;letter-spacing:.15em;text-transform:uppercase}
+.inquiry-field input,.inquiry-field select,.inquiry-field textarea{width:100%;min-height:46px;padding:12px 13px;background:#080e16;color:#f5f6f3;border:1px solid #344354;border-radius:0;font:inherit;font-size:13px}
+.inquiry-field textarea{min-height:115px;resize:vertical}
+.inquiry-field input:focus,.inquiry-field select:focus,.inquiry-field textarea:focus{outline:2px solid var(--accent);outline-offset:2px}
+.form-footnote{margin:12px 0 18px;color:#9ba7b4;font-size:11px;line-height:1.7}
+.form-status{margin-top:12px;color:var(--accent);font-size:12px}
+.mobile-menu-toggle{display:none;align-items:center;justify-content:center;min-height:40px;padding:0 14px;background:transparent;border:1px solid var(--line);color:var(--ink);font-size:10px;font-weight:900;letter-spacing:.14em;text-transform:uppercase}
+@media(max-width:850px){.nav{position:relative;flex-direction:row;align-items:center;flex-wrap:wrap}.mobile-menu-toggle{display:inline-flex;margin-left:auto}.nav-links{display:none;order:3;width:100%;padding:14px 0 4px;flex-direction:column;align-items:stretch;gap:0}.nav-links.is-open{display:flex}.nav-links a{padding:12px 4px;border-top:1px solid rgba(255,255,255,.08)}.nav>div{display:none!important}.inquiry-grid{grid-template-columns:1fr}.inquiry-field.full{grid-column:auto}}
+
 </style>
 </head>
 <body>
@@ -346,8 +363,9 @@ body{background:#080b0f}
 <header class="topbar">
   <div class="wrap nav">
     <a class="brand" href="#home" aria-label="Freitas Racing home"><span class="brand-mark">FR</span><span>Freitas Racing</span></a>
-    <nav class="nav-links" aria-label="Main navigation">
-      <a href="#driver">Driver</a><a href="#program">2027 Program</a><a href="#build">RS1 Build</a><a href="#gallery">Media Gallery</a><a href="#results">Results</a><a href="#team-news">News</a><a href="#sponsors">Sponsors</a><a href="#fans">Fan Zone</a><a href="#contact">Contact</a>
+    <button class="mobile-menu-toggle" type="button" aria-expanded="false" aria-controls="main-navigation">Menu ☰</button>
+    <nav class="nav-links" id="main-navigation" aria-label="Main navigation">
+      <a href="#driver">Driver</a><a href="#program">2027 Program</a><a href="#build">RS1 Build</a><a href="#gallery">Media Gallery</a><a href="#results">Results</a><a href="#team-news">News</a><a href="#media-kit">Media Kit</a><a href="#sponsors">Sponsors</a><a href="#partner-wall">Partners</a><a href="#fans">Fan Zone</a><a href="#contact">Contact</a>
     </nav>
     <div style="display:flex;align-items:center;gap:12px"><a class="nav-secret" href="secret/" aria-label="Open alternate website" title="MF">MF</a><a class="nav-cta" href="#sponsors">Partnership inquiries ↗</a></div>
   </div>
@@ -502,6 +520,22 @@ body{background:#080b0f}
         </article>
       </div>
       <p class="supporter-note">Freitas Racing recognizes Andy Rocha Trucking as a supporter and DYEWAVE as its official custom apparel partner.</p>
+
+      <form class="partnership-form" id="partnership-inquiry">
+        <h3>Start a partnership conversation.</h3>
+        <p>Tell us a little about your business and how you would like to connect. This form opens an email draft for the team; a parent or guardian is involved in partnership decisions.</p>
+        <div class="inquiry-grid">
+          <div class="inquiry-field"><label for="inquiry-business">Business / brand</label><input id="inquiry-business" name="business" autocomplete="organization" required placeholder="Your company name"></div>
+          <div class="inquiry-field"><label for="inquiry-contact">Your name</label><input id="inquiry-contact" name="contact" autocomplete="name" required placeholder="Contact person"></div>
+          <div class="inquiry-field"><label for="inquiry-email">Email address</label><input id="inquiry-email" name="email" type="email" autocomplete="email" required placeholder="you@company.com"></div>
+          <div class="inquiry-field"><label for="inquiry-interest">Partnership interest</label><select id="inquiry-interest" name="interest" required><option value="">Choose an area</option><option>Product or equipment support</option><option>Apparel or decals</option><option>Financial sponsorship</option><option>Media or promotional collaboration</option><option>Other</option></select></div>
+          <div class="inquiry-field full"><label for="inquiry-message">Message</label><textarea id="inquiry-message" name="message" required placeholder="Tell us what you have in mind..."></textarea></div>
+        </div>
+        <p class="form-footnote">Submitting opens your email app with the inquiry prepared. Nothing is sent automatically, and no partnership is confirmed until agreed with the team and parent/guardian.</p>
+        <button class="button primary" type="submit">Prepare inquiry email ↗</button>
+        <p class="form-status" id="inquiry-status" role="status" aria-live="polite"></p>
+      </form>
+
     </div>
   </section>
 
@@ -568,5 +602,44 @@ body{background:#080b0f}
  addEventListener('keydown',e=>{if(e.key==='Escape')hide()});
 })();
 </script>
+
+<script>
+(()=> {
+ const toggle=document.querySelector('.mobile-menu-toggle');
+ const nav=document.getElementById('main-navigation');
+ if(toggle&&nav){
+  toggle.addEventListener('click',()=>{
+   const open=nav.classList.toggle('is-open');
+   toggle.setAttribute('aria-expanded',String(open));
+   toggle.textContent=open?'Close ✕':'Menu ☰';
+  });
+  nav.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{
+   nav.classList.remove('is-open');toggle.setAttribute('aria-expanded','false');toggle.textContent='Menu ☰';
+  }));
+ }
+ const form=document.getElementById('partnership-inquiry');
+ if(form)form.addEventListener('submit',event=>{
+  event.preventDefault();
+  if(!form.reportValidity())return;
+  const data=new FormData(form);
+  const subject='Freitas Racing Partnership Inquiry — '+data.get('business');
+  const body=[
+   'Business / brand: '+data.get('business),
+   'Contact: '+data.get('contact'),
+   'Email: '+data.get('email'),
+   'Interest: '+data.get('interest'),
+   '',
+   'Message:',
+   data.get('message'),
+   '',
+   'Sent through the Freitas Racing website. Parent/guardian involvement is part of partnership decisions.'
+  ].join('\n');
+  const link='mailto:freitasracing.team@gmail.com?subject='+encodeURIComponent(subject)+'&body='+encodeURIComponent(body);
+  document.getElementById('inquiry-status').textContent='Your email app should open with the inquiry ready for review.';
+  window.location.href=link;
+ });
+})();
+</script>
+
 </body>
 </html>
