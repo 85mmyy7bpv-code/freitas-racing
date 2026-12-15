@@ -217,6 +217,11 @@ body{background:#080b0f}
 .footer{border-top-color:rgba(255,255,255,.12)}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{transition:none!important;animation:none!important}}
 
+
+/* High-resolution race photo gallery */
+.rs1-photo{display:grid;grid-template-columns:1fr 1fr;gap:8px;overflow:hidden;min-height:360px;background:#080b10;border:1px solid rgba(255,255,255,.16);}
+.rs1-photo img{display:block;width:100%;height:100%;min-height:360px;object-fit:cover;object-position:center;}
+@media(max-width:760px){.rs1-photo{min-height:260px;gap:5px}.rs1-photo img{min-height:260px}}
 </style>
 </head>
 <body>
@@ -293,7 +298,7 @@ body{background:#080b0f}
   <section class="section" id="rs1">
     <div class="wrap">
       <div class="section-top"><div><div class="section-index">04 / Race machine</div><h2>Freitas 119.</h2></div><p class="section-intro">A look back at the machine and race-day environment that helped build the Freitas Racing program.</p></div>
-      <div class="rs1-feature"><div class="rs1-photo" role="img" aria-label="Two race-day photographs of the Freitas 119 side-by-side racer"></div><div class="rs1-copy"><span class="rs1-tag">Driver · #119</span><h3>Built from seat time.</h3><p>These race-day photos document the Freitas Racing journey and the people, preparation, and competition around it. The next chapter is the planned move to the 2018 Polaris RZR RS1 for 2027.</p><p>We’ll keep the build details and specifications accurate as the new program comes together.</p><a class="button" href="#program">Explore the 2027 program ↗</a></div></div>
+      <div class="rs1-feature"><div class="rs1-photo" aria-label="Freitas Racing #119 race-day photos"><img src="assets/freitas-racing-photo-01-pro-retouch.jpg" alt="Freitas Racing number 119 side-by-side racer, front view" loading="lazy"><img src="assets/freitas-racing-photo-02-pro-retouch.jpg" alt="Freitas Racing number 119 side-by-side racer, three-quarter view" loading="lazy"></div><div class="rs1-copy"><span class="rs1-tag">Driver · #119</span><h3>Built from seat time.</h3><p>These race-day photos document the Freitas Racing journey and the people, preparation, and competition around it. The next chapter is the planned move to the 2018 Polaris RZR RS1 for 2027.</p><p>We’ll keep the build details and specifications accurate as the new program comes together.</p><a class="button" href="#program">Explore the 2027 program ↗</a></div></div>
     </div>
   </section>
   <section class="section" id="results">
