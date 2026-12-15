@@ -272,6 +272,29 @@ body{background:#080b0f}
 .media-gallery figure:hover img{transform:scale(1.025)}
 .media-gallery figcaption{padding:13px 16px;color:#c0c8d1;font-size:10px;font-weight:800;letter-spacing:.14em;text-transform:uppercase}
 @media(max-width:700px){.media-gallery{grid-template-columns:1fr}.gallery-heading{align-items:flex-start;flex-direction:column}}
+
+/* 2027 RS1 build tracker */
+.build-section{background:linear-gradient(180deg,rgba(8,13,20,.25),rgba(8,13,20,.7))}
+.build-lead{display:grid;grid-template-columns:1.1fr .9fr;gap:16px}
+.build-lead-copy{padding:clamp(28px,5vw,56px);background:linear-gradient(135deg,#142b42,#0d1724);border:1px solid #36516a}
+.build-tag,.build-step{color:var(--accent);font-size:9px;font-weight:950;letter-spacing:.2em;text-transform:uppercase}
+.build-lead-copy h3{margin:25px 0 16px;font-size:clamp(42px,6.5vw,76px);line-height:.88;letter-spacing:-.08em;text-transform:uppercase}
+.build-lead-copy p{max-width:520px;color:#b8c5d1;font-size:14px;line-height:1.9}
+.build-specs{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--line);border:1px solid var(--line)}
+.build-specs div{padding:24px;background:#101925;display:flex;flex-direction:column;justify-content:center;gap:9px}
+.build-specs span{color:var(--accent);font-size:9px;font-weight:900;letter-spacing:.15em;text-transform:uppercase}
+.build-specs strong{font-size:clamp(14px,1.6vw,19px);line-height:1.3}
+.build-steps{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:16px}
+.build-steps article{min-height:220px;padding:23px;background:rgba(16,25,37,.94);border:1px solid var(--line)}
+.build-steps h3{margin:20px 0 10px;font-size:20px;letter-spacing:-.04em;text-transform:uppercase}
+.build-steps p{min-height:76px;color:var(--muted);font-size:12px;line-height:1.8}
+.build-state{display:inline-flex;margin-top:8px;padding:7px 9px;border:1px solid var(--line);font-size:8px;font-weight:900;letter-spacing:.1em;text-transform:uppercase}
+.build-state.confirmed{color:#a9d9ff;border-color:#3c7298}.build-state.planned{color:#d6d0a6;border-color:#625e3c}.build-state.pending{color:#b5bbc4;border-color:#505762}
+.build-note{margin-top:14px;padding:17px 20px;background:rgba(89,184,255,.07);border-left:2px solid var(--accent);color:var(--muted);font-size:12px;line-height:1.7}
+.build-note strong{color:var(--ink)}
+@media(max-width:850px){.build-lead{grid-template-columns:1fr}.build-steps{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:520px){.build-steps{grid-template-columns:1fr}.build-steps article{min-height:0}.build-steps p{min-height:0}.build-specs div{padding:17px}}
+
 </style>
 </head>
 <body>
@@ -280,7 +303,7 @@ body{background:#080b0f}
   <div class="wrap nav">
     <a class="brand" href="#home" aria-label="Freitas Racing home"><span class="brand-mark">FR</span><span>Freitas Racing</span></a>
     <nav class="nav-links" aria-label="Main navigation">
-      <a href="#driver">Driver</a><a href="#program">2027 Program</a><a href="#gallery">Media Gallery</a><a href="#results">Results</a><a href="#sponsors">Sponsors</a><a href="#fans">Fan Zone</a><a href="#contact">Contact</a>
+      <a href="#driver">Driver</a><a href="#program">2027 Program</a><a href="#build">RS1 Build</a><a href="#gallery">Media Gallery</a><a href="#results">Results</a><a href="#sponsors">Sponsors</a><a href="#fans">Fan Zone</a><a href="#contact">Contact</a>
     </nav>
     <div style="display:flex;align-items:center;gap:12px"><a class="nav-secret" href="secret/" aria-label="Open alternate website" title="MF">MF</a><a class="nav-cta" href="#sponsors">Partnership inquiries ↗</a></div>
   </div>
@@ -302,7 +325,7 @@ body{background:#080b0f}
       <div class="kicker">Northern California · Side-by-side racing</div>
       <h1>Built to<span>Progress.</span></h1>
       <p class="hero-copy">A driver with a reason to race, a program with room to grow, and a commitment to earn every next step. This is Freitas Racing.</p>
-      <div class="hero-actions"><a class="button primary" href="#driver">Meet the driver ↗</a><a class="button" href="#sponsors">Explore partnerships</a></div>
+      <div class="hero-actions"><a class="button primary" href="#driver">Meet the driver ↗</a><a class="button" href="#build">Follow the RS1 build</a><a class="button" href="#sponsors">Explore partnerships</a></div>
     </div>
     <div class="hero-meta"><div>Driver<strong>Mason Freitas</strong></div><div>Based in<strong>Northern California</strong></div><div>Next chapter<strong>2027 · RZR RS1</strong></div></div>
   </section>
@@ -338,12 +361,30 @@ body{background:#080b0f}
       <div class="section-top"><div><div class="section-index">03 / The next chapter</div><h2>The 2027 program.</h2></div><p class="section-intro">A new platform and a new stage of development. The focus stays on preparation, learning, and building the program the right way.</p></div>
       <div class="program">
         <div class="program-main"><div class="section-index">2027 · Vehicle program</div><div><h3>2018 Polaris RZR RS1.</h3><p>Following the completion of the 2026 season in the beginner RZR 200, Freitas Racing is preparing to move up to a 2018 Polaris RZR RS1.</p></div></div>
-        <div class="program-side"><div><div class="label">Program priorities</div><strong>Preparation.<br>Progress.<br>Professionalism.</strong><p>Build a dependable racing program, continue developing as a driver, and represent every partner with care and gratitude.</p></div><a class="button" href="#partners">Support the next chapter ↗</a></div>
+        <div class="program-side"><div><div class="label">Program priorities</div><strong>Preparation.<br>Progress.<br>Professionalism.</strong><p>Build a dependable racing program, continue developing as a driver, and represent every partner with care and gratitude.</p></div><a class="button" href="#sponsors">Support the next chapter ↗</a></div>
       </div>
     </div>
   </section>
 
 
+
+  
+  <section class="section build-section" id="build">
+    <div class="wrap">
+      <div class="section-top"><div><div class="section-index">04 / 2027 RS1 build tracker</div><h2>The next machine.</h2></div><p class="section-intro">Follow the move into the 2018 Polaris RZR RS1. This tracker separates confirmed program details from upcoming work—no made-up parts, finishes, or race dates.</p></div>
+      <div class="build-lead">
+        <div class="build-lead-copy"><span class="build-tag">2027 VEHICLE PROGRAM</span><h3>One platform.<br>A new chapter.</h3><p>The RS1 is the next step after completing the 2026 NorCal SxS season in the beginner RZR 200. The focus now is preparing the machine and the team for the next stage.</p></div>
+        <div class="build-specs"><div><span>Vehicle</span><strong>2018 Polaris RZR RS1</strong></div><div><span>Driver number</span><strong>#119</strong></div><div><span>Next competition season</span><strong>2027</strong></div><div><span>First event</span><strong>To be announced</strong></div></div>
+      </div>
+      <div class="build-steps">
+        <article><span class="build-step">01 · CURRENT PLATFORM</span><h3>RS1 selected</h3><p>The 2018 RZR RS1 is the platform for the next Freitas Racing chapter.</p><span class="build-state confirmed">Confirmed program detail</span></article>
+        <article><span class="build-step">02 · PREPARATION</span><h3>Setup & inspection</h3><p>Review the machine, document its condition, and plan the setup around the racing program.</p><span class="build-state planned">Upcoming work</span></article>
+        <article><span class="build-step">03 · TEAM IDENTITY</span><h3>Race-ready presentation</h3><p>Document the finished look, team number, and partner placements once they are finalized.</p><span class="build-state planned">Upcoming work</span></article>
+        <article><span class="build-step">04 · SEASON LAUNCH</span><h3>2027 race updates</h3><p>Publish confirmed event dates, race-day photos, and results as the season develops.</p><span class="build-state pending">Details pending</span></article>
+      </div>
+      <div class="build-note"><strong>Build updates:</strong> New photos and completed upgrades will be added here as they are confirmed.</div>
+    </div>
+  </section>
 
   <section class="section" id="rs1">
     <div class="wrap">
