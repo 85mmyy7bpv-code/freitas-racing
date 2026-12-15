@@ -355,6 +355,15 @@ body{background:#080b0f}
 .mobile-menu-toggle{display:none;align-items:center;justify-content:center;min-height:40px;padding:0 14px;background:transparent;border:1px solid var(--line);color:var(--ink);font-size:10px;font-weight:900;letter-spacing:.14em;text-transform:uppercase}
 @media(max-width:850px){.nav{position:relative;flex-direction:row;align-items:center;flex-wrap:wrap}.mobile-menu-toggle{display:inline-flex;margin-left:auto}.nav-links{display:none;order:3;width:100%;padding:14px 0 4px;flex-direction:column;align-items:stretch;gap:0}.nav-links.is-open{display:flex}.nav-links a{padding:12px 4px;border-top:1px solid rgba(255,255,255,.08)}.nav>div{display:none!important}.inquiry-grid{grid-template-columns:1fr}.inquiry-field.full{grid-column:auto}}
 
+
+/* Team film player */
+.team-film{padding:clamp(18px,3vw,30px);background:linear-gradient(145deg,#142235,#080d14);border:1px solid rgba(255,255,255,.14);box-shadow:0 24px 70px rgba(0,0,0,.28)}
+.team-film video{display:block;width:100%;max-height:720px;aspect-ratio:16/9;background:#030609;object-fit:contain}
+.team-film-caption{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;padding-top:16px}
+.team-film-caption p{margin:0;color:var(--muted);font-size:12px;line-height:1.7}
+.team-film-caption strong{display:block;color:var(--ink);font-size:14px;letter-spacing:.08em;text-transform:uppercase}
+@media(max-width:600px){.team-film{padding:10px}.team-film video{aspect-ratio:16/9}.team-film-caption{align-items:flex-start;flex-direction:column}}
+
 </style>
 </head>
 <body>
@@ -365,7 +374,7 @@ body{background:#080b0f}
     <a class="brand" href="#home" aria-label="Freitas Racing home"><span class="brand-mark">FR</span><span>Freitas Racing</span></a>
     <button class="mobile-menu-toggle" type="button" aria-expanded="false" aria-controls="main-navigation">Menu ☰</button>
     <nav class="nav-links" id="main-navigation" aria-label="Main navigation">
-      <a href="#driver">Driver</a><a href="#program">2027 Program</a><a href="#build">RS1 Build</a><a href="#gallery">Media Gallery</a><a href="#results">Results</a><a href="#team-news">News</a><a href="#media-kit">Media Kit</a><a href="#sponsors">Sponsors</a><a href="#partner-wall">Partners</a><a href="#fans">Fan Zone</a><a href="#contact">Contact</a>
+      <a href="#driver">Driver</a><a href="#program">2027 Program</a><a href="#build">RS1 Build</a><a href="#gallery">Media Gallery</a><a href="#results">Results</a><a href="#team-film">Team Film</a><a href="#team-news">News</a><a href="#media-kit">Media Kit</a><a href="#sponsors">Sponsors</a><a href="#partner-wall">Partners</a><a href="#fans">Fan Zone</a><a href="#contact">Contact</a>
     </nav>
     <div style="display:flex;align-items:center;gap:12px"><a class="nav-secret" href="secret/" aria-label="Open alternate website" title="MF">MF</a><a class="nav-cta" href="#sponsors">Partnership inquiries ↗</a></div>
   </div>
@@ -549,6 +558,23 @@ body{background:#080b0f}
     </div>
   </section>
 
+
+
+  <section class="section" id="team-film">
+    <div class="wrap">
+      <div class="section-top"><div><div class="section-index">11 / Freitas Racing film</div><h2>Meet the program.</h2></div><p class="section-intro">A look at the driver, the racing journey and the next chapter for Freitas Racing.</p></div>
+      <div class="team-film">
+        <video controls playsinline preload="metadata" poster="assets/images/hero-racing.png">
+          <source src="assets/video/Freitas_Racing_New_95_Second_Video.mov" type="video/quicktime">
+          Your browser may not support this MOV video. <a href="assets/video/Freitas_Racing_New_95_Second_Video.mov">Open the Freitas Racing film directly.</a>
+        </video>
+        <div class="team-film-caption">
+          <div><strong>Freitas Racing · 95-second team film</strong><p>Race story. Team identity. The road to the RS1.</p></div>
+          <a class="button" href="assets/video/Freitas_Racing_New_95_Second_Video.mov" target="_blank" rel="noopener">Open video ↗</a>
+        </div>
+      </div>
+    </div>
+  </section>
 
   <section class="section" id="team-news">
     <div class="wrap">
