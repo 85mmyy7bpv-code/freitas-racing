@@ -257,6 +257,17 @@ body{background:#080b0f}
 .fans-number{font-size:clamp(120px,20vw,230px);font-weight:1000;line-height:.8;letter-spacing:-.1em;color:rgba(255,255,255,.12)}
 .fans-side span{margin-top:24px;color:var(--accent);font-size:9px;font-weight:900;letter-spacing:.16em;text-align:center}
 @media(max-width:760px){.supporter-grid,.fans-panel{grid-template-columns:1fr}.fans-side{min-height:190px}}
+
+/* 2026 Polaris RZR 200 media gallery */
+.gallery-heading{display:flex;align-items:baseline;justify-content:space-between;gap:16px;margin:0 0 16px;padding:18px 20px;border:1px solid rgba(255,255,255,.14);background:linear-gradient(100deg,#172536,#0b1017)}
+.gallery-heading span{color:var(--accent);font-size:10px;font-weight:900;letter-spacing:.2em}
+.gallery-heading strong{font-size:clamp(15px,2.5vw,23px);letter-spacing:.08em}
+.media-gallery{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.media-gallery figure{margin:0;overflow:hidden;border:1px solid rgba(255,255,255,.14);background:#0d131c;box-shadow:0 20px 55px rgba(0,0,0,.3)}
+.media-gallery img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;transition:transform .45s ease}
+.media-gallery figure:hover img{transform:scale(1.025)}
+.media-gallery figcaption{padding:13px 16px;color:#c0c8d1;font-size:10px;font-weight:800;letter-spacing:.14em;text-transform:uppercase}
+@media(max-width:700px){.media-gallery{grid-template-columns:1fr}.gallery-heading{align-items:flex-start;flex-direction:column}}
 </style>
 </head>
 <body>
@@ -264,7 +275,7 @@ body{background:#080b0f}
   <div class="wrap nav">
     <a class="brand" href="#home" aria-label="Freitas Racing home"><span class="brand-mark">FR</span><span>Freitas Racing</span></a>
     <nav class="nav-links" aria-label="Main navigation">
-      <a href="#driver">Driver</a><a href="#program">2027 Program</a><a href="#results">Results</a><a href="#media-kit">Media Kit</a><a href="#sponsors">Partners</a><a href="#fans">Fan Zone</a><a href="#contact">Contact</a>
+      <a href="#driver">Driver</a><a href="#program">2027 Program</a><a href="#gallery">Media Gallery</a><a href="#results">Results</a><a href="#sponsors">Sponsors</a><a href="#fans">Fan Zone</a><a href="#contact">Contact</a>
     </nav>
     <div style="display:flex;align-items:center;gap:12px"><a class="nav-secret" href="secret/" aria-label="Open alternate website" title="MF">MF</a><a class="nav-cta" href="#sponsors">Partnership inquiries ↗</a></div>
   </div>
@@ -336,6 +347,17 @@ body{background:#080b0f}
       <div class="rs1-feature"><div class="rs1-photo" aria-label="Freitas Racing #119 race-day photos"><img src="assets/freitas-racing-photo-01-pro-retouch.jpg" alt="Freitas Racing number 119 side-by-side racer, front view" loading="lazy"><img src="assets/freitas-racing-photo-02-pro-retouch.jpg" alt="Freitas Racing number 119 side-by-side racer, three-quarter view" loading="lazy"></div><div class="rs1-copy"><span class="rs1-tag">Driver · #119</span><h3>Built from seat time.</h3><p>These race-day photos document the Freitas Racing journey and the people, preparation, and competition around it. The next chapter is the planned move to the 2018 Polaris RZR RS1 for 2027.</p><p>We’ll keep the build details and specifications accurate as the new program comes together.</p><a class="button" href="#program">Explore the 2027 program ↗</a></div></div>
     </div>
   </section>
+  <section class="section" id="gallery">
+    <div class="wrap">
+      <div class="section-top"><div><div class="section-index">05 / Media gallery</div><h2>2026 season.</h2></div><p class="section-intro">A look back at the 2026 season with the Polaris RZR 200. Real Freitas Racing photos from the track.</p></div>
+      <div class="gallery-heading"><span>2026 SEASON</span><strong>POLARIS RZR 200</strong></div>
+      <div class="media-gallery">
+        <figure><img src="assets/freitas-racing-photo-01-pro-retouch.jpg" alt="Freitas Racing #119 Polaris RZR 200, 2026 season photo one" loading="lazy"><figcaption>Freitas Racing · #119 · 2026</figcaption></figure>
+        <figure><img src="assets/freitas-racing-photo-02-pro-retouch.jpg" alt="Freitas Racing #119 Polaris RZR 200, 2026 season photo two" loading="lazy"><figcaption>Freitas Racing · #119 · 2026</figcaption></figure>
+      </div>
+    </div>
+  </section>
+
   <section class="section" id="results">
     <div class="wrap">
       <div class="section-top"><div><div class="section-index">05 / Competition record</div><h2>Progress, documented.</h2></div><p class="section-intro">A clear record of the program, with results and statistics added only when they can be verified.</p></div>
