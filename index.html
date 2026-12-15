@@ -704,10 +704,20 @@ body{background:#080b0f}
     player.setAttribute('aria-label','Freitas Racing 95-second team film');
     player.poster='assets/images/hero-racing.png';
     player.style.cssText='display:block;width:100%;height:auto;max-height:720px;aspect-ratio:16/9;background:#030609;object-fit:contain';
-    player.src='assets/video/Freitas_Racing_New_95_Second_Video%202.MP4';
+    const source=document.createElement('source');
+    source.src='assets/video/Freitas_Racing_New_95_Second_Video%202.MP4';
+    source.type='video/mp4';
+    player.appendChild(source);
     const caption=frame.querySelector('.team-film-caption');
     frame.insertBefore(player,caption);
     launch.remove();
+    player.addEventListener('error',()=>{
+      const notice=document.createElement('p');
+      notice.className='team-film-error';
+      notice.setAttribute('role','alert');
+      notice.textContent='The team film could not load. Please refresh the page and try again.';
+      player.insertAdjacentElement('afterend',notice);
+    },{once:true});
     player.load();
   },{once:true});
 })();
