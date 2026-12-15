@@ -1,94 +1,229 @@
 (() => {
 "use strict";
-const $=id=>document.getElementById(id), decks={};
-let ctx=null, ledMode="blue";
-const trackPath="assets/audio/High%20Noon%20(feat.%20Gunna)%202.mp3";
-const trackName="High Noon (feat. Gunna)";
-const presets={[trackPath]:trackName};
-const fmt=n=>{n=Number.isFinite(n)&&n>0?n:0;return String(Math.floor(n/60)).padStart(2,"0")+":"+String(Math.floor(n%60)).padStart(2,"0")};
-function addStudioUpgrade(){
- const booth=document.querySelector(".dj-studio");
- if(!booth||document.getElementById("dj-upgrade"))return;
- const style=document.createElement("style");
- style.textContent=`
- .dj-studio{position:relative;isolation:isolate;overflow:hidden;border:1px solid rgba(75,166,255,.65);border-radius:18px;box-shadow:0 0 0 1px rgba(72,157,255,.12),0 0 28px rgba(37,132,255,.24),0 24px 70px rgba(0,0,0,.5);transition:box-shadow .25s,border-color .25s}
- .dj-studio:before{content:"";position:absolute;inset:0;pointer-events:none;border-radius:inherit;z-index:-1;opacity:.5;background:radial-gradient(ellipse at 50% 0%,var(--dj-glow,rgba(40,140,255,.3)),transparent 58%)}
- .dj-studio[data-led="red"]{--dj-glow:rgba(255,35,48,.42);border-color:rgba(255,55,65,.8);box-shadow:0 0 0 1px rgba(255,50,60,.16),0 0 34px rgba(255,35,48,.28),0 24px 70px rgba(0,0,0,.5)}
- .dj-studio[data-led="blue"]{--dj-glow:rgba(35,140,255,.42)}
- .dj-studio.dj-playing{animation:dj-pulse 1.8s ease-in-out infinite}
- @keyframes dj-pulse{0%,100%{filter:brightness(1)}50%{filter:brightness(1.13)}}
- .dj-upgrade{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;margin:15px 0;padding:14px;background:linear-gradient(110deg,#101a27,#17191d);border:1px solid #3c4652;border-radius:10px}
- .dj-upgrade-group{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
- .dj-upgrade-label{width:100%;color:#aeb9c6;font-size:9px;font-weight:900;letter-spacing:.16em}
- .dj-upgrade button{min-height:35px;padding:0 12px;background:#111923;border:1px solid #526173;border-radius:5px;color:#e9f2ff;font-size:9px;font-weight:900;letter-spacing:.1em;cursor:pointer}
- .dj-upgrade button[aria-pressed="true"]{background:#dcecff;color:#0a1522;border-color:#fff;box-shadow:0 0 14px rgba(80,165,255,.35)}
- .dj-studio[data-led="red"] .dj-upgrade button[aria-pressed="true"]{box-shadow:0 0 14px rgba(255,50,60,.4)}
- @media(prefers-reduced-motion:reduce){.dj-studio.dj-playing{animation:none}}
- `;
- document.head.appendChild(style);
- const panel=document.createElement("div");panel.className="dj-upgrade";panel.id="dj-upgrade";
- panel.innerHTML='<div class="dj-upgrade-group"><span class="dj-upgrade-label">BASS POWER</span><button type="button" data-bass="0" aria-pressed="true">LOW</button><button type="button" data-bass="4" aria-pressed="false">MEDIUM</button><button type="button" data-bass="9" aria-pressed="false">HIGH</button></div><div class="dj-upgrade-group"><span class="dj-upgrade-label">LED AMBIENCE · SCREEN GLOW</span><button type="button" data-led="blue" aria-pressed="true">BLUE LED</button><button type="button" data-led="red" aria-pressed="false">RED LED</button></div>';
- const topline=booth.querySelector(".dj-topline");topline.insertAdjacentElement("afterend",panel);
- booth.dataset.led=ledMode;
- panel.querySelectorAll("[data-bass]").forEach(btn=>btn.addEventListener("click",()=>{const value=Number(btn.dataset.bass);$("eq-low").value=value;equalize();panel.querySelectorAll("[data-bass]").forEach(b=>b.setAttribute("aria-pressed",String(b===btn)))}));
- panel.querySelectorAll("[data-led]").forEach(btn=>btn.addEventListener("click",()=>{ledMode=btn.dataset.led;booth.dataset.led=ledMode;panel.querySelectorAll("[data-led]").forEach(b=>b.setAttribute("aria-pressed",String(b===btn)))}));
- ["a","b"].forEach(k=>{const select=$("preset-"+k);if(!select)return;select.innerHTML='<option value="">SELECT BUILT-IN TRACK</option><option value="'+trackPath+'">'+trackName+'</option>'});
+const $ = id => document.getElementById(id);
+const audio = $("audio-a");
+const booth = document.querySelector(".dj-studio");
+const trackPath = "assets/audio/High%20Noon%20(feat.%20Gunna)%202.mp3";
+const trackName = "High Noon (feat. Gunna)";
+let audioContext = null;
+let source = null;
+let master = null;
+let low = null;
+let mid = null;
+let high = null;
+let loopEnabled = false;
+let loopStart = 0;
+let seeking = false;
+let ledMode = "blue";
+const fmt = seconds => {
+  const value = Number.isFinite(seconds) && seconds > 0 ? seconds : 0;
+  return String(Math.floor(value / 60)).padStart(2, "0") + ":" + String(Math.floor(value % 60)).padStart(2, "0");
+};
+function status(message) {
+  const el = $("dj-status");
+  if (el) el.textContent = message;
 }
-function draw(canvas,seed){const c=canvas.getContext("2d"),w=Math.max(1,canvas.clientWidth),h=Math.max(1,canvas.clientHeight),d=Math.min(2,Math.max(1,window.devicePixelRatio||1));canvas.width=w*d;canvas.height=h*d;c.scale(d,d);c.fillStyle="#090a0b";c.fillRect(0,0,w,h);c.strokeStyle="#a9cfff";c.globalAlpha=.7;for(let i=0;i<56;i++){const v=Math.abs(Math.sin((i+seed)*.31)*Math.cos((i+seed)*.13)),bh=5+v*h*.72,x=i/56*w;c.beginPath();c.moveTo(x,(h-bh)/2);c.lineTo(x,(h+bh)/2);c.stroke()}c.globalAlpha=1}
-function initAudio(){
- if(ctx){if(ctx.state==="suspended")ctx.resume().catch(()=>{});return true}
- const AC=window.AudioContext||window.webkitAudioContext;
- if(!AC){$("dj-status").textContent="WEB AUDIO NOT SUPPORTED";return false}
- try{
-  ctx=new AC();
-  ["a","b"].forEach(k=>{
-   const d=decks[k],source=ctx.createMediaElementSource(d.audio);
-   d.gain=ctx.createGain();d.low=ctx.createBiquadFilter();d.low.type="lowshelf";d.low.frequency.value=180;
-   d.mid=ctx.createBiquadFilter();d.mid.type="peaking";d.mid.frequency.value=1000;d.mid.Q.value=.8;
-   d.high=ctx.createBiquadFilter();d.high.type="highshelf";d.high.frequency.value=4500;
-   source.connect(d.gain);d.gain.connect(d.low);d.low.connect(d.mid);d.mid.connect(d.high);d.high.connect(ctx.destination);
+function updateClock() {
+  $("time-a").textContent = fmt(audio.currentTime);
+  $("duration-a").textContent = fmt(audio.duration);
+  if (Number.isFinite(audio.duration) && audio.duration > 0 && !seeking) {
+    $("seek-a").value = String(Math.round(audio.currentTime / audio.duration * 1000));
+  }
+}
+function updatePlaying() {
+  booth.classList.toggle("dj-playing", !audio.paused);
+  $("play-a").textContent = audio.paused ? "PLAY" : "PAUSE";
+  $("play-a").classList.toggle("active", !audio.paused);
+}
+function drawWaveform() {
+  const canvas = $("wave-a");
+  if (!canvas) return;
+  const rect = canvas.getBoundingClientRect();
+  const width = Math.max(1, Math.floor(rect.width));
+  const height = Math.max(1, Math.floor(rect.height));
+  const ratio = Math.min(2, Math.max(1, window.devicePixelRatio || 1));
+  canvas.width = Math.round(width * ratio);
+  canvas.height = Math.round(height * ratio);
+  const context = canvas.getContext("2d");
+  if (!context) return;
+  context.setTransform(ratio, 0, 0, ratio, 0, 0);
+  context.fillStyle = "#090a0b";
+  context.fillRect(0, 0, width, height);
+  context.strokeStyle = ledMode === "red" ? "#ff626b" : "#a9cfff";
+  context.globalAlpha = .78;
+  for (let i = 0; i < 64; i++) {
+    const level = Math.abs(Math.sin((i + 3) * .31) * Math.cos((i + 3) * .13));
+    const barHeight = 5 + level * height * .72;
+    const x = i / 64 * width;
+    context.beginPath();
+    context.moveTo(x, (height - barHeight) / 2);
+    context.lineTo(x, (height + barHeight) / 2);
+    context.stroke();
+  }
+  context.globalAlpha = 1;
+}
+function addUpgradeControls() {
+  if (document.getElementById("dj-upgrade")) return;
+  const panel = document.createElement("div");
+  panel.className = "dj-upgrade";
+  panel.id = "dj-upgrade";
+  panel.innerHTML = '<div class="dj-upgrade-group"><span class="dj-upgrade-label">BASS POWER</span><button type="button" data-bass="0" aria-pressed="true">LOW</button><button type="button" data-bass="4" aria-pressed="false">MEDIUM</button><button type="button" data-bass="9" aria-pressed="false">HIGH</button></div><div class="dj-upgrade-group"><span class="dj-upgrade-label">LED AMBIENCE · SCREEN GLOW</span><button type="button" data-led="blue" aria-pressed="true">BLUE LED</button><button type="button" data-led="red" aria-pressed="false">RED LED</button></div>';
+  $("dj-topline").insertAdjacentElement("afterend", panel);
+  panel.querySelectorAll("[data-bass]").forEach(button => {
+    button.addEventListener("click", () => {
+      $("eq-low").value = button.dataset.bass;
+      applyEqualizer();
+      panel.querySelectorAll("[data-bass]").forEach(item => item.setAttribute("aria-pressed", String(item === button)));
+    });
   });
-  mix();equalize();$("dj-status").textContent="AUDIO ENGINE READY";$("dj-led").classList.add("live");return true;
- }catch(err){$("dj-status").textContent="AUDIO INITIALIZATION FAILED";return false}
+  panel.querySelectorAll("[data-led]").forEach(button => {
+    button.addEventListener("click", () => {
+      ledMode = button.dataset.led;
+      booth.dataset.led = ledMode;
+      panel.querySelectorAll("[data-led]").forEach(item => item.setAttribute("aria-pressed", String(item === button)));
+      drawWaveform();
+    });
+  });
 }
-function mix(){
- const x=+$("crossfader").value/100,angle=x*Math.PI/2;
- if(ctx){decks.a.gain.gain.setTargetAtTime(+$("gain-a").value/100*Math.cos(angle),ctx.currentTime,.015);decks.b.gain.gain.setTargetAtTime(+$("gain-b").value/100*Math.sin(angle),ctx.currentTime,.015)}
- $("gain-a-value").textContent=$("gain-a").value+"%";$("gain-b-value").textContent=$("gain-b").value+"%";
- $("cross-value").textContent=x<.46?"DECK A":x>.54?"DECK B":"CENTER";
+function initializeAudio() {
+  if (audioContext) {
+    if (audioContext.state === "suspended") return audioContext.resume();
+    return Promise.resolve();
+  }
+  const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+  if (!AudioContextClass) {
+    status("AUDIO NOT SUPPORTED IN THIS BROWSER");
+    return Promise.reject(new Error("Web Audio API unavailable"));
+  }
+  try {
+    audioContext = new AudioContextClass();
+    source = audioContext.createMediaElementSource(audio);
+    master = audioContext.createGain();
+    low = audioContext.createBiquadFilter();
+    mid = audioContext.createBiquadFilter();
+    high = audioContext.createBiquadFilter();
+    low.type = "lowshelf";
+    low.frequency.value = 180;
+    mid.type = "peaking";
+    mid.frequency.value = 1000;
+    mid.Q.value = .8;
+    high.type = "highshelf";
+    high.frequency.value = 4500;
+    source.connect(low);
+    low.connect(mid);
+    mid.connect(high);
+    high.connect(master);
+    master.connect(audioContext.destination);
+    applyEqualizer();
+    applyMasterLevel();
+    status("AUDIO ENGINE READY");
+    $("dj-led").classList.add("live");
+    return audioContext.state === "suspended" ? audioContext.resume() : Promise.resolve();
+  } catch (error) {
+    status("AUDIO INITIALIZATION FAILED");
+    return Promise.reject(error);
+  }
 }
-function equalize(){
- ["a","b"].forEach(k=>{const d=decks[k];if(d.low){d.low.gain.value=+$("eq-low").value;d.mid.gain.value=+$("eq-mid").value;d.high.gain.value=+$("eq-high").value}});
- ["low","mid","high"].forEach(k=>$("eq-"+k+"-value").textContent=$("eq-"+k).value+" dB");
+function applyEqualizer() {
+  const values = { low: $("eq-low").value, mid: $("eq-mid").value, high: $("eq-high").value };
+  if (low && mid && high) {
+    low.gain.value = Number(values.low);
+    mid.gain.value = Number(values.mid);
+    high.gain.value = Number(values.high);
+  }
+  Object.entries(values).forEach(([key, value]) => {
+    $("eq-" + key + "-value").textContent = value + " dB";
+  });
 }
-function clock(k){const a=decks[k].audio;$("time-"+k).textContent=fmt(a.currentTime);$("duration-"+k).textContent=fmt(a.duration);if(Number.isFinite(a.duration)&&a.duration>0&&!decks[k].seeking)$("seek-"+k).value=Math.round(a.currentTime/a.duration*1000)}
-function updatePlaying(){const booth=document.querySelector(".dj-studio");if(booth)booth.classList.toggle("dj-playing",["a","b"].some(k=>decks[k]&&!decks[k].audio.paused))}
-function load(k,src,name){
- const d=decks[k],a=d.audio;a.pause();a.src=src;a.load();d.cue=0;d.loop=false;
- $("track-"+k).textContent=name;$("play-"+k).disabled=$("cue-"+k).disabled=$("loop-"+k).disabled=$("seek-"+k).disabled=false;
- $("loop-"+k).classList.remove("active");$("loop-"+k).textContent="LOOP 4";$("play-"+k).textContent="PLAY";
- $("dj-status").textContent="TRACK LOADED — "+k.toUpperCase();$("dj-led").classList.add("live");clock(k);updatePlaying();
+function applyMasterLevel() {
+  const value = Number($("master-gain").value);
+  if (master && audioContext) master.gain.setTargetAtTime(value / 100, audioContext.currentTime, .015);
+  $("master-gain-value").textContent = value + "%";
 }
-function setup(k){
- const a=$("audio-"+k);decks[k]={audio:a,cue:0,loop:false,loopStart:0,seeking:false,gain:null,low:null,mid:null,high:null};
- draw($("wave-"+k),k==="a"?3:11);
- $("file-"+k).addEventListener("change",e=>{const f=e.target.files&&e.target.files[0];if(f)load(k,URL.createObjectURL(f),f.name)});
- $("preset-"+k).addEventListener("change",e=>{const src=e.target.value;if(src)load(k,src,presets[src])});
- $("play-"+k).addEventListener("click",async()=>{if(!initAudio())return;if(ctx.state==="suspended")await ctx.resume();if(a.paused){try{await a.play();$("dj-status").textContent="PLAYING DECK "+k.toUpperCase()}catch(e){$("dj-status").textContent="TAP PLAY TO START AUDIO"}}else a.pause();updatePlaying()});
- $("cue-"+k).addEventListener("click",()=>{a.pause();a.currentTime=0;clock(k);updatePlaying()});
- $("loop-"+k).addEventListener("click",()=>{const d=decks[k];d.loop=!d.loop;if(d.loop)d.loopStart=a.currentTime;$("loop-"+k).classList.toggle("active",d.loop);$("loop-"+k).textContent=d.loop?"LOOP ON":"LOOP 4"});
- $("seek-"+k).addEventListener("input",()=>{decks[k].seeking=true;if(Number.isFinite(a.duration)&&a.duration>0)a.currentTime=+$("seek-"+k).value/1000*a.duration;clock(k)});
- $("seek-"+k).addEventListener("change",()=>decks[k].seeking=false);
- a.addEventListener("loadedmetadata",()=>clock(k));
- a.addEventListener("timeupdate",()=>{clock(k);const d=decks[k];if(d.loop&&a.currentTime>=d.loopStart+4)a.currentTime=d.loopStart});
- a.addEventListener("play",()=>{$("play-"+k).classList.add("active");$("play-"+k).textContent="PAUSE";updatePlaying()});
- a.addEventListener("pause",()=>{$("play-"+k).classList.remove("active");$("play-"+k).textContent="PLAY";updatePlaying()});
- a.addEventListener("ended",()=>{$("play-"+k).classList.remove("active");$("play-"+k).textContent="PLAY";updatePlaying()});
+function loadTrack(src, name) {
+  audio.pause();
+  audio.src = src;
+  audio.load();
+  loopEnabled = false;
+  $("loop-a").classList.remove("active");
+  $("loop-a").textContent = "LOOP 4";
+  $("track-a").textContent = name;
+  $("play-a").disabled = false;
+  $("cue-a").disabled = false;
+  $("loop-a").disabled = false;
+  $("seek-a").disabled = false;
+  status("TRACK LOADED");
+  updateClock();
+  updatePlaying();
 }
-["a","b"].forEach(setup);
-["gain-a","gain-b","crossfader"].forEach(id=>$(id).addEventListener("input",mix));
-["low","mid","high"].forEach(k=>$("eq-"+k).addEventListener("input",equalize));
-$("stop-all").addEventListener("click",()=>{["a","b"].forEach(k=>{const d=decks[k];d.audio.pause();d.audio.currentTime=0;d.loop=false;$("loop-"+k).classList.remove("active");$("loop-"+k).textContent="LOOP 4";clock(k)});$("dj-status").textContent="ALL DECKS STOPPED";updatePlaying()});
-mix();equalize();addStudioUpgrade();
-window.addEventListener("resize",()=>{draw($("wave-a"),3);draw($("wave-b"),11)});
+$("file-a").addEventListener("change", event => {
+  const file = event.target.files && event.target.files[0];
+  if (file) loadTrack(URL.createObjectURL(file), file.name);
+});
+$("preset-a").addEventListener("change", event => {
+  if (event.target.value) loadTrack(event.target.value, trackName);
+});
+$("play-a").addEventListener("click", async () => {
+  try {
+    await initializeAudio();
+    if (audio.paused) {
+      await audio.play();
+      status("PLAYING DECK A");
+    } else {
+      audio.pause();
+      status("PLAYBACK PAUSED");
+    }
+    updatePlaying();
+  } catch (error) {
+    status("PLAYBACK UNAVAILABLE — CHECK AUDIO FILE OR BROWSER");
+  }
+});
+$("cue-a").addEventListener("click", () => {
+  audio.pause();
+  audio.currentTime = 0;
+  updateClock();
+  updatePlaying();
+});
+$("loop-a").addEventListener("click", () => {
+  loopEnabled = !loopEnabled;
+  if (loopEnabled) loopStart = audio.currentTime;
+  $("loop-a").classList.toggle("active", loopEnabled);
+  $("loop-a").textContent = loopEnabled ? "LOOP ON" : "LOOP 4";
+});
+$("seek-a").addEventListener("input", () => {
+  seeking = true;
+  if (Number.isFinite(audio.duration) && audio.duration > 0) {
+    audio.currentTime = Number($("seek-a").value) / 1000 * audio.duration;
+  }
+  updateClock();
+});
+$("seek-a").addEventListener("change", () => { seeking = false; });
+audio.addEventListener("loadedmetadata", updateClock);
+audio.addEventListener("durationchange", updateClock);
+audio.addEventListener("timeupdate", () => {
+  updateClock();
+  if (loopEnabled && audio.currentTime >= loopStart + 4) audio.currentTime = loopStart;
+});
+audio.addEventListener("play", updatePlaying);
+audio.addEventListener("pause", updatePlaying);
+audio.addEventListener("ended", updatePlaying);
+audio.addEventListener("error", () => status("AUDIO FILE COULD NOT BE LOADED"));
+$("stop-all").addEventListener("click", () => {
+  audio.pause();
+  audio.currentTime = 0;
+  loopEnabled = false;
+  $("loop-a").classList.remove("active");
+  $("loop-a").textContent = "LOOP 4";
+  updateClock();
+  updatePlaying();
+  status("STOPPED");
+});
+["low", "mid", "high"].forEach(key => $("eq-" + key).addEventListener("input", applyEqualizer));
+$("master-gain").addEventListener("input", applyMasterLevel);
+booth.dataset.led = ledMode;
+addUpgradeControls();
+drawWaveform();
+applyEqualizer();
+applyMasterLevel();
+window.addEventListener("resize", drawWaveform);
 })();
