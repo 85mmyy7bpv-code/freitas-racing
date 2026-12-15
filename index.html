@@ -688,7 +688,7 @@ body{background:#080b0f}
 
 
 <script>
-/* Freitas Racing film player — creates the video only from a real Play-button tap. */
+/* Freitas Racing film player — reveal native iPhone controls; no autoplay. */
 (()=>{
   const launch=document.getElementById('film-launch');
   const frame=document.getElementById('freitas-film');
@@ -697,30 +697,18 @@ body{background:#080b0f}
     if(launch.disabled)return;
     launch.disabled=true;
     const player=document.createElement('video');
-    player.setAttribute('controls','');
-    player.setAttribute('playsinline','');
+    player.controls=true;
+    player.playsInline=true;
     player.setAttribute('webkit-playsinline','');
-    player.setAttribute('preload','none');
+    player.preload='metadata';
     player.setAttribute('aria-label','Freitas Racing 95-second team film');
     player.poster='assets/images/hero-racing.png';
     player.style.cssText='display:block;width:100%;height:auto;max-height:720px;aspect-ratio:16/9;background:#030609;object-fit:contain';
-    const source=document.createElement('source');
-    source.src='assets/video/Freitas_Racing_New_95_Second_Video.MP4';
-    source.type='video/mp4';
-    player.appendChild(source);
+    player.src='assets/video/Freitas_Racing_New_95_Second_Video.MP4';
     const caption=frame.querySelector('.team-film-caption');
     frame.insertBefore(player,caption);
     launch.remove();
-    const playRequest=player.play();
-    if(playRequest&&typeof playRequest.catch==='function'){
-      playRequest.catch(()=>{
-        player.controls=true;
-        const note=document.createElement('p');
-        note.className='film-error';
-        note.textContent='Tap the play control in the video to start playback. If it still will not play, the MP4 may need to be re-encoded as H.264 video with AAC audio.';
-        frame.insertBefore(note,caption);
-      });
-    }
+    player.load();
   },{once:true});
 })();
 </script>
