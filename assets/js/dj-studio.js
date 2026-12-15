@@ -12,6 +12,7 @@ let low = null;
 let mid = null;
 let high = null;
 let loopEnabled = false;
+let localAudioUrl = null;
 let loopStart = 0;
 let seeking = false;
 let ledMode = "blue";
@@ -158,10 +159,17 @@ function loadTrack(src, name) {
 }
 $("file-a").addEventListener("change", event => {
   const file = event.target.files && event.target.files[0];
-  if (file) loadTrack(URL.createObjectURL(file), file.name);
+  if (file) {
+    if (localAudioUrl) URL.revokeObjectURL(localAudioUrl);
+    localAudioUrl = URL.createObjectURL(file);
+    loadTrack(localAudioUrl, file.name);
+  }
 });
 $("preset-a").addEventListener("change", event => {
-  if (event.target.value) loadTrack(event.target.value, trackName);
+  if (event.target.value) {
+    if (localAudioUrl) { URL.revokeObjectURL(localAudioUrl); localAudioUrl = null; }
+    loadTrack(event.target.value, trackName);
+  }
 });
 $("play-a").addEventListener("click", async () => {
   try {
@@ -226,4 +234,5 @@ drawWaveform();
 applyEqualizer();
 applyMasterLevel();
 window.addEventListener("resize", drawWaveform);
+window.addEventListener("pagehide", () => { if (localAudioUrl) URL.revokeObjectURL(localAudioUrl); });
 })();
