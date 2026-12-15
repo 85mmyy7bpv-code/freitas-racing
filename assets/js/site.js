@@ -60,27 +60,6 @@
    toggle.textContent="Menu ☰";
   }));
  }
- const partnershipForm=document.getElementById("partnership-inquiry");
- if(partnershipForm)partnershipForm.addEventListener("submit",event=>{
-  event.preventDefault();
-  if(!partnershipForm.reportValidity())return;
-  const data=new FormData(partnershipForm);
-  const subject="Freitas Racing Partnership Inquiry — "+data.get("business");
-  const body=[
-   "Business / brand: "+data.get("business"),
-   "Contact: "+data.get("contact"),
-   "Email: "+data.get("email"),
-   "Interest: "+data.get("interest"),
-   "",
-   "Message:",
-   data.get("message"),
-   "",
-   "Sent through the Freitas Racing website. Parent/guardian involvement is part of partnership decisions."
-  ].join("\n");
-  const status=document.getElementById("inquiry-status");
-  if(status)status.textContent="Your email app should open with the inquiry ready for review.";
-  window.location.href="mailto:freitasracing.team@gmail.com?subject="+encodeURIComponent(subject)+"&body="+encodeURIComponent(body);
- });
  const proposalForm=document.getElementById("proposal-builder");
  if(proposalForm)proposalForm.addEventListener("submit",event=>{
   event.preventDefault();
