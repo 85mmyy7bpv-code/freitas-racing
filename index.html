@@ -515,6 +515,31 @@ img{height:auto}
 .spotify-audio{display:block;width:100%;min-height:54px;accent-color:var(--accent)}
 .spotify-note{margin:0;color:var(--muted);font-size:11px;line-height:1.7}
 @media(max-width:850px){.spotify-panel{grid-template-columns:1fr}}
+
+/* 2027 sponsor showcase refresh */
+.supporter-grid{grid-template-columns:repeat(3,minmax(0,1fr));align-items:stretch}
+.supporter-card{min-height:320px;padding:clamp(22px,2.7vw,34px);gap:18px;justify-content:flex-start}
+.supporter-logo{height:112px;display:flex;align-items:center;justify-content:center;padding:18px 12px;background:linear-gradient(145deg,rgba(255,255,255,.07),rgba(255,255,255,.015));border:1px solid rgba(255,255,255,.09);overflow:hidden}
+.supporter-logo svg{display:block;width:100%;max-width:280px;height:78px;overflow:visible}
+.supporter-logo .maxxis-word{font-family:Arial,Helvetica,sans-serif;font-size:57px;font-weight:1000;font-style:italic;letter-spacing:-3px;fill:#ff4713;stroke:#090a0d;stroke-width:2.4px;paint-order:stroke fill}
+.supporter-logo .action-word{font-family:Arial,Helvetica,sans-serif;font-size:40px;font-weight:1000;font-style:italic;letter-spacing:-2px;fill:#f4f4f4}
+.supporter-logo .action-sub{font-family:Arial,Helvetica,sans-serif;font-size:17px;font-weight:900;letter-spacing:7px;fill:#ff5968}
+.supporter-logo .andy-monogram{font-family:Arial,Helvetica,sans-serif;font-size:43px;font-weight:1000;font-style:italic;fill:#f3f4f5}
+.supporter-logo .andy-name{font-family:Arial,Helvetica,sans-serif;font-size:20px;font-weight:1000;letter-spacing:1px;fill:#f3f4f5}
+.supporter-logo .andy-sub{font-family:Arial,Helvetica,sans-serif;font-size:9px;font-weight:800;letter-spacing:3px;fill:#ff6571}
+.supporter-logo .dyewave-word{font-family:Arial,Helvetica,sans-serif;font-size:46px;font-weight:1000;font-style:italic;letter-spacing:-2px;fill:#f4f4f4}
+.supporter-card .supporter-eyebrow{margin-top:2px}
+.supporter-card .supporter-name{margin:0;font-size:clamp(24px,2.4vw,34px)}
+.supporter-card p{margin:0;flex:1}
+.supporter-status{margin-top:auto}
+.supporter-status.pending{color:#f5c36b;border-color:rgba(245,195,107,.45)}
+.sponsor-wall{grid-template-columns:repeat(4,minmax(0,1fr))}
+.sponsor-wall .wall-logo{min-height:120px;gap:7px}
+.sponsor-wall .wall-logo strong{display:block;font-size:clamp(17px,2vw,25px);line-height:1.1}
+.sponsor-wall .wall-logo small{display:block;margin-top:5px}
+@media(max-width:1000px){.supporter-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.sponsor-wall{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.supporter-grid,.sponsor-wall{grid-template-columns:1fr}.supporter-card{min-height:280px}.supporter-logo{height:100px}}
+
 </style>
 </head>
 <body>
@@ -735,24 +760,42 @@ img{height:auto}
         <div class="partner-opportunity"><span>03 / PRODUCT SUPPORT</span><h3>Built around real needs</h3><p>Equipment, parts, apparel, decals, services, and financial support can all be discussed. The team will be clear about what is needed and what can be delivered.</p></div>
         <div class="partner-opportunity partner-opportunity-feature"><span>04 / THE COMMITMENT</span><h3>Respect the relationship.</h3><p>Every partnership is handled with communication, gratitude, parent/guardian involvement, and honest updates. No inflated audience numbers or promises of sales.</p><a href="#media-kit" class="partner-inline-link">Review the team media kit ↗</a></div>
       </div>
-      <div class="supporter-grid">
+      <div class="supporter-grid" aria-label="Freitas Racing sponsors and supporters">
         <article class="supporter-card">
-          <div class="supporter-eyebrow">Current supporter</div>
-          <div class="supporter-name">Andy Rocha<br>Trucking</div>
-          <p>Freitas Racing appreciates the support of Andy Rocha Trucking.</p>
+          <div class="supporter-eyebrow">Official 2027 tire sponsor</div>
+          <div class="supporter-logo" role="img" aria-label="MAXXIS wordmark">
+            <svg viewBox="0 0 300 90" aria-hidden="true"><ellipse cx="150" cy="45" rx="139" ry="34" fill="none" stroke="#ff4713" stroke-width="4"/><text class="maxxis-word" x="150" y="64" text-anchor="middle">MAXXIS</text></svg>
+          </div>
+          <div class="supporter-name">MAXXIS</div>
+          <p>Official 2027 Pro Purchase Sponsorship partner. Freitas Racing is proud to represent Maxxis tires throughout the 2027 program.</p>
+          <span class="supporter-status">Official 2027 sponsor</span>
+        </article>
+        <article class="supporter-card">
+          <div class="supporter-eyebrow">2027 amateur race team</div>
+          <div class="supporter-logo" role="img" aria-label="Action Offroad styled wordmark">
+            <svg viewBox="0 0 300 90" aria-hidden="true"><path d="M16 16h268l-14 12H2z" fill="#ff5968"/><text class="action-word" x="150" y="57" text-anchor="middle">ACTION</text><text class="action-sub" x="150" y="80" text-anchor="middle">OFFROAD</text></svg>
+          </div>
+          <div class="supporter-name">ACTION OFFROAD</div>
+          <p>Accepted to the Action Offroad Amateur Race Team for the 2027 season. Freitas Racing is looking forward to representing the team.</p>
+          <span class="supporter-status pending">Accepted · agreement pending signatures</span>
+        </article>
+        <article class="supporter-card">
+          <div class="supporter-eyebrow">Local business supporter</div>
+          <div class="supporter-logo" role="img" aria-label="Original Andy Rocha Trucking typographic logo">
+            <svg viewBox="0 0 300 90" aria-hidden="true"><path d="M18 10h74l18 35-18 35H18L0 45z" fill="#ff5968"/><text class="andy-monogram" x="55" y="61" text-anchor="middle">AR</text><text class="andy-name" x="126" y="43">ANDY ROCHA</text><text class="andy-sub" x="128" y="64">TRUCKING · HERALD, CA</text></svg>
+          </div>
+          <div class="supporter-name">ANDY ROCHA TRUCKING</div>
+          <p>Freitas Racing appreciates the support of this local business in Herald, California. Custom team-created wordmark; not an official company-issued logo.</p>
           <span class="supporter-status">Recognized supporter</span>
         </article>
         <article class="supporter-card">
           <div class="supporter-eyebrow">Official apparel partner</div>
+          <div class="supporter-logo" role="img" aria-label="DYEWAVE wordmark">
+            <svg viewBox="0 0 300 90" aria-hidden="true"><path d="M18 72 60 15h22L40 72zm65 0 42-57h22l-42 57zm65 0 42-57h22l-42 57z" fill="#ff5968" opacity=".9"/><text class="dyewave-word" x="188" y="62" text-anchor="middle">DYEWAVE</text></svg>
+          </div>
           <div class="supporter-name">DYEWAVE</div>
           <p>Freitas Racing is proud to recognize DYEWAVE as its official custom apparel partner, helping bring the team identity to life.</p>
           <span class="supporter-status">Official apparel partner</span>
-        </article>
-        <article class="supporter-card">
-          <div class="supporter-eyebrow">Official 2027 sponsor</div>
-          <div class="supporter-name">MAXXIS</div>
-          <p>Freitas Racing has signed its 2027 Maxxis Pro Purchase Sponsorship agreement. We’re proud to represent Maxxis tires throughout our 2027 racing program.</p>
-          <span class="supporter-status">Official 2027 sponsor</span>
         </article>
         <article class="partner-cta">
           <div class="section-index">Future partnerships</div>
@@ -761,7 +804,7 @@ img{height:auto}
           <a class="button primary" href="mailto:freitasracing.team@gmail.com?subject=Freitas%20Racing%20Partnership%20Inquiry">Discuss a partnership ↗</a>
         </article>
       </div>
-      <p class="supporter-note">Freitas Racing thanks Andy Rocha Trucking, DYEWAVE, and Maxxis for supporting the team. Maxxis is an official 2027 sponsor through its Pro Purchase Sponsorship program.</p>
+      <p class="supporter-note">Freitas Racing thanks Maxxis, Action Offroad, Andy Rocha Trucking, and DYEWAVE for being part of the program. Action Offroad has accepted Mason to its 2027 Amateur Race Team; the sponsorship agreement is pending signatures.</p>
 
       <div class="partnership-form" id="partnership-inquiry">
         <h3>Send a partnership inquiry.</h3>
@@ -826,10 +869,11 @@ img{height:auto}
   <section class="section" id="partner-wall">
     <div class="wrap">
       <div class="section-top"><div><div class="section-index">13 / Partner wall</div><h2>Our people.</h2></div><p class="section-intro">A genuine thank-you to the businesses supporting this program. Partner status is shown accurately and never assumed.</p></div>
-      <div class="sponsor-wall">
-        <div>Andy Rocha Trucking<small>SUPPORTER</small></div>
-        <div>DYEWAVE<small>OFFICIAL APPAREL PARTNER</small></div>
-        <div>MAXXIS<small>OFFICIAL 2027 SPONSOR</small></div>
+      <div class="sponsor-wall" aria-label="Freitas Racing partner logos">
+        <div class="wall-logo"><strong>MAXXIS</strong><small>OFFICIAL 2027 TIRE SPONSOR</small></div>
+        <div class="wall-logo"><strong>ACTION OFFROAD</strong><small>2027 AMATEUR RACE TEAM · ACCEPTED</small></div>
+        <div class="wall-logo"><strong>ANDY ROCHA TRUCKING</strong><small>HERALD, CALIFORNIA · SUPPORTER</small></div>
+        <div class="wall-logo"><strong>DYEWAVE</strong><small>OFFICIAL APPAREL PARTNER</small></div>
       </div>
     </div>
   </section>
