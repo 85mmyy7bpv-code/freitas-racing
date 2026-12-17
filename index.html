@@ -6,9 +6,9 @@
 <meta name="theme-color" content="#090a0d">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; object-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self' data:; connect-src 'self'; frame-src https://form.jotform.com; form-action 'self' mailto: https:; upgrade-insecure-requests">
-<meta name="description" content="Freitas Racing is a Northern California side-by-side racing program led by Mason Freitas. Follow the driver, the program, and the next chapter.">
+<meta name="description" content="Freitas Racing #119 — the driver story, Northern California racing history, verified supporters, photos, and team updates.">
 <meta property="og:title" content="Freitas Racing #119 — Built to Progress">
-<meta property="og:description" content="Northern California side-by-side racing. Meet the driver, follow the program, and explore partnership opportunities.">
+<meta property="og:description" content="Meet the driver. Explore the journey. See the Freitas Racing #119 story.">
 <meta property="og:type" content="website">
 <title>Freitas Racing #119 | Built to Progress</title>
 <style>
@@ -540,6 +540,105 @@ img{height:auto}
 @media(max-width:1000px){.supporter-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.sponsor-wall{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:600px){.supporter-grid,.sponsor-wall{grid-template-columns:1fr}.supporter-card{min-height:280px}.supporter-logo{height:100px}}
 
+
+/* 2026 editorial redesign — clear sections, vivid accents, generous spacing */
+:root{--bg:#090d12;--panel:#111923;--panel2:#1b2835;--ink:#f5f7f8;--muted:#b4bec8;--line:#2b3947;--accent:#c7f36b;--accent2:#ff784f;--max:1240px}
+html{scroll-padding-top:100px}
+body{background:#090d12;color:var(--ink)}
+.site-background:before{filter:blur(13px) brightness(.25) saturate(.7)}
+.site-background:after{background:linear-gradient(180deg,rgba(6,10,15,.65),rgba(6,10,15,.92))}
+.topbar{background:rgba(8,13,19,.94);border-bottom:1px solid rgba(199,243,107,.2)}
+.brand-mark{background:var(--accent);color:#0b1015;clip-path:none;border-radius:7px;font-size:14px}
+.nav-links{gap:clamp(12px,1.7vw,24px);font-size:9px;letter-spacing:.11em}
+.nav-links a:hover{color:var(--accent)}
+.nav-cta{border-color:rgba(199,243,107,.45);color:var(--accent);border-radius:3px}
+.hero{min-height:690px;background:radial-gradient(ellipse at 78% 48%,rgba(199,243,107,.15),transparent 32%),linear-gradient(120deg,rgba(5,10,15,.82),rgba(10,22,31,.74))}
+.hero:before{background-size:46px 46px;opacity:.5}
+.hero h1{font-size:clamp(64px,10vw,132px);letter-spacing:-.09em}
+.hero h1 span{color:var(--accent)}
+.kicker,.section-index{color:var(--accent)}
+.kicker:before{background:var(--accent)}
+.hero-copy{max-width:650px;color:#d1d9df}
+.button{border-radius:3px;border-color:#435260;letter-spacing:.12em}
+.button.primary{background:var(--accent);border-color:var(--accent);color:#0a1115}
+.button:hover{transform:translateY(-3px);box-shadow:0 10px 28px rgba(0,0,0,.22)}
+.hero-number-card{border:1px solid rgba(199,243,107,.35);background:rgba(10,16,22,.78);backdrop-filter:blur(14px)}
+.hero-number-card strong{color:var(--accent)}
+.section{padding:clamp(72px,8vw,116px) 0;border-color:#263442}
+.section-top{margin-bottom:48px}
+.section-top h2{font-size:clamp(42px,6vw,78px);letter-spacing:-.075em}
+.section-top h2:after{background:linear-gradient(90deg,var(--accent),var(--accent2),transparent);height:4px}
+.section-intro{color:#b9c3cd}
+.hq-grid{gap:14px}
+.hq-card{min-height:220px;padding:28px;background:linear-gradient(145deg,#172331,#0e151e);border:1px solid #344352;border-radius:7px;transition:transform .22s,border-color .22s}
+.hq-card:hover{transform:translateY(-5px);border-color:var(--accent)}
+.hq-card-feature{background:linear-gradient(145deg,#26351d,#111b18);border-color:rgba(199,243,107,.42)}
+.hq-card-kicker,.hq-card b{color:var(--accent)}
+.hq-card strong{font-size:clamp(23px,2.6vw,32px)}
+.hq-statusbar{border-radius:6px;background:#111923;border:1px solid #344352}
+.hq-statusbar>div{padding:17px 22px}
+.profile-visual{border:1px solid #435463;border-radius:7px;min-height:500px;background:radial-gradient(circle at 72% 26%,rgba(255,120,79,.24),transparent 31%),linear-gradient(145deg,#25384a,#0b131d 65%,#1b2a35)}
+.profile-visual:after{color:rgba(199,243,107,.13)}
+.profile-copy{border-radius:7px;background:linear-gradient(145deg,#172330,#0f161f);border-color:#344352}
+.profile-copy h3{font-size:clamp(27px,3.5vw,39px)}
+.fact{border-radius:4px;background:#0a1118;border-color:#334454}
+.fact small{color:var(--accent)}
+.timeline{border:0;gap:14px}
+.timeline article{border:1px solid #344352!important;border-radius:6px;background:linear-gradient(145deg,#182532,#0e151e);min-height:225px}
+.year{color:var(--accent)}
+.program{gap:18px}
+.program-main{border-radius:7px;background:linear-gradient(130deg,#c7f36b,#9fcf4f 65%,#f1b15d);min-height:370px}
+.program-main .section-index{color:#26321c}
+.program-side{border-radius:7px;background:linear-gradient(145deg,#1a2a38,#101720);border-color:#344352}
+.program-side .label{color:var(--accent)}
+.build-lead,.build-steps article,.rs1-copy,.media-kit-panel,.news-card,.supporter-card,.fans-panel,.team-film,.metrics,.metric{border-radius:7px}
+.rs1-feature{gap:18px}
+.rs1-photo img{border-radius:5px}
+.rs1-copy{background:linear-gradient(145deg,#192735,#101720);border:1px solid #344352}
+.gallery-heading{border-bottom-color:#435260}
+.media-gallery figure{border-radius:6px;overflow:hidden;border:1px solid #354656;background:#111923}
+.media-gallery img{transition:transform .4s}
+.media-gallery figure:hover img{transform:scale(1.035)}
+.media-gallery figcaption{padding:12px 15px}
+.metrics{gap:14px}
+.metric{background:linear-gradient(145deg,#1a2937,#101720);border:1px solid #344352;padding:28px}
+.metric strong{color:var(--accent)}
+.media-kit-panel{background:linear-gradient(120deg,#1c2c38,#111821);border:1px solid #344352;gap:30px}
+.media-kit-panel h3{font-size:clamp(35px,5vw,60px)}
+.profile-facts{display:grid;grid-template-columns:repeat(2,minmax(130px,1fr));gap:10px;min-width:min(100%,340px)}
+.profile-facts div{padding:16px;background:rgba(6,12,18,.55);border:1px solid #3b4b58;border-radius:4px}
+.profile-facts span{display:block;color:var(--accent);font-size:9px;font-weight:900;letter-spacing:.16em}
+.profile-facts strong{display:block;margin-top:6px;font-size:14px}
+.supporter-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.supporter-card{padding:30px;background:linear-gradient(145deg,#1a2936,#101720);border:1px solid #344352}
+.supporter-card:hover{border-color:var(--accent);transform:translateY(-3px)}
+.supporter-logo{min-height:110px}
+.supporter-name{color:#f5f7f8}
+.supporter-status{border-color:rgba(199,243,107,.4);color:var(--accent);background:rgba(199,243,107,.07)}
+.supporter-status.pending{border-color:rgba(255,180,90,.4);color:#ffc078;background:rgba(255,180,90,.08)}
+.supporter-note{margin:26px 0 0;padding:20px 22px;background:#121d27;border-left:3px solid var(--accent);color:#bdc7d0;line-height:1.8}
+.fans-panel{background:linear-gradient(120deg,#1b2b39,#101720);border:1px solid #344352;padding:clamp(28px,5vw,58px)}
+.fans-label{color:var(--accent)}
+.fans-number{color:rgba(199,243,107,.18)}
+.news-grid{gap:14px}
+.news-card{padding:26px;background:linear-gradient(145deg,#182735,#101720);border:1px solid #344352}
+.news-date,.news-type{color:var(--accent)}
+.team-film{overflow:hidden;border:1px solid #344352;background:#101720}
+.contact-band{border-radius:7px;background:linear-gradient(115deg,#c7f36b,#e1eaa4);color:#101710}
+.contact-band .section-index{color:#354320}
+.contact-band p{color:#35452d}
+.contact-actions .button.primary{background:#111a20;border-color:#111a20}
+.footer{border-top:1px solid #273746;margin-top:30px}
+.intro{background:rgba(7,11,16,.76)}
+.intro:before{background-image:radial-gradient(ellipse at 50% 52%,rgba(199,243,107,.13),transparent 38%),linear-gradient(rgba(255,255,255,.025) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.025) 1px,transparent 1px)}
+.intro:after{border-color:rgba(199,243,107,.14);box-shadow:0 0 0 55px rgba(199,243,107,.025),0 0 0 110px rgba(255,120,79,.018)}
+.intro-enter{background:var(--accent);color:#0c1216}
+.intro-sub{color:var(--accent)}
+.intro-rule{background:linear-gradient(90deg,transparent,var(--accent),var(--accent2),transparent)}
+.nav-utility{display:flex;align-items:center}
+@media(max-width:850px){.nav-utility{display:none}.nav-links{gap:12px 18px}.profile-facts{min-width:0}.supporter-grid{grid-template-columns:1fr 1fr}}
+@media(max-width:560px){.supporter-grid{grid-template-columns:1fr}.profile-facts{grid-template-columns:1fr 1fr}.profile-visual{min-height:340px}.hero{min-height:620px}.section-top{gap:20px}}
+
 </style>
 </head>
 <body>
@@ -550,9 +649,9 @@ img{height:auto}
     <a class="brand" href="#home" aria-label="Freitas Racing home"><span class="brand-mark">FR</span><span>Freitas Racing</span></a>
     <button class="mobile-menu-toggle" type="button" aria-expanded="false" aria-controls="main-navigation">Menu ☰</button>
     <nav class="nav-links" id="main-navigation" aria-label="Main navigation">
-      <a href="#team-hq">Team HQ</a><a href="#driver">Driver</a><a href="#program">2027 Program</a><a href="#build">RS1 Build</a><a href="#gallery">Media Gallery</a><a href="#results">Results</a><a href="#team-film">Team Film</a><a href="#team-news">News</a><a href="#media-kit">Media Kit</a><a href="#sponsors">Sponsors</a><a href="#partner-proposal">Proposal</a><a href="#partner-wall">Partners</a><a href="#team-store">Team Store</a><a href="#fans">Fan Zone</a><a href="#contact">Contact</a>
+      <a href="#home">Home</a><a href="#driver">Driver</a><a href="#journey">Journey</a><a href="#program">2027 Program</a><a href="#gallery">Gallery</a><a href="#results">Season Record</a><a href="#team-film">Film</a><a href="#team-news">News</a><a href="#sponsors">Supporters</a><a href="#fans">Follow</a><a href="#contact">Contact</a>
     </nav>
-    <div style="display:flex;align-items:center;gap:12px"> <a class="nav-cta" href="#sponsors">Partnership inquiries ↗</a></div>
+    <div class="nav-utility"><a class="nav-cta" href="#gallery">View the story ↗</a></div>
   </div>
 </header>
 <section class="intro" aria-label="Freitas Racing cinematic brand introduction">
@@ -571,8 +670,8 @@ img{height:auto}
     <div class="wrap hero-content">
       <div class="kicker">Northern California · Side-by-side racing</div>
       <h1>Built to<span>Progress.</span></h1>
-      <p class="hero-copy">A driver with a reason to race, a program with room to grow, and a commitment to earn every next step. This is Freitas Racing.</p>
-      <div class="hero-actions"><a class="button primary" href="#driver">Meet the driver ↗</a><a class="button" href="#build">Follow the RS1 build</a><a class="button" href="#sponsors">Explore partnerships</a></div>
+      <p class="hero-copy">Welcome to Freitas Racing #119. Get to know the driver, look back at the journey, explore the 2027 program, and see the people and moments behind the team.</p>
+      <div class="hero-actions"><a class="button primary" href="#driver">Meet the driver ↗</a><a class="button" href="#journey">Explore the journey</a><a class="button" href="#gallery">View the gallery</a></div>
     </div>
     <div class="hero-number-card" aria-label="Freitas Racing driver number 119"><span>DRIVER NUMBER</span><strong>119</strong><small>FREITAS RACING · NORCAL</small></div>
     <div class="hero-meta"><div>Driver<strong>Mason Freitas</strong></div><div>Based in<strong>Northern California</strong></div><div>Next chapter<strong>2027 · RZR RS1</strong></div></div>
@@ -580,17 +679,17 @@ img{height:auto}
 
 
   <section class="section hq-section" id="team-hq">
-    <div class="wrap">
-      <div class="section-top"><div><div class="section-index">TEAM HQ / QUICK ACCESS</div><h2>One team.<br>One direction.</h2></div><p class="section-intro">A clean starting point for sponsors, media contacts, supporters, and the people following the #119 program. Confirmed information only.</p></div>
-      <div class="hq-grid">
-        <a class="hq-card hq-card-feature" href="#media-kit"><span class="hq-card-kicker">FOR BUSINESSES</span><strong>Partner with #119.</strong><span>Meet the program, review the media kit, and start a conversation.</span><b>OPEN PARTNER CENTER ↗</b></a>
-        <a class="hq-card" href="#build"><span class="hq-card-kicker">2027 PROGRAM</span><strong>RS1 development</strong><span>Follow the 2018 Polaris RZR RS1 program and upcoming build milestones.</span><b>VIEW BUILD TRACKER ↗</b></a>
-        <a class="hq-card" href="#gallery"><span class="hq-card-kicker">MEDIA ROOM</span><strong>Photos & film</strong><span>Browse real race photos and the Freitas Racing team film.</span><b>OPEN MEDIA ROOM ↗</b></a>
-        <a class="hq-card" href="#team-news"><span class="hq-card-kicker">TEAM UPDATES</span><strong>What's confirmed</strong><span>Read program notes, partner recognition, and verified milestones.</span><b>READ NEWSROOM ↗</b></a>
-      </div>
-      <div class="hq-statusbar"><div><span class="hq-dot"></span><strong>PROGRAM STATUS</strong><small>2026 season complete</small></div><div><strong>#119</strong><small>Driver number</small></div><div><strong>2027</strong><small>RS1 program in development</small></div><div><strong>NORCAL</strong><small>Home region</small></div></div>
+  <div class="wrap">
+    <div class="section-top"><div><div class="section-index">WELCOME / START HERE</div><h2>Explore<br>Freitas Racing.</h2></div><p class="section-intro">A clear home for the #119 story. Everything has its own place: the driver, the journey, the program, the photos, the season record, and the people who support the team.</p></div>
+    <div class="hq-grid">
+      <a class="hq-card hq-card-feature" href="#driver"><span class="hq-card-kicker">01 / THE DRIVER</span><strong>Meet Mason.</strong><span>Learn about the driver and the story behind Freitas Racing.</span><b>MEET THE DRIVER ↗</b></a>
+      <a class="hq-card" href="#journey"><span class="hq-card-kicker">02 / THE JOURNEY</span><strong>From the beginning</strong><span>Explore the milestones from the early seasons through 2026.</span><b>EXPLORE THE TIMELINE ↗</b></a>
+      <a class="hq-card" href="#gallery"><span class="hq-card-kicker">03 / PHOTO & VIDEO</span><strong>Inside the action</strong><span>Browse real team photos and the Freitas Racing film.</span><b>OPEN THE GALLERY ↗</b></a>
+      <a class="hq-card" href="#team-news"><span class="hq-card-kicker">04 / TEAM UPDATES</span><strong>The latest chapter</strong><span>Read confirmed milestones and updates from the program.</span><b>READ TEAM NEWS ↗</b></a>
     </div>
-  </section>
+    <div class="hq-statusbar"><div><span class="hq-dot"></span><strong>TEAM STATUS</strong><small>2026 season complete</small></div><div><strong>#119</strong><small>Driver number</small></div><div><strong>2027</strong><small>Next chapter</small></div><div><strong>NORCAL</strong><small>Home region</small></div></div>
+  </div>
+</section>
 
   <section class="section" id="driver">
     <div class="wrap">
@@ -623,32 +722,11 @@ img{height:auto}
       <div class="section-top"><div><div class="section-index">03 / The next chapter</div><h2>The 2027 program.</h2></div><p class="section-intro">A new platform and a new stage of development. The focus stays on preparation, learning, and building the program the right way.</p></div>
       <div class="program">
         <div class="program-main"><div class="section-index">2027 · Vehicle program</div><div><h3>2018 Polaris RZR RS1.</h3><p>Following the completion of the 2026 season in the beginner RZR 200, Freitas Racing is preparing to move up to a 2018 Polaris RZR RS1.</p></div></div>
-        <div class="program-side"><div><div class="label">Program priorities</div><strong>Preparation.<br>Progress.<br>Professionalism.</strong><p>Build a dependable racing program, continue developing as a driver, and represent every partner with care and gratitude.</p></div><a class="button" href="#sponsors">Support the next chapter ↗</a></div>
+        <div class="program-side"><div><div class="label">Program priorities</div><strong>Preparation.<br>Progress.<br>Professionalism.</strong><p>Build a dependable racing program, continue developing as a driver, and represent every partner with care and gratitude.</p></div><span class="program-note">Program updates will be posted when details are confirmed.</span></div>
       </div>
     </div>
   </section>
-
-
-
-  
-  <section class="section build-section" id="build">
-    <div class="wrap">
-      <div class="section-top"><div><div class="section-index">04 / 2027 RS1 build tracker</div><h2>The next machine.</h2></div><p class="section-intro">Follow the move into the 2018 Polaris RZR RS1. This tracker separates confirmed program details from upcoming work—no made-up parts, finishes, or race dates.</p></div>
-      <div class="build-lead">
-        <div class="build-lead-copy"><span class="build-tag">2027 VEHICLE PROGRAM</span><h3>One platform.<br>A new chapter.</h3><p>The RS1 is the next step after completing the 2026 NorCal SxS season in the beginner RZR 200. The focus now is preparing the machine and the team for the next stage.</p></div>
-        <div class="build-specs"><div><span>Vehicle</span><strong>2018 Polaris RZR RS1</strong></div><div><span>Driver number</span><strong>#119</strong></div><div><span>Next competition season</span><strong>2027</strong></div><div><span>First event</span><strong>To be announced</strong></div></div>
-      </div>
-      <div class="build-steps">
-        <article><span class="build-step">01 · CURRENT PLATFORM</span><h3>RS1 selected</h3><p>The 2018 RZR RS1 is the platform for the next Freitas Racing chapter.</p><span class="build-state confirmed">Confirmed program detail</span></article>
-        <article><span class="build-step">02 · PREPARATION</span><h3>Setup & inspection</h3><p>Review the machine, document its condition, and plan the setup around the racing program.</p><span class="build-state planned">Upcoming work</span></article>
-        <article><span class="build-step">03 · TEAM IDENTITY</span><h3>Race-ready presentation</h3><p>Document the finished look, team number, and partner placements once they are finalized.</p><span class="build-state planned">Upcoming work</span></article>
-        <article><span class="build-step">04 · SEASON LAUNCH</span><h3>2027 race updates</h3><p>Publish confirmed event dates, race-day photos, and results as the season develops.</p><span class="build-state pending">Details pending</span></article>
-      </div>
-      <div class="build-note"><strong>Build updates:</strong> New photos and completed upgrades will be added here as they are confirmed.</div>
-    </div>
-  </section>
-
-  <section class="section" id="rs1">
+<section class="section" id="rs1">
     <div class="wrap">
       <div class="section-top"><div><div class="section-index">05 / Race machine</div><h2>Freitas 119.</h2></div><p class="section-intro">A look back at the machine and race-day environment that helped build the Freitas Racing program.</p></div>
       <div class="rs1-feature"><div class="rs1-photo" aria-label="Freitas Racing #119 race-day photos"><img src="assets/images/race-photo-01.jpg" alt="Freitas Racing number 119 side-by-side racer, front view" loading="lazy"><img src="assets/images/race-photo-02.jpg" alt="Freitas Racing number 119 side-by-side racer, three-quarter view" loading="lazy"></div><div class="rs1-copy"><span class="rs1-tag">Driver · #119</span><h3>Built from seat time.</h3><p>These race-day photos document the Freitas Racing journey and the people, preparation, and competition around it. The next chapter is the planned move to the 2018 Polaris RZR RS1 for 2027.</p><p>We’ll keep the build details and specifications accurate as the new program comes together.</p><a class="button" href="#program">Explore the 2027 program ↗</a></div></div>
@@ -673,150 +751,23 @@ img{height:auto}
     </div>
   </section>
   <section class="section" id="media-kit">
-    <div class="wrap">
-      <div class="section-top"><div><div class="section-index">08 / Press & partnerships</div><h2>Media kit.</h2></div><p class="section-intro">A concise introduction to Mason Freitas and the Freitas Racing program for brands, media, and event partners.</p></div>
-      <div class="media-kit-panel"><div><h3>Meet the driver.<br>Know the program.</h3><p>Download the Freitas Racing sponsor media kit for the driver profile, racing background, 2027 program, and partnership information. For additional details or media requests, contact the team.</p></div><a class="button primary" href="assets/documents/freitas-racing-sponsor-media-kit.pdf" target="_blank" rel="noopener noreferrer" download>Download sponsor media kit ↓</a></div>
+  <div class="wrap">
+    <div class="section-top"><div><div class="section-index">08 / Team profile</div><h2>The #119 profile.</h2></div><p class="section-intro">A quick reference for people learning about Freitas Racing, the driver, and the program.</p></div>
+    <div class="media-kit-panel"><div><h3>One story.<br>Many chapters.</h3><p>Freitas Racing is a Northern California side-by-side racing team built around family support, learning, sportsmanship, and steady progress. The 2026 NorCal SxS season is complete, and the 2027 chapter is in development.</p></div><div class="profile-facts"><div><span>DRIVER</span><strong>Mason Freitas</strong></div><div><span>NUMBER</span><strong>#119</strong></div><div><span>HOME REGION</span><strong>Northern California</strong></div><div><span>2026</span><strong>Season completed</strong></div></div></div>
+  </div>
+</section>
+<section class="section" id="sponsors">
+  <div class="wrap">
+    <div class="section-top"><div><div class="section-index">09 / Thank you</div><h2>Our supporters.</h2></div><p class="section-intro">Freitas Racing is grateful for the businesses and people who have been part of the journey. Each relationship is shown with its current status.</p></div>
+    <div class="supporter-grid" aria-label="Freitas Racing sponsors and supporters">
+      <article class="supporter-card"><div class="supporter-eyebrow">Official 2027 tire sponsor</div><div class="supporter-logo" role="img" aria-label="MAXXIS wordmark"><svg viewBox="0 0 300 90" aria-hidden="true"><ellipse cx="150" cy="45" rx="139" ry="34" fill="none" stroke="#ff4713" stroke-width="4"/><text class="maxxis-word" x="150" y="64" text-anchor="middle">MAXXIS</text></svg></div><div class="supporter-name">MAXXIS</div><p>Freitas Racing is proud to recognize Maxxis as its official 2027 tire sponsor.</p><span class="supporter-status">Official 2027 sponsor</span></article>
+      <article class="supporter-card"><div class="supporter-eyebrow">2027 amateur race team</div><div class="supporter-logo" role="img" aria-label="Action Offroad wordmark"><svg viewBox="0 0 300 90" aria-hidden="true"><path d="M16 16h268l-14 12H2z" fill="#ff5968"/><text class="action-word" x="150" y="57" text-anchor="middle">ACTION</text><text class="action-sub" x="150" y="80" text-anchor="middle">OFFROAD</text></svg></div><div class="supporter-name">ACTION OFFROAD</div><p>Accepted to the Action Offroad Amateur Race Team for 2027. The agreement is pending signatures.</p><span class="supporter-status pending">Accepted · agreement pending signatures</span></article>
+      <article class="supporter-card"><div class="supporter-eyebrow">Local business supporter</div><div class="supporter-logo" role="img" aria-label="Andy Rocha Trucking wordmark"><svg viewBox="0 0 300 90" aria-hidden="true"><path d="M18 10h74l18 35-18 35H18L0 45z" fill="#ff5968"/><text class="andy-monogram" x="55" y="61" text-anchor="middle">AR</text><text class="andy-name" x="126" y="43">ANDY ROCHA</text><text class="andy-sub" x="128" y="64">TRUCKING · HERALD, CA</text></svg></div><div class="supporter-name">ANDY ROCHA TRUCKING</div><p>Freitas Racing appreciates the support of this local business in Herald, California.</p><span class="supporter-status">Recognized supporter</span></article>
+      <article class="supporter-card"><div class="supporter-eyebrow">Apparel partner</div><div class="supporter-logo" role="img" aria-label="DYEWAVE wordmark"><svg viewBox="0 0 300 90" aria-hidden="true"><path d="M18 72 60 15h22L40 72zm65 0 42-57h22l-42 57zm65 0 42-57h22l-42 57z" fill="#ff5968" opacity=".9"/><text class="dyewave-word" x="188" y="62" text-anchor="middle">DYEWAVE</text></svg></div><div class="supporter-name">DYEWAVE</div><p>Freitas Racing recognizes DYEWAVE as its custom apparel partner.</p><span class="supporter-status">Recognized partner</span></article>
     </div>
-  </section>
-
-  <section class="section" id="dj">
-    <div class="wrap">
-      <div class="section-top"><div><div class="section-index">EXTRA / Team workshop</div><h2>Team workshop.</h2></div><p class="section-intro">A separate behind-the-scenes extra. This is not part of the racing program or sponsor offering.</p></div>
-      <div class="dj-studio" aria-label="Freitas Racing DJ workstation">
-        <div class="dj-topline" id="dj-topline"><div class="dj-brand">FR / MIX LAB <span style="color:#92999e">— BLACK CHROME EDITION</span></div><div class="dj-status"><span class="dj-led" id="dj-led"></span><span id="dj-status">SYSTEM STANDBY</span></div></div>
-        <div class="dj-decks dj-single-deck">
-          <article class="dj-deck">
-            <div class="dj-deck-head"><strong>DECK A</strong><span>PLAYER 01</span></div>
-            <div class="dj-track" id="track-a">No track loaded</div>
-            <select class="dj-track-select" id="preset-a" aria-label="Choose a built-in track for Deck A">
-              <option value="">SELECT BUILT-IN TRACK</option>
-              <option value="assets/audio/High%20Noon%20(feat.%20Gunna)%202.mp3">High Noon (feat. Gunna)</option>
-            </select>
-            <canvas class="dj-wave" id="wave-a" aria-label="Deck A waveform visualization"></canvas>
-            <div class="dj-time"><span id="time-a">00:00</span><span id="duration-a">00:00</span></div>
-            <label class="dj-load">LOAD AUDIO<input id="file-a" type="file" accept="audio/*"></label>
-            <div class="dj-controls">
-              <button class="dj-btn" id="play-a" type="button" disabled>PLAY</button>
-              <button class="dj-btn" id="cue-a" type="button" disabled>CUE</button>
-              <button class="dj-btn" id="loop-a" type="button" disabled>LOOP 4</button>
-            </div>
-            <div class="dj-control" style="margin-top:14px">
-              <label for="seek-a">TRACK POSITION</label>
-              <input class="dj-fader" id="seek-a" type="range" min="0" max="1000" value="0" disabled>
-            </div>
-            <audio class="dj-hidden-audio" id="audio-a" preload="metadata"></audio>
-          </article>
-        </div>
-        <div class="dj-mix dj-single-mix">
-          <div class="dj-control">
-            <label for="master-gain">MASTER LEVEL <output id="master-gain-value">80%</output></label>
-            <input id="master-gain" type="range" min="0" max="100" value="80">
-          </div>
-          <button class="dj-btn" id="stop-all" type="button">STOP</button>
-        </div>
-        <div class="dj-eq"><div class="dj-control"><label for="eq-low">LOW / BASS <output id="eq-low-value">0 dB</output></label><input id="eq-low" type="range" min="-12" max="12" value="0"></div><div class="dj-control"><label for="eq-mid">MID <output id="eq-mid-value">0 dB</output></label><input id="eq-mid" type="range" min="-12" max="12" value="0"></div><div class="dj-control"><label for="eq-high">HIGH / TREBLE <output id="eq-high-value">0 dB</output></label><input id="eq-high" type="range" min="-12" max="12" value="0"></div></div>
-        <div class="dj-master"><strong>MASTER OUTPUT</strong><span>Use your device volume for final output level · Headphones recommended</span></div>
-        <p class="dj-note">Audio stays on your device. Choose audio files you have permission to use. Tracks are not uploaded or stored on the website. Some iPhone browsers require a tap on Play before audio can start.</p>
-      </div>
-    </div>
-  </section>
-
-
-  <section class="section spotify-section" id="soundtrack"><div class="wrap"><div class="section-top"><div><div class="section-index">FREITAS RACING / OFFICIAL SOUNDTRACK</div><h2>Race-day sound.</h2></div><p class="section-intro">Press play and bring the Freitas Racing soundtrack into the experience. The track plays directly on this page.</p></div><div class="spotify-panel"><div class="spotify-copy"><span class="section-index">#119 · SOUNDTRACK</span><h3>Turn it up.<br>Stay focused.</h3><p>Freitas Racing soundtrack. Press play below to listen to the full track without opening another app.</p><span class="spotify-inline-note">FULL TRACK · ON-PAGE PLAYBACK</span></div><div class="spotify-player"><div class="section-index">NOW PLAYING · HIGH NOON</div><audio class="spotify-audio" controls preload="metadata" aria-label="Play High Noon by Gunna"><source src="assets/audio/High%20Noon%20(feat.%20Gunna)%202.mp3" type="audio/mpeg">Your browser does not support audio playback.</audio><p class="spotify-note">Playback starts when you press Play. Audio is hosted with the Freitas Racing website; availability may depend on your browser and connection.</p></div></div></div></section>
-
-
-  <section class="section proposal-section" id="partner-proposal">
-    <div class="wrap">
-      <div class="section-top"><div><div class="section-index">PARTNER CENTER / COLLABORATION BUILDER</div><h2>Let's build<br>something real.</h2></div><p class="section-intro">A starting point for a business conversation. Choose the areas you would like to discuss and prepare a clear outline for the team. All ideas are subject to discussion and approval.</p></div>
-      <div class="proposal-layout">
-        <div class="proposal-copy"><span class="proposal-label">FREITAS RACING · #119</span><h3>A partnership should make sense for both sides.</h3><p>Freitas Racing is open to conversations about equipment, parts, apparel, decals, services, and financial support. We focus on genuine relationships, clear communication, and realistic opportunities.</p><ul><li>No invented audience figures or sales promises.</li><li>Partner placement is agreed before being displayed.</li><li>A parent or guardian is involved in partnership decisions.</li></ul><a class="button" href="assets/documents/freitas-racing-sponsor-media-kit.pdf" target="_blank" rel="noopener noreferrer">Read the sponsor media kit ↗</a></div>
-        <form class="proposal-builder" id="proposal-builder">
-          <div class="proposal-form-head"><span>01 / YOUR BUSINESS</span><strong>Start a conversation</strong></div>
-          <label for="proposal-company">Business / brand name</label><input id="proposal-company" name="company" required autocomplete="organization" placeholder="Company name">
-          <label for="proposal-contact">Contact person</label><input id="proposal-contact" name="contact" required autocomplete="name" placeholder="Your name">
-          <label for="proposal-email">Business email</label><input id="proposal-email" name="email" type="email" required autocomplete="email" placeholder="you@company.com">
-          <span class="proposal-label">02 / WHAT WOULD YOU LIKE TO DISCUSS?</span>
-          <div class="proposal-options">
-            <label><input type="checkbox" name="support" value="Product or equipment support"> Product / equipment</label>
-            <label><input type="checkbox" name="support" value="Parts or services"> Parts / services</label>
-            <label><input type="checkbox" name="support" value="Apparel or custom decals"> Apparel / decals</label>
-            <label><input type="checkbox" name="support" value="Financial sponsorship"> Financial support</label>
-            <label><input type="checkbox" name="support" value="Content or promotional collaboration"> Content collaboration</label>
-          </div>
-          <label for="proposal-notes">Anything else we should know? (optional)</label><textarea id="proposal-notes" name="notes" rows="3" placeholder="Share a few details about your idea..."></textarea>
-          <button class="button primary" type="submit">Prepare partnership email ↗</button>
-          <p class="proposal-disclaimer" id="proposal-status" role="status" aria-live="polite">This prepares an email draft for review. It does not send anything automatically.</p>
-        </form>
-      </div>
-    </div>
-  </section>
-
-  <section class="section" id="sponsors">
-    <div class="wrap">
-      <div class="section-top"><div><div class="section-index">09 / Sponsors & supporters</div><h2>Earned. Not assumed.</h2></div><p class="section-intro">We believe every partnership should be genuine. This page recognizes the support we have today while making room for future relationships.</p></div>
-      <div class="partner-opportunities" aria-label="Potential partnership activations">
-        <div class="partner-opportunity"><span>01 / BRAND PRESENCE</span><h3>Team & machine identity</h3><p>Discussed logo placement across the race machine, team apparel, and approved team materials. Placement is planned with each partner and confirmed before use.</p></div>
-        <div class="partner-opportunity"><span>02 / DIGITAL STORYTELLING</span><h3>Content that includes you</h3><p>Partner acknowledgements, product features, and behind-the-scenes content can be planned around real team activity and the assets available.</p></div>
-        <div class="partner-opportunity"><span>03 / PRODUCT SUPPORT</span><h3>Built around real needs</h3><p>Equipment, parts, apparel, decals, services, and financial support can all be discussed. The team will be clear about what is needed and what can be delivered.</p></div>
-        <div class="partner-opportunity partner-opportunity-feature"><span>04 / THE COMMITMENT</span><h3>Respect the relationship.</h3><p>Every partnership is handled with communication, gratitude, parent/guardian involvement, and honest updates. No inflated audience numbers or promises of sales.</p><a href="#media-kit" class="partner-inline-link">Review the team media kit ↗</a></div>
-      </div>
-      <div class="supporter-grid" aria-label="Freitas Racing sponsors and supporters">
-        <article class="supporter-card">
-          <div class="supporter-eyebrow">Official 2027 tire sponsor</div>
-          <div class="supporter-logo" role="img" aria-label="MAXXIS wordmark">
-            <svg viewBox="0 0 300 90" aria-hidden="true"><ellipse cx="150" cy="45" rx="139" ry="34" fill="none" stroke="#ff4713" stroke-width="4"/><text class="maxxis-word" x="150" y="64" text-anchor="middle">MAXXIS</text></svg>
-          </div>
-          <div class="supporter-name">MAXXIS</div>
-          <p>Official 2027 Pro Purchase Sponsorship partner. Freitas Racing is proud to represent Maxxis tires throughout the 2027 program.</p>
-          <span class="supporter-status">Official 2027 sponsor</span>
-        </article>
-        <article class="supporter-card">
-          <div class="supporter-eyebrow">2027 amateur race team</div>
-          <div class="supporter-logo" role="img" aria-label="Action Offroad styled wordmark">
-            <svg viewBox="0 0 300 90" aria-hidden="true"><path d="M16 16h268l-14 12H2z" fill="#ff5968"/><text class="action-word" x="150" y="57" text-anchor="middle">ACTION</text><text class="action-sub" x="150" y="80" text-anchor="middle">OFFROAD</text></svg>
-          </div>
-          <div class="supporter-name">ACTION OFFROAD</div>
-          <p>Accepted to the Action Offroad Amateur Race Team for the 2027 season. Freitas Racing is looking forward to representing the team.</p>
-          <span class="supporter-status pending">Accepted · agreement pending signatures</span>
-        </article>
-        <article class="supporter-card">
-          <div class="supporter-eyebrow">Local business supporter</div>
-          <div class="supporter-logo" role="img" aria-label="Original Andy Rocha Trucking typographic logo">
-            <svg viewBox="0 0 300 90" aria-hidden="true"><path d="M18 10h74l18 35-18 35H18L0 45z" fill="#ff5968"/><text class="andy-monogram" x="55" y="61" text-anchor="middle">AR</text><text class="andy-name" x="126" y="43">ANDY ROCHA</text><text class="andy-sub" x="128" y="64">TRUCKING · HERALD, CA</text></svg>
-          </div>
-          <div class="supporter-name">ANDY ROCHA TRUCKING</div>
-          <p>Freitas Racing appreciates the support of this local business in Herald, California. Custom team-created wordmark; not an official company-issued logo.</p>
-          <span class="supporter-status">Recognized supporter</span>
-        </article>
-        <article class="supporter-card">
-          <div class="supporter-eyebrow">Official apparel partner</div>
-          <div class="supporter-logo" role="img" aria-label="DYEWAVE wordmark">
-            <svg viewBox="0 0 300 90" aria-hidden="true"><path d="M18 72 60 15h22L40 72zm65 0 42-57h22l-42 57zm65 0 42-57h22l-42 57z" fill="#ff5968" opacity=".9"/><text class="dyewave-word" x="188" y="62" text-anchor="middle">DYEWAVE</text></svg>
-          </div>
-          <div class="supporter-name">DYEWAVE</div>
-          <p>Freitas Racing is proud to recognize DYEWAVE as its official custom apparel partner, helping bring the team identity to life.</p>
-          <span class="supporter-status">Official apparel partner</span>
-        </article>
-        <article class="partner-cta">
-          <div class="section-index">Future partnerships</div>
-          <h3>Make the next chapter possible.</h3>
-          <p>We are open to conversations with businesses and brands interested in supporting a developing Northern California side-by-side racing program. Every potential partnership is discussed honestly with the team and a parent/guardian.</p>
-          <a class="button primary" href="mailto:freitasracing.team@gmail.com?subject=Freitas%20Racing%20Partnership%20Inquiry">Discuss a partnership ↗</a>
-        </article>
-      </div>
-      <p class="supporter-note">Freitas Racing thanks Maxxis, Action Offroad, Andy Rocha Trucking, and DYEWAVE for being part of the program. Action Offroad has accepted Mason to its 2027 Amateur Race Team; the sponsorship agreement is pending signatures.</p>
-
-      <div class="partnership-form" id="partnership-inquiry">
-        <h3>Send a partnership inquiry.</h3>
-        <p>Brands and businesses can contact Freitas Racing directly through this secure form. Submissions are delivered to the team inbox. A parent or guardian is involved in partnership decisions.</p>
-        <div class="jotform-frame">
-          <iframe src="https://form.jotform.com/263484055517057" title="Freitas Racing Sponsor & Partnership Inquiry Form" loading="lazy"  style="width:100%;height:900px;border:0;" referrerpolicy="strict-origin-when-cross-origin"></iframe>
-        </div>
-        <p class="form-footnote">Your inquiry is submitted securely through Jotform. Please do not include private or sensitive information.</p>
-      </div>
-
-    </div>
-  </section>
+    <p class="supporter-note">Thank you to Maxxis, Action Offroad, Andy Rocha Trucking, DYEWAVE, family, and everyone who has encouraged the team. Recognition does not imply any additional product, service, or funding request.</p>
+  </div>
+</section>
 
   <section class="section" id="fans">
     <div class="wrap">
@@ -866,32 +817,12 @@ img{height:auto}
       <div class="premium-strip" aria-label="Freitas Racing program facts"><div class="premium-stat"><strong>#119</strong><span>Driver number</span></div><div class="premium-stat"><strong>2026</strong><span>Season completed</span></div><div class="premium-stat"><strong>2027</strong><span>Next program</span></div><div class="premium-stat"><strong>NorCal</strong><span>Home region</span></div></div>
     </div>
   </section>
-  <section class="section" id="partner-wall">
-    <div class="wrap">
-      <div class="section-top"><div><div class="section-index">13 / Partner wall</div><h2>Our people.</h2></div><p class="section-intro">A genuine thank-you to the businesses supporting this program. Partner status is shown accurately and never assumed.</p></div>
-      <div class="sponsor-wall" aria-label="Freitas Racing partner logos">
-        <div class="wall-logo"><strong>MAXXIS</strong><small>OFFICIAL 2027 TIRE SPONSOR</small></div>
-        <div class="wall-logo"><strong>ACTION OFFROAD</strong><small>2027 AMATEUR RACE TEAM · ACCEPTED</small></div>
-        <div class="wall-logo"><strong>ANDY ROCHA TRUCKING</strong><small>HERALD, CALIFORNIA · SUPPORTER</small></div>
-        <div class="wall-logo"><strong>DYEWAVE</strong><small>OFFICIAL APPAREL PARTNER</small></div>
-      </div>
-    </div>
-  </section>
-  <div class="gallery-lightbox" id="gallery-lightbox" role="dialog" aria-modal="true" aria-label="Expanded race photograph"><button type="button" id="lightbox-close">CLOSE ✕</button><img id="lightbox-image" alt="Expanded Freitas Racing photograph"></div>
+<div class="gallery-lightbox" id="gallery-lightbox" role="dialog" aria-modal="true" aria-label="Expanded race photograph"><button type="button" id="lightbox-close">CLOSE ✕</button><img id="lightbox-image" alt="Expanded Freitas Racing photograph"></div>
   <button class="back-top" id="back-top" type="button" aria-label="Back to top">↑</button>
-
-
-  <section class="section store-section" id="team-store">
-    <div class="wrap">
-      <div class="section-top"><div><div class="section-index">FREITAS RACING / TEAM STORE</div><h2>Wear the number.</h2></div><p class="section-intro">A future home for official team apparel and #119 gear. No products are listed for sale until designs, availability, and ordering details are confirmed.</p></div>
-      <div class="store-preview"><div class="store-number" aria-hidden="true">119</div><div class="store-copy"><span class="proposal-label">MERCHANDISE PROGRAM · IN DEVELOPMENT</span><h3>Official team gear is on the roadmap.</h3><p>Freitas Racing is developing its team identity and apparel program with its official custom apparel partner, DYEWAVE. Product drops and ordering information will be posted here when they're ready.</p><a class="button primary" href="mailto:freitasracing.team@gmail.com?subject=Freitas%20Racing%20Team%20Merchandise%20Interest">Ask about future team gear ↗</a></div></div>
-    </div>
-  </section>
-
-  <section class="section" id="contact">
+<section class="section" id="contact">
     <div class="wrap">
       <div class="contact-band">
-        <div><div class="section-index">Freitas Racing · Get in touch</div><h2>Let's talk racing.</h2><p>For sponsorship inquiries, team information, or messages of support, contact Freitas Racing directly.</p>
+        <div><div class="section-index">Freitas Racing · Get in touch</div><h2>Say hello.</h2><p>For general team information or a message of support, contact Freitas Racing directly.</p>
           <div class="contact-actions"><a class="button primary" href="mailto:freitasracing.team@gmail.com">Email the team ↗</a><a class="button" href="https://www.instagram.com/masonfreitas119/" target="_blank" rel="noopener noreferrer">Instagram ↗</a></div>
         </div>
         <div><div class="section-index">Direct contact</div><p><strong>freitasracing.team@gmail.com</strong><br>Northern California, USA</p></div>
