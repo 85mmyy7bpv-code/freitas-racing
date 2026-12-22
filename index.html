@@ -995,11 +995,15 @@ a{transition:color .25s ease,background .25s ease,border-color .25s ease,transfo
 .floating-youtube-playlist{position:fixed;z-index:30;left:16px;bottom:16px;top:auto;right:auto;width:286px;max-width:calc(100vw - 28px);padding:9px;background:#080808;border:1px solid #e8e8e8;box-shadow:0 10px 28px rgba(0,0,0,.48);backdrop-filter:none}
 .floating-youtube-head{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:2px 2px 9px;color:#fff;font-size:9px;font-weight:900;letter-spacing:.14em;text-transform:uppercase}
 .floating-youtube-toggle{border:1px solid #777;background:#171717;color:#fff;padding:5px 9px;font:inherit;font-size:9px;letter-spacing:.08em;cursor:pointer}
-.youtube-track-list{display:grid;gap:7px}
-.floating-youtube-playlist iframe{display:block;width:100%;height:78px;border:1px solid #292929;border-radius:3px;background:#111}
+.youtube-track-list{display:grid;gap:8px}
+.youtube-track-buttons{display:grid;gap:5px}
+.youtube-track-button{width:100%;text-align:left;border:1px solid #444;background:#121212;color:#eee;padding:6px 8px;font:inherit;font-size:9px;font-weight:800;letter-spacing:.06em;cursor:pointer}
+.youtube-track-button:hover,.youtube-track-button.is-active{border-color:#fff;background:#252525;color:#fff}
+.floating-youtube-playlist iframe{height:200px;min-height:200px}
+.floating-youtube-playlist iframe{display:block;width:100%;height:200px;min-height:200px;border:1px solid #292929;border-radius:3px;background:#111}
 .floating-youtube-playlist.is-collapsed .youtube-track-list{display:none}
 .floating-youtube-playlist.is-collapsed{width:auto;min-width:150px}
-@media(max-width:520px){.floating-youtube-playlist{left:10px;bottom:10px;width:260px;max-width:calc(100vw - 20px);padding:7px}.floating-youtube-playlist iframe{height:72px}}
+@media(max-width:520px){.floating-youtube-playlist{left:10px;bottom:10px;width:260px;max-width:calc(100vw - 20px);padding:7px}.floating-youtube-playlist iframe{height:200px;min-height:200px}}
 @media(prefers-reduced-motion:reduce){.floating-youtube-playlist{backdrop-filter:none}}
 </style>
 </head>
@@ -1202,15 +1206,18 @@ a{transition:color .25s ease,background .25s ease,border-color .25s ease,transfo
     </div>
   </section>
 <div class="gallery-lightbox" id="gallery-lightbox" role="dialog" aria-modal="true" aria-label="Expanded race photograph"><button type="button" id="lightbox-close">CLOSE ✕</button><img id="lightbox-image" alt="Expanded Freitas Racing photograph"></div>
-  <aside class="floating-youtube-playlist yt-playlist" id="floating-youtube-playlist" aria-label="Freitas Racing YouTube music playlist">
+  <aside class="floating-youtube-playlist yt-playlist" id="floating-youtube-playlist" aria-label="Freitas Racing music player">
     <div class="floating-youtube-head">
       <span>FREITAS RACING / MUSIC</span>
-      <button class="floating-youtube-toggle" id="youtube-player-toggle" type="button" aria-expanded="true" aria-controls="youtube-track-list">MINIMIZE</button>
+      <button class="floating-youtube-toggle" id="youtube-player-toggle" type="button" aria-expanded="true" aria-controls="youtube-track-list">HIDE MUSIC</button>
     </div>
     <div class="youtube-track-list" id="youtube-track-list">
-      <iframe title="The Way You Move — JayDon" src="https://www.youtube.com/embed/JT9YexJ6pUQ?playsinline=1&rel=0&origin=https%3A%2F%2F85mmyy7bpv-code.github.io" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin"></iframe>
-      <iframe title="IMPULSIVE — thekidszn" src="https://www.youtube.com/embed/fo2IXZ9G13w?playsinline=1&rel=0&origin=https%3A%2F%2F85mmyy7bpv-code.github.io" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin"></iframe>
-      <iframe title="MONEY ON THE DASH — Elley Duhé & Whethan" src="https://www.youtube.com/embed/0_v8IfJKhFY?playsinline=1&rel=0&origin=https%3A%2F%2F85mmyy7bpv-code.github.io" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin"></iframe>
+      <div class="youtube-track-buttons" role="group" aria-label="Choose a song">
+        <button type="button" class="youtube-track-button is-active" data-video="JT9YexJ6pUQ" data-title="The Way You Move — JayDon">THE WAY YOU MOVE</button>
+        <button type="button" class="youtube-track-button" data-video="fo2IXZ9G13w" data-title="IMPULSIVE — thekidszn">IMPULSIVE</button>
+        <button type="button" class="youtube-track-button" data-video="0_v8IfJKhFY" data-title="MONEY ON THE DASH — Elley Duhé & Whethan">MONEY ON THE DASH</button>
+      </div>
+      <iframe id="youtube-music-player" title="The Way You Move — JayDon" src="https://www.youtube.com/embed/JT9YexJ6pUQ?playsinline=1&rel=0&origin=https%3A%2F%2F85mmyy7bpv-code.github.io" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
     </div>
   </aside>
   <button class="back-top" id="back-top" type="button" aria-label="Back to top">↑</button>
