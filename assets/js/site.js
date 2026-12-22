@@ -94,15 +94,43 @@
  }
 })();
 
-/* Floating YouTube playlist minimize control */
+/* Freitas Racing music dock: track switching + hide/show */
 (() => {
-  const player = document.getElementById('floating-youtube-playlist');
-  const toggle = document.getElementById('youtube-player-toggle');
-  const list = document.getElementById('youtube-track-list');
-  if (!player || !toggle || !list) return;
-  toggle.addEventListener('click', () => {
-    const collapsed = player.classList.toggle('is-collapsed');
-    toggle.textContent = collapsed ? 'EXPAND' : 'MINIMIZE';
-    toggle.setAttribute('aria-expanded', String(!collapsed));
-  });
+  const initMusicDock = () => {
+    const dock = document.getElementById("floating-youtube-playlist");
+    const toggle = document.getElementById("youtube-player-toggle");
+    const list = document.getElementById("youtube-track-list");
+    const player = document.getElementById("youtube-music-player");
+    const tracks = document.querySelectorAll(".youtube-track-button");
+    if (!dock || !toggle || !list || !player || toggle.dataset.ready === "true") return;
+    toggle.dataset.ready = "true";
+    const setHidden = (hidden) => {
+      dock.classList.toggle("is-collapsed", hidden);
+      toggle.textContent = hidden ? "SHOW MUSIC" : "HIDE MUSIC";
+      toggle.setAttribute("aria-expanded", String(!hidden));
+      list.setAttribute("aria-hidden", String(hidden));
+    };
+    toggle.addEventListener("click", (event) => {
+      event.preventDefault();
+      event.stopPropagation();
+      setHidden(!dock.classList.contains("is-collapsed"));
+    });
+    tracks.forEach((button) => {
+      button.addEventListener("click", () => {
+        const videoId = button.dataset.video;
+        const title = button.dataset.title || "Freitas Racing music";
+        if (!videoId) return;
+        player.title = title;
+        player.src = "https://www.youtube.com/embed/" + encodeURIComponent(videoId) +
+          "?playsinline=1&rel=0&origin=" + encodeURIComponent(window.location.origin);
+        tracks.forEach((track) => track.classList.toggle("is-active", track === button));
+      });
+    });
+    setHidden(false);
+  };
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", initMusicDock, { once: true });
+  } else {
+    initMusicDock();
+  }
 })();
