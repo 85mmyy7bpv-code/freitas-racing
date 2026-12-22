@@ -83,20 +83,13 @@
   window.location.href="mailto:freitasracing.team@gmail.com?subject="+encodeURIComponent(subject)+"&body="+encodeURIComponent(lines.join("\n"));
  });
 
- // Freitas Racing film playback fallback for mobile browsers.
+ // Freitas Racing film: let the browser handle its native media controls.
+ // A direct MP4 link is available in the page as a fallback.
  const teamVideo=document.getElementById("freitas-team-video");
  const filmError=document.getElementById("freitas-film-error");
  if(teamVideo){
-  const showFilmError=()=>{
+  teamVideo.addEventListener("error",()=>{
    if(filmError)filmError.hidden=false;
-  };
-  teamVideo.addEventListener("error",showFilmError);
-  teamVideo.addEventListener("click",()=>{
-   if(teamVideo.paused){
-    const attempt=teamVideo.play();
-    if(attempt&&typeof attempt.catch==="function")attempt.catch(showFilmError);
-   }
   });
-  teamVideo.load();
  }
 })();
