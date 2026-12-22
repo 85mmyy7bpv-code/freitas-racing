@@ -957,6 +957,39 @@ a{transition:color .25s ease,background .25s ease,border-color .25s ease,transfo
 .website-help-copy .website-help-note{margin:14px 0 0;color:#918a7c;font-size:11px}
 @media(max-width:700px){.website-help-panel{grid-template-columns:1fr;gap:18px}}
 
+
+/* 120Hz-friendly rendering: reduce expensive paint work on touch devices.
+   The browser still chooses the actual refresh rate. */
+@media (hover:none) and (pointer:coarse){
+  .site-background:before{
+    filter:blur(6px) brightness(.24) saturate(.5);
+  }
+  .topbar{
+    -webkit-backdrop-filter:blur(8px);
+    backdrop-filter:blur(8px);
+  }
+  .hero-number-card{
+    -webkit-backdrop-filter:blur(8px);
+    backdrop-filter:blur(8px);
+  }
+  .intro:before,.intro:after,
+  .intro-logo,.intro-overline,.intro-monogram,
+  .paint-name,.paint-name:before,.intro-sub,
+  .intro-rule,.intro-program,.intro-enter,.intro-foot{
+    -webkit-transform:translateZ(0);
+    transform:translateZ(0);
+    -webkit-backface-visibility:hidden;
+    backface-visibility:hidden;
+  }
+  .button,.hq-card,.media-gallery img{
+    transition-duration:.16s;
+  }
+}
+@media (max-width:700px) and (hover:none){
+  .site-background:before{filter:blur(5px) brightness(.22) saturate(.45)}
+  .topbar{-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+}
+
 </style>
 </head>
 <body>
