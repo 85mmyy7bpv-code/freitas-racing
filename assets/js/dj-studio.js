@@ -3,6 +3,8 @@
 const $ = id => document.getElementById(id);
 const audio = $("audio-a");
 const booth = document.querySelector(".dj-studio");
+// The DJ controller is optional. Stop cleanly when its markup is not on this page.
+if (!audio || !booth) return;
 const trackPath = "assets/audio/High%20Noon%20(feat.%20Gunna)%202.mp3";
 const trackName = "High Noon (feat. Gunna)";
 let audioContext = null;
