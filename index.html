@@ -948,6 +948,15 @@ a{transition:color .25s ease,background .25s ease,border-color .25s ease,transfo
 }
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}}
 
+/* Website-only support contact panel */
+.website-help{padding-top:54px;padding-bottom:54px}
+.website-help-panel{display:grid;grid-template-columns:1fr 1fr;gap:32px;align-items:center;padding:clamp(26px,4vw,44px);background:linear-gradient(145deg,#22231d,#191a16);border:1px solid rgba(201,173,120,.28)}
+.website-help-panel h2{font-family:Georgia,serif;font-size:clamp(34px,4.8vw,58px);font-weight:500;letter-spacing:-.055em;text-transform:none}
+.website-help-copy p{margin:0 0 14px;color:#c7beae;font-size:14px;line-height:1.8}
+.website-help-email{display:inline-block;color:#e2c58e;font-size:clamp(16px,2vw,21px);font-weight:800;overflow-wrap:anywhere;text-decoration:underline;text-underline-offset:5px}
+.website-help-copy .website-help-note{margin:14px 0 0;color:#918a7c;font-size:11px}
+@media(max-width:700px){.website-help-panel{grid-template-columns:1fr;gap:18px}}
+
 </style>
 </head>
 <body>
@@ -983,9 +992,25 @@ a{transition:color .25s ease,background .25s ease,border-color .25s ease,transfo
       <div class="hero-actions"><a class="button primary" href="#driver">Meet the driver ↗</a><a class="button" href="#journey">Explore the journey</a><a class="button" href="#gallery">View the gallery</a></div>
     </div>
     <div class="hero-number-card" aria-label="Freitas Racing driver number 119"><span>DRIVER NUMBER</span><strong>119</strong><small>FREITAS RACING · NORCAL</small></div>
-    <div class="hero-meta"><div>Driver<strong>Mason Freitas</strong></div><div>Based in<strong>Northern California</strong></div><div>Next chapter<strong>2027 · RZR RS1</strong></div></div>
+    <div class="hero-meta"><div>Driver<strong>Mason Freitas</strong></div><div>Based in<strong>Northern California · Galt, California</strong></div><div>Next chapter<strong>2027 · RZR RS1</strong></div></div>
   </section>
 
+
+  <section class="section website-help" id="website-help" aria-labelledby="website-help-title">
+    <div class="wrap">
+      <div class="website-help-panel">
+        <div>
+          <div class="section-index">WEBSITE SUPPORT · DIRECT CONTACT</div>
+          <h2 id="website-help-title">Website bugs or issues?</h2>
+        </div>
+        <div class="website-help-copy">
+          <p>For bugs, technical issues, or inquiries specifically about this website, email:</p>
+          <a class="website-help-email" href="mailto:freitasracing.team@gmail.com">freitasracing.team@gmail.com ↗</a>
+          <p class="website-help-note">Please use this address only for website-related issues and inquiries.</p>
+        </div>
+      </div>
+    </div>
+  </section>
 
   <section class="section hq-section" id="team-hq">
   <div class="wrap">
