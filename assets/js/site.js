@@ -82,4 +82,21 @@
   if(status)status.textContent="Your email app should open with the proposal outline ready for review. Nothing has been sent.";
   window.location.href="mailto:freitasracing.team@gmail.com?subject="+encodeURIComponent(subject)+"&body="+encodeURIComponent(lines.join("\n"));
  });
+
+ // Freitas Racing film playback fallback for mobile browsers.
+ const teamVideo=document.getElementById("freitas-team-video");
+ const filmError=document.getElementById("freitas-film-error");
+ if(teamVideo){
+  const showFilmError=()=>{
+   if(filmError)filmError.hidden=false;
+  };
+  teamVideo.addEventListener("error",showFilmError);
+  teamVideo.addEventListener("click",()=>{
+   if(teamVideo.paused){
+    const attempt=teamVideo.play();
+    if(attempt&&typeof attempt.catch==="function")attempt.catch(showFilmError);
+   }
+  });
+  teamVideo.load();
+ }
 })();
