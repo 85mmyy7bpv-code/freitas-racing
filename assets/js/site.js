@@ -93,3 +93,16 @@
   });
  }
 })();
+
+/* Floating Spotify playlist minimize control */
+(() => {
+  const player = document.getElementById('floating-spotify');
+  const toggle = document.getElementById('spotify-player-toggle');
+  const list = document.getElementById('spotify-track-list');
+  if (!player || !toggle || !list) return;
+  toggle.addEventListener('click', () => {
+    const collapsed = player.classList.toggle('is-collapsed');
+    toggle.textContent = collapsed ? 'EXPAND' : 'MINIMIZE';
+    toggle.setAttribute('aria-expanded', String(!collapsed));
+  });
+})();
