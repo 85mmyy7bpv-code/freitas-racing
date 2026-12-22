@@ -94,11 +94,11 @@
  }
 })();
 
-/* Floating Spotify playlist minimize control */
+/* Floating YouTube playlist minimize control */
 (() => {
-  const player = document.getElementById('floating-spotify');
-  const toggle = document.getElementById('spotify-player-toggle');
-  const list = document.getElementById('spotify-track-list');
+  const player = document.getElementById('floating-youtube-playlist');
+  const toggle = document.getElementById('youtube-player-toggle');
+  const list = document.getElementById('youtube-track-list');
   if (!player || !toggle || !list) return;
   toggle.addEventListener('click', () => {
     const collapsed = player.classList.toggle('is-collapsed');
