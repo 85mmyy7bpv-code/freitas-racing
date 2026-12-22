@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#11120f">
 <meta name="referrer" content="strict-origin-when-cross-origin">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; object-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self' data:; connect-src 'self'; frame-src https://form.jotform.com; form-action 'self' mailto: https:; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; object-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self' data:; connect-src 'self'; frame-src https://form.jotform.com https://open.spotify.com; form-action 'self' mailto: https:; upgrade-insecure-requests">
 <meta name="description" content="Freitas Racing #119 — a Northern California driver story, season archive, media gallery, and team updates. Presented in the Atelier Edition.">
 <meta property="og:title" content="Freitas Racing #119 — Atelier Edition">
 <meta property="og:description" content="Meet the driver. Explore the journey. See the Freitas Racing #119 story.">
@@ -990,6 +990,17 @@ a{transition:color .25s ease,background .25s ease,border-color .25s ease,transfo
   .topbar{-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
 }
 
+
+/* Floating Freitas Racing Spotify player */
+.floating-spotify{position:fixed;z-index:30;top:94px;right:18px;width:300px;max-width:calc(100vw - 28px);padding:8px;background:rgba(8,13,20,.94);border:1px solid rgba(89,184,255,.48);box-shadow:0 14px 38px rgba(0,0,0,.38);backdrop-filter:blur(12px)}
+.floating-spotify-head{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:3px 3px 8px;color:#f4f2e9;font-size:9px;font-weight:900;letter-spacing:.16em;text-transform:uppercase}
+.floating-spotify-toggle{border:1px solid #52677a;background:#142337;color:#f4f2e9;padding:5px 8px;font:inherit;font-size:9px;cursor:pointer}
+.floating-spotify iframe{display:block;width:100%;height:152px;border:0;border-radius:8px}
+.floating-spotify.is-collapsed iframe{display:none}
+.floating-spotify.is-collapsed{width:auto;min-width:150px}
+@media(max-width:850px){.floating-spotify{top:145px;right:12px;width:min(300px,calc(100vw - 24px));padding:7px}.floating-spotify iframe{height:152px}}
+@media(prefers-reduced-motion:reduce){.floating-spotify{backdrop-filter:none}}
+
 </style>
 </head>
 <body>
@@ -1191,6 +1202,20 @@ a{transition:color .25s ease,background .25s ease,border-color .25s ease,transfo
     </div>
   </section>
 <div class="gallery-lightbox" id="gallery-lightbox" role="dialog" aria-modal="true" aria-label="Expanded race photograph"><button type="button" id="lightbox-close">CLOSE ✕</button><img id="lightbox-image" alt="Expanded Freitas Racing photograph"></div>
+  <aside class="floating-spotify" id="floating-spotify" aria-label="Freitas Racing music player">
+    <div class="floating-spotify-head">
+      <span>Freitas Racing · Now playing</span>
+      <button class="floating-spotify-toggle" id="spotify-player-toggle" type="button" aria-expanded="true" aria-controls="spotify-track-embed">MINIMIZE</button>
+    </div>
+    <iframe
+      id="spotify-track-embed"
+      title="The Way You Move by JayDon on Spotify"
+      src="https://open.spotify.com/embed/track/1mnuai6bn7yNwQ6IhxT4AC?utm_source=generator&theme=0"
+      loading="lazy"
+      allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
+      referrerpolicy="strict-origin-when-cross-origin"
+    ></iframe>
+  </aside>
   <button class="back-top" id="back-top" type="button" aria-label="Back to top">↑</button>
 <section class="section" id="contact">
     <div class="wrap">
