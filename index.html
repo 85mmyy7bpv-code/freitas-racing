@@ -217,7 +217,7 @@ body{background:#080b0f}
 .paint-name{letter-spacing:.16em;text-shadow:0 8px 35px rgba(0,0,0,.65)}
 .intro-rule{background:linear-gradient(90deg,transparent,var(--accent),transparent)}
 .hero{position:relative;isolation:isolate;overflow:hidden;background:radial-gradient(ellipse at 78% 22%,rgba(41,102,163,.24),transparent 38%),linear-gradient(115deg,#080e17 0%,#111c29 52%,#080b10 100%)}
-.hero:after{content:"119";position:absolute;z-index:-1;right:5vw;bottom:-.2em;font-size:clamp(180px,34vw,480px);font-weight:950;line-height:1;color:rgba(255,255,255,.025);letter-spacing:-.09em}
+.hero:after{content:"FR";position:absolute;z-index:-1;right:5vw;bottom:-.2em;font-size:clamp(180px,34vw,480px);font-weight:950;line-height:1;color:rgba(255,255,255,.025);letter-spacing:-.09em}
 .hero h1{letter-spacing:-.075em}
 .hero h1 span{color:#dceeff}
 .kicker,.section-index{letter-spacing:.2em}
@@ -390,7 +390,7 @@ body{background:#090a0d}
 .nav-links a:hover,.nav-cta:hover{color:#ff5968;border-color:#e32636}
 .hero{min-height:min(790px,calc(100svh - 78px));background:radial-gradient(ellipse at 76% 42%,rgba(227,38,54,.17),transparent 34%),linear-gradient(110deg,rgba(4,5,7,.76),rgba(12,13,17,.34),rgba(4,5,7,.76))}
 .hero:before{background-image:linear-gradient(rgba(255,255,255,.045) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.045) 1px,transparent 1px);background-size:64px 64px}
-.hero:after{content:"119";right:-.08em;bottom:-.30em;font-size:clamp(340px,57vw,850px);font-style:italic;letter-spacing:-.13em;color:rgba(255,255,255,.055);-webkit-text-stroke:1px rgba(255,255,255,.045)}
+.hero:after{content:"FR";right:-.08em;bottom:-.30em;font-size:clamp(340px,57vw,850px);font-style:italic;letter-spacing:-.13em;color:rgba(255,255,255,.055);-webkit-text-stroke:1px rgba(255,255,255,.045)}
 .hero h1{font-size:clamp(64px,11vw,146px);text-shadow:0 14px 55px rgba(0,0,0,.4)}
 .hero h1 span{color:#e32636}
 .kicker,.section-index,.year,.fact small{color:#ff5261}
@@ -401,7 +401,7 @@ body{background:#090a0d}
 .section{border-bottom-color:rgba(255,255,255,.11)}
 .section:before{background:linear-gradient(90deg,#e32636,transparent)}
 .profile-visual{background:linear-gradient(145deg,#272a30,#090a0d 66%,#3a1118);border-color:#4a3338}
-.profile-visual:after{content:"119";font-style:italic;color:rgba(227,38,54,.17);font-size:clamp(190px,28vw,360px);letter-spacing:-.14em}
+.profile-visual:after{content:"FR";font-style:italic;color:rgba(227,38,54,.17);font-size:clamp(190px,28vw,360px);letter-spacing:-.14em}
 .profile-copy,.timeline article,.program-side,.partner-copy,.news-card,.build-steps article{background:linear-gradient(145deg,rgba(24,26,31,.97),rgba(10,11,14,.97));border-color:#34383f}
 .fact{background:#0a0b0e;border-color:#353940}
 .program-main{background:linear-gradient(130deg,#f0f1f2,#aeb3b9 52%,#6e747c);color:#111317}
@@ -1139,7 +1139,6 @@ body{overflow-x:hidden}
       <p class="hero-copy">Welcome to Freitas Racing. Get to know the driver, look back at the journey, explore the 2027 program, and see the people and moments behind the team.</p>
       <div class="hero-actions"><a class="button primary" href="#driver">Meet the driver ↗</a><a class="button" href="#journey">Explore the journey</a><a class="button" href="#gallery">View the gallery</a></div>
     </div>
-    <div class="hero-number-card" aria-label="Freitas Racing driver number 119"><span>DRIVER NUMBER</span><strong>119</strong><small>FREITAS RACING · NORCAL</small></div>
     <div class="hero-meta"><div>Driver<strong>Mason Freitas</strong></div><div>Based in<strong>Northern California · Galt</strong></div><div>Next chapter<strong>2027 · RZR RS1</strong></div></div>
   </section>
 
@@ -1228,7 +1227,7 @@ body{overflow-x:hidden}
   <section class="section" id="results">
     <div class="wrap">
       <div class="section-top"><div><div class="section-index">07 / Competition record</div><h2>Progress, documented.</h2></div><p class="section-intro">A clear record of the program, with results and statistics added only when they can be verified.</p></div>
-      <div class="metrics"><div class="metric"><strong>2026</strong><span>NorCal SxS season completed</span></div><div class="metric"><strong>#119</strong><span>Freitas Racing driver number</span></div><div class="metric"><strong>2027</strong><span>Next program · RZR RS1</span></div></div>
+      <div class="metrics"><div class="metric"><strong>2026</strong><span>NorCal SxS season completed</span></div><div class="metric"><strong>2026</strong><span>NorCal SxS season completed</span></div><div class="metric"><strong>2027</strong><span>Next program · RZR RS1</span></div></div>
       <p class="section-intro" style="margin-top:18px">Official event finishes, points, and standings will be published here after confirmation.</p>
     </div>
   </section>
@@ -1336,3 +1335,7 @@ body{overflow-x:hidden}
 <script src="assets/js/site.js" defer></script>
 </body>
 </html>
+<style>/* Remove extra visible driver-number overlays */
+.hero-number-card{display:none!important}
+.hero:after,.profile-visual:after{content:none!important;display:none!important}
+</style>
