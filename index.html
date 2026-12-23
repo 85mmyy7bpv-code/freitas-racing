@@ -1112,6 +1112,9 @@ body{overflow-x:hidden}
  .floating-youtube-playlist{width:195px;max-width:calc(100vw - 72px)}
 }
 @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;animation-duration:.01ms!important;transition-duration:.01ms!important}}
+
+/* Remove oversized decorative driver-number overlays */
+.hero:after,.profile-visual:after{content:none!important;display:none!important}
 </style>
 </head>
 <body>
@@ -1133,7 +1136,7 @@ body{overflow-x:hidden}
     <div class="wrap hero-content">
       <div class="kicker">Northern California · Side-by-side racing</div>
       <h1>Built to<span>Progress.</span></h1>
-      <p class="hero-copy">Welcome to Freitas Racing #119. Get to know the driver, look back at the journey, explore the 2027 program, and see the people and moments behind the team.</p>
+      <p class="hero-copy">Welcome to Freitas Racing. Get to know the driver, look back at the journey, explore the 2027 program, and see the people and moments behind the team.</p>
       <div class="hero-actions"><a class="button primary" href="#driver">Meet the driver ↗</a><a class="button" href="#journey">Explore the journey</a><a class="button" href="#gallery">View the gallery</a></div>
     </div>
     <div class="hero-number-card" aria-label="Freitas Racing driver number 119"><span>DRIVER NUMBER</span><strong>119</strong><small>FREITAS RACING · NORCAL</small></div>
@@ -1159,14 +1162,14 @@ body{overflow-x:hidden}
 
   <section class="section hq-section" id="team-hq">
   <div class="wrap">
-    <div class="section-top"><div><div class="section-index">WELCOME / START HERE</div><h2>Explore<br>Freitas Racing.</h2></div><p class="section-intro">A clear home for the #119 story. Everything has its own place: the driver, the journey, the program, the photos, the season record, and the people who support the team.</p></div>
+    <div class="section-top"><div><div class="section-index">WELCOME / START HERE</div><h2>Explore<br>Freitas Racing.</h2></div><p class="section-intro">A clear home for the team story. Everything has its own place: the driver, the journey, the program, the photos, the season record, and the people who support the team.</p></div>
     <div class="hq-grid">
       <a class="hq-card hq-card-feature" href="#driver"><span class="hq-card-kicker">01 / THE DRIVER</span><strong>Meet Mason.</strong><span>Learn about the driver and the story behind Freitas Racing.</span><b>MEET THE DRIVER ↗</b></a>
       <a class="hq-card" href="#journey"><span class="hq-card-kicker">02 / THE JOURNEY</span><strong>From the beginning</strong><span>Explore the milestones from the early seasons through 2026.</span><b>EXPLORE THE TIMELINE ↗</b></a>
       <a class="hq-card" href="#gallery"><span class="hq-card-kicker">03 / PHOTO & VIDEO</span><strong>Inside the action</strong><span>Browse real team photos and the Freitas Racing film.</span><b>OPEN THE GALLERY ↗</b></a>
       <a class="hq-card" href="#team-news"><span class="hq-card-kicker">04 / TEAM UPDATES</span><strong>The latest chapter</strong><span>Read confirmed milestones and updates from the program.</span><b>READ TEAM NEWS ↗</b></a>
     </div>
-    <div class="hq-statusbar"><div><span class="hq-dot"></span><strong>TEAM STATUS</strong><small>2026 season complete</small></div><div><strong>#119</strong><small>Driver number</small></div><div><strong>2027</strong><small>Next chapter</small></div><div><strong>NORCAL</strong><small>Home region</small></div></div>
+    <div class="hq-statusbar"><div><span class="hq-dot"></span><strong>TEAM STATUS</strong><small>2026 season complete</small></div><div><strong>Freitas Racing</strong><small>Driver profile</small></div><div><strong>2027</strong><small>Next chapter</small></div><div><strong>NORCAL</strong><small>Home region</small></div></div>
   </div>
 </section>
 
@@ -1207,8 +1210,8 @@ body{overflow-x:hidden}
   </section>
 <section class="section" id="rs1">
     <div class="wrap">
-      <div class="section-top"><div><div class="section-index">05 / Race machine</div><h2>Freitas 119.</h2></div><p class="section-intro">A look back at the machine and race-day environment that helped build the Freitas Racing program.</p></div>
-      <div class="rs1-feature"><div class="rs1-photo" aria-label="Freitas Racing #119 race-day photos"><img src="assets/images/race-photo-01.jpg" alt="Freitas Racing number 119 side-by-side racer, front view" loading="lazy" tabindex="0" role="button" aria-label="Expand race photo one"><img src="assets/images/race-photo-02.jpg" alt="Freitas Racing number 119 side-by-side racer, three-quarter view" loading="lazy" tabindex="0" role="button" aria-label="Expand race photo two"></div><div class="rs1-copy"><span class="rs1-tag">Driver · #119</span><h3>Built from seat time.</h3><p>These race-day photos document the Freitas Racing journey and the people, preparation, and competition around it. The next chapter is the planned move to the 2018 Polaris RZR RS1 for 2027.</p><p>We’ll keep the build details and specifications accurate as the new program comes together.</p><a class="button" href="#program">Explore the 2027 program ↗</a></div></div>
+      <div class="section-top"><div><div class="section-index">05 / Race machine</div><h2>Freitas Racing.</h2></div><p class="section-intro">A look back at the machine and race-day environment that helped build the Freitas Racing program.</p></div>
+      <div class="rs1-feature"><div class="rs1-photo" aria-label="Freitas Racing race-day photos"><img src="assets/images/race-photo-01.jpg" alt="Freitas Racing side-by-side racer, front view" loading="lazy" tabindex="0" role="button" aria-label="Expand race photo one"><img src="assets/images/race-photo-02.jpg" alt="Freitas Racing side-by-side racer, three-quarter view" loading="lazy" tabindex="0" role="button" aria-label="Expand race photo two"></div><div class="rs1-copy"><span class="rs1-tag">Driver · Freitas Racing</span><h3>Built from seat time.</h3><p>These race-day photos document the Freitas Racing journey and the people, preparation, and competition around it. The next chapter is the planned move to the 2018 Polaris RZR RS1 for 2027.</p><p>We’ll keep the build details and specifications accurate as the new program comes together.</p><a class="button" href="#program">Explore the 2027 program ↗</a></div></div>
     </div>
   </section>
   <section class="section" id="gallery">
@@ -1216,8 +1219,8 @@ body{overflow-x:hidden}
       <div class="section-top"><div><div class="section-index">06 / Media gallery</div><h2>2026 season.</h2></div><p class="section-intro">A look back at the 2026 season with the Polaris RZR 200. Real Freitas Racing photos from the track.</p></div>
       <div class="gallery-heading"><span>2026 SEASON</span><strong>POLARIS RZR 200</strong></div>
       <div class="media-gallery">
-        <figure><img src="assets/images/race-photo-01.jpg" alt="Freitas Racing #119 Polaris RZR 200, 2026 season photo one" loading="lazy" tabindex="0" role="button" aria-label="Expand 2026 season photo one"><figcaption>Freitas Racing · #119 · 2026</figcaption></figure>
-        <figure><img src="assets/images/race-photo-02.jpg" alt="Freitas Racing #119 Polaris RZR 200, 2026 season photo two" loading="lazy" tabindex="0" role="button" aria-label="Expand 2026 season photo two"><figcaption>Freitas Racing · #119 · 2026</figcaption></figure>
+        <figure><img src="assets/images/race-photo-01.jpg" alt="Freitas Racing Polaris RZR 200, 2026 season photo one" loading="lazy" tabindex="0" role="button" aria-label="Expand 2026 season photo one"><figcaption>Freitas Racing · 2026</figcaption></figure>
+        <figure><img src="assets/images/race-photo-02.jpg" alt="Freitas Racing Polaris RZR 200, 2026 season photo two" loading="lazy" tabindex="0" role="button" aria-label="Expand 2026 season photo two"><figcaption>Freitas Racing · 2026</figcaption></figure>
       </div>
     </div>
   </section>
@@ -1231,8 +1234,8 @@ body{overflow-x:hidden}
   </section>
   <section class="section" id="media-kit">
   <div class="wrap">
-    <div class="section-top"><div><div class="section-index">08 / Team profile</div><h2>The #119 profile.</h2></div><p class="section-intro">A quick reference for people learning about Freitas Racing, the driver, and the program.</p></div>
-    <div class="media-kit-panel"><div><h3>One story.<br>Many chapters.</h3><p>Freitas Racing is a Northern California side-by-side racing team built around family support, learning, sportsmanship, and steady progress. The 2026 NorCal SxS season is complete, and the 2027 chapter is in development.</p><a class="button primary" href="assets/documents/freitas-racing-sponsor-media-kit.pdf" download>Download sponsor media kit · PDF ↗</a></div><div class="profile-facts"><div><span>DRIVER</span><strong>Mason Freitas</strong></div><div><span>NUMBER</span><strong>#119</strong></div><div><span>HOME REGION</span><strong>Northern California</strong></div><div><span>2026</span><strong>Season completed</strong></div></div></div>
+    <div class="section-top"><div><div class="section-index">08 / Team profile</div><h2>The team profile.</h2></div><p class="section-intro">A quick reference for people learning about Freitas Racing, the driver, and the program.</p></div>
+    <div class="media-kit-panel"><div><h3>One story.<br>Many chapters.</h3><p>Freitas Racing is a Northern California side-by-side racing team built around family support, learning, sportsmanship, and steady progress. The 2026 NorCal SxS season is complete, and the 2027 chapter is in development.</p><a class="button primary" href="assets/documents/freitas-racing-sponsor-media-kit.pdf" download>Download sponsor media kit · PDF ↗</a></div><div class="profile-facts"><div><span>DRIVER</span><strong>Mason Freitas</strong></div><div><span>NUMBER</span><strong>Freitas Racing</strong></div><div><span>HOME REGION</span><strong>Northern California</strong></div><div><span>2026</span><strong>Season completed</strong></div></div></div>
   </div>
 </section>
 <section class="section" id="sponsors">
@@ -1242,9 +1245,9 @@ body{overflow-x:hidden}
       <article class="supporter-card"><div class="supporter-eyebrow">Preferred racer program</div><div class="supporter-logo"><div class="supporter-name" style="font-size:clamp(30px,4vw,46px);letter-spacing:.04em">AMSOIL</div></div><div class="supporter-name">AMSOIL</div><p>Freitas Racing is proud to be part of the Team AMSOIL Preferred Racer program.</p><span class="supporter-status">Preferred Racer</span></article>
       <article class="supporter-card"><div class="supporter-eyebrow">2027 bronze race support</div><div class="supporter-logo"><div class="supporter-name" style="font-size:clamp(30px,4vw,46px);letter-spacing:.04em">HMF RACING</div></div><div class="supporter-name">HMF RACING</div><p>Freitas Racing is grateful for HMF Racing's 2027 Bronze Race Support and racer discount support.</p><span class="supporter-status">2027 Bronze Race Support</span></article>
       <article class="supporter-card"><div class="supporter-eyebrow">Official 2027 tire sponsor</div><div class="supporter-logo" role="img" aria-label="MAXXIS wordmark"><svg viewBox="0 0 300 90" aria-hidden="true"><ellipse cx="150" cy="45" rx="139" ry="34" fill="none" stroke="#ff4713" stroke-width="4"/><text class="maxxis-word" x="150" y="64" text-anchor="middle">MAXXIS</text></svg></div><div class="supporter-name">MAXXIS</div><p>Freitas Racing is proud to recognize Maxxis as its official 2027 tire sponsor.</p><span class="supporter-status">Official 2027 sponsor</span></article>
-      <article class="supporter-card"><div class="supporter-eyebrow">Official sponsor</div><div class="supporter-logo"><div class="supporter-name" style="font-size:clamp(30px,4vw,46px);letter-spacing:.04em">FOCUSX</div></div><div class="supporter-name">FOCUSX</div><p>Thank you to FocusX for supporting Freitas Racing and the next chapter of the #119 program.</p><span class="supporter-status">Official sponsor</span></article>
+      <article class="supporter-card"><div class="supporter-eyebrow">Official sponsor</div><div class="supporter-logo"><div class="supporter-name" style="font-size:clamp(30px,4vw,46px);letter-spacing:.04em">FOCUSX</div></div><div class="supporter-name">FOCUSX</div><p>Thank you to FocusX for supporting Freitas Racing and the next chapter of the racing program.</p><span class="supporter-status">Official sponsor</span></article>
       <article class="supporter-card"><div class="supporter-eyebrow">2027 amateur race team</div><div class="supporter-logo" role="img" aria-label="Action Offroad wordmark"><svg viewBox="0 0 300 90" aria-hidden="true"><path d="M16 16h268l-14 12H2z" fill="#ff5968"/><text class="action-word" x="150" y="57" text-anchor="middle">ACTION</text><text class="action-sub" x="150" y="80" text-anchor="middle">OFFROAD</text></svg></div><div class="supporter-name">ACTION OFFROAD</div><p>Freitas Racing has joined the Action Offroad Amateur Race Team for 2027. The agreement is signed.</p><span class="supporter-status">2027 team · Signed agreement</span></article>
-      <article class="supporter-card"><div class="supporter-eyebrow">Official team sponsor</div><div class="supporter-logo"><div class="supporter-name" style="font-size:clamp(25px,3.5vw,40px);letter-spacing:.02em">ANDY ROCHA<br>TRUCKING</div></div><div class="supporter-name">ANDY ROCHA TRUCKING</div><p>Freitas Racing is thankful to Andy Rocha Trucking for supporting the #119 team and its racing journey.</p><span class="supporter-status">Team sponsor</span></article>
+      <article class="supporter-card"><div class="supporter-eyebrow">Official team sponsor</div><div class="supporter-logo"><div class="supporter-name" style="font-size:clamp(25px,3.5vw,40px);letter-spacing:.02em">ANDY ROCHA<br>TRUCKING</div></div><div class="supporter-name">ANDY ROCHA TRUCKING</div><p>Freitas Racing is thankful to Andy Rocha Trucking for supporting the team and its racing journey.</p><span class="supporter-status">Team sponsor</span></article>
     </div>
     <p class="supporter-note">Thank you to AMSOIL, HMF Racing, Maxxis, FocusX, Action Offroad, Andy Rocha Trucking, family, and everyone who has encouraged the team. We appreciate every partner's support as Freitas Racing prepares for 2027.</p>
   </div>
@@ -1255,7 +1258,7 @@ body{overflow-x:hidden}
       <div class="section-top"><div><div class="section-index">10 / The fan zone</div><h2>Follow the journey.</h2></div><p class="section-intro">From race-day moments to the work behind the scenes, this is where supporters can keep up with Freitas Racing.</p></div>
       <div class="fans-panel">
         <div><span class="fans-label">Follow along</span><h3>Every lap.<br>Every update.</h3><p>See photos, race updates, and behind-the-scenes moments from the Freitas Racing program.</p><a class="button primary" href="https://www.instagram.com/masonfreitas119/" target="_blank" rel="noopener noreferrer">Follow @masonfreitas119 ↗</a></div>
-        <div class="fans-side"><div class="fans-number">119</div><span>THANK YOU FOR BEING PART OF THE JOURNEY</span></div>
+        <div class="fans-side"><div class="fans-number">FREITAS</div><span>THANK YOU FOR BEING PART OF THE JOURNEY</span></div>
       </div>
     </div>
   </section>
@@ -1299,7 +1302,7 @@ body{overflow-x:hidden}
         <article class="news-card"><span class="news-date">2027 program · In development</span><h3>The RS1 chapter.</h3><p>Freitas Racing is preparing its move to the 2018 Polaris RZR RS1. Build milestones and confirmed details will be posted here.</p><span class="news-type">Vehicle program</span></article>
         <article class="news-card"><span class="news-date">2027 sponsor · Confirmed</span><h3>MAXXIS joins the program.</h3><p>Freitas Racing has signed its 2027 Maxxis Pro Purchase Sponsorship agreement. We’re proud to welcome Maxxis as an official sponsor for the upcoming season.</p><span class="news-type">Sponsor announcement</span></article>
       </div>
-      <div class="premium-strip" aria-label="Freitas Racing program facts"><div class="premium-stat"><strong>#119</strong><span>Driver number</span></div><div class="premium-stat"><strong>2026</strong><span>Season completed</span></div><div class="premium-stat"><strong>2027</strong><span>Next program</span></div><div class="premium-stat"><strong>NorCal</strong><span>Home region</span></div></div>
+      <div class="premium-strip" aria-label="Freitas Racing program facts"><div class="premium-stat"><strong>Freitas Racing</strong><span>Driver profile</span></div><div class="premium-stat"><strong>2026</strong><span>Season completed</span></div><div class="premium-stat"><strong>2027</strong><span>Next program</span></div><div class="premium-stat"><strong>NorCal</strong><span>Home region</span></div></div>
     </div>
   </section>
 <div class="gallery-lightbox" id="gallery-lightbox" role="dialog" aria-modal="true" aria-label="Expanded race photograph"><button type="button" id="lightbox-close">CLOSE ✕</button><img id="lightbox-image" alt="Expanded Freitas Racing photograph"></div>
