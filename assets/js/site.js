@@ -33,18 +33,29 @@
  const close=document.getElementById("lightbox-close");
  const galleryImages=document.querySelectorAll(".media-gallery img,.rs1-photo img");
  if(modal&&large&&close){
+  let opener=null;
+  const show=(img)=>{
+   opener=img;
+   large.src=img.currentSrc||img.src;
+   large.alt=img.alt||"Expanded Freitas Racing photograph";
+   modal.classList.add("open");
+   close.focus();
+  };
+  const hide=()=>{
+   modal.classList.remove("open");
+   large.removeAttribute("src");
+   if(opener)opener.focus();
+   opener=null;
+  };
   galleryImages.forEach(img=>{
-   img.addEventListener("click",()=>{
-    large.src=img.currentSrc||img.src;
-    large.alt=img.alt||"Expanded Freitas Racing photograph";
-    modal.classList.add("open");
-    close.focus();
+   img.addEventListener("click",()=>show(img));
+   img.addEventListener("keydown",event=>{
+    if(event.key==="Enter"||event.key===" "){event.preventDefault();show(img);}
    });
   });
-  const hide=()=>{modal.classList.remove("open");large.removeAttribute("src");};
   close.addEventListener("click",hide);
   modal.addEventListener("click",event=>{if(event.target===modal)hide();});
-  window.addEventListener("keydown",event=>{if(event.key==="Escape")hide();});
+  window.addEventListener("keydown",event=>{if(event.key==="Escape"&&modal.classList.contains("open"))hide();});
  }
  const toggle=document.querySelector(".mobile-menu-toggle");
  const nav=document.getElementById("main-navigation");
