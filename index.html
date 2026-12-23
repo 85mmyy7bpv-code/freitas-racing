@@ -1051,6 +1051,67 @@ footer,.footer{border-top:1px solid rgba(201,173,120,.2)}
 @media(max-width:850px){.hero{min-height:720px}.hero-content{padding-top:105px;padding-bottom:245px}.hero-number-card{right:20px;bottom:22px}.hero-meta{left:20px;bottom:165px;gap:16px}.nav-links{background:#171813;border:1px solid rgba(201,173,120,.28);box-shadow:0 20px 44px rgba(0,0,0,.4);border-radius:0}.nav-links a{color:#eee7d9}.nav-links a:after{display:none}.section-top{align-items:start}}
 @media(max-width:520px){.hero h1{font-size:clamp(56px,16vw,82px)}.hero-copy{font-size:14px}.hero-actions .button{width:100%;justify-content:center}.hero-meta{display:grid;grid-template-columns:1fr 1fr;bottom:150px}.hero-number-card strong{font-size:54px}.hero-number-card{padding:14px}.intro-overline{font-size:8px;letter-spacing:.2em}.intro-sub{letter-spacing:.2em!important}.section-top h2{font-size:clamp(40px,12vw,58px)}}
 @media(prefers-reduced-motion:reduce){.nav-links a:after{transition:none}.hq-card,.news-card,.supporter-card,.metric,.media-kit-panel,.fans-panel,.rs1-copy,.team-film,.media-gallery figure{transition:none}}
+
+/* MOBILE + DESKTOP PRESENTATION FIX — consistent editorial layout */
+:root{--accent:#c9ad78;--accent2:#a78c5d;--bg:#11120f}
+body{overflow-x:hidden}
+.wrap{width:min(var(--max),calc(100% - 44px));margin-inline:auto}
+.section{padding:clamp(58px,7vw,94px) 0}
+.section-top{margin-bottom:clamp(26px,4vw,40px)}
+.section-top h2{max-width:850px}
+.hero{min-height:min(760px,92svh);padding:clamp(110px,15vh,160px) 0 90px}
+.hero-content{max-width:var(--max)}
+.hero-copy{max-width:690px}
+.hero-meta{left:max(22px,calc((100vw - var(--max))/2));right:auto;bottom:25px;gap:clamp(14px,3vw,32px);flex-wrap:wrap}
+.profile-grid{align-items:stretch}
+.profile-visual{min-height:390px}
+.supporter-grid{gap:14px}
+.supporter-card{min-width:0}
+.media-gallery{gap:14px}
+.floating-youtube-playlist{width:245px;max-width:calc(100vw - 100px);left:12px;bottom:12px;padding:8px;background:rgba(8,8,8,.94);border-color:#c9ad78;border-radius:4px}
+.floating-youtube-head{font-size:8px;letter-spacing:.1em;gap:6px}
+.floating-youtube-toggle{padding:6px 8px;font-size:8px}
+.back-top{right:12px;bottom:12px;width:42px;height:42px;background:#c9ad78;color:#11120f;border-color:#c9ad78}
+@media(max-width:700px){
+ .wrap{width:calc(100% - 32px)}
+ .hero{min-height:auto;padding:110px 0 170px}
+ .hero h1{font-size:clamp(48px,13vw,76px);line-height:.95;max-width:100%;overflow-wrap:normal}
+ .hero-copy{font-size:15px;line-height:1.75}
+ .hero-actions{display:grid;grid-template-columns:1fr;gap:10px}
+ .hero-actions .button{width:100%;text-align:center}
+ .hero-meta{position:absolute;left:16px;right:16px;bottom:18px;display:grid;grid-template-columns:1fr 1fr;gap:14px 18px;font-size:8px;letter-spacing:.12em}
+ .hero-meta strong{font-size:12px;overflow-wrap:anywhere}
+ .section{padding:58px 0}
+ .section-top{display:block;margin-bottom:26px}
+ .section-top h2{font-size:clamp(38px,10vw,58px);line-height:.98}
+ .section-intro{margin-top:18px;font-size:14px;line-height:1.7}
+ .profile-grid,.rs1-feature{grid-template-columns:1fr;gap:12px}
+ .profile-visual{min-height:270px;padding:22px}
+ .profile-copy{padding:24px}
+ .profile-facts{grid-template-columns:1fr 1fr}
+ .hq-grid,.supporter-grid,.sponsor-wall,.metrics{grid-template-columns:1fr 1fr;gap:10px}
+ .hq-card{min-height:160px;padding:18px}
+ .hq-card strong{font-size:20px;line-height:1.25}
+ .supporter-card{min-height:0;padding:18px}
+ .supporter-logo{height:84px;min-height:84px;padding:10px}
+ .supporter-card p{font-size:13px;line-height:1.65}
+ .metric{padding:18px}
+ .media-kit-panel{padding:24px;gap:20px}
+ .fans-panel{padding:24px;grid-template-columns:1fr}
+ .news-card{padding:20px}
+ .team-film-caption{display:block;padding:16px}
+ .film-caption-note{display:block;margin-top:8px}
+ .floating-youtube-playlist{width:215px;max-width:calc(100vw - 80px);left:10px;bottom:10px;padding:7px}
+ .floating-youtube-head{font-size:7px}
+ .back-top{right:10px;bottom:10px;width:38px;height:38px}
+}
+@media(max-width:390px){
+ .hq-grid,.supporter-grid,.sponsor-wall,.metrics{grid-template-columns:1fr}
+ .hero{padding-bottom:205px}
+ .profile-facts{grid-template-columns:1fr 1fr}
+ .floating-youtube-playlist{width:195px;max-width:calc(100vw - 72px)}
+}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;animation-duration:.01ms!important;transition-duration:.01ms!important}}
 </style>
 </head>
 <body>
