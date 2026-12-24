@@ -1327,7 +1327,28 @@ body{overflow-x:hidden}
     </div>
   </section>
 </main>
-<footer class="wrap footer"><span>© 2026 <strong>Freitas Racing</strong>. All rights reserved.</span><span>Northern California · Side-by-side racing</span><span class="site-views">SITE VIEWS <img src="https://mason192.goatcounter.com/counter/TOTAL.svg?no_branding=1" alt="Total Freitas Racing website page views" loading="lazy" style="width:150px;height:45px;vertical-align:middle"></span></footer>
+<footer class="wrap footer"><span>© 2026 <strong>Freitas Racing</strong>. All rights reserved.</span><span>Northern California · Side-by-side racing</span><span class="site-views" id="site-counter-wrap">SITE VIEWS <span id="site-counter" aria-live="polite">Loading…</span></span></footer>
+<script>
+(function () {
+  var tries = 0;
+  var timer = setInterval(function () {
+    if (window.goatcounter && window.goatcounter.visit_count) {
+      clearInterval(timer);
+      window.goatcounter.visit_count({
+        append: "#site-counter",
+        type: "html",
+        path: "TOTAL",
+        no_branding: true,
+        attr: { "aria-label": "Total Freitas Racing site visits" }
+      });
+    } else if (++tries >= 50) {
+      clearInterval(timer);
+      var counter = document.getElementById("site-counter");
+      if (counter) counter.textContent = "Counter unavailable";
+    }
+  }, 100);
+})();
+</script>
 <script data-goatcounter="https://mason192.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 
 
