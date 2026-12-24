@@ -1115,6 +1115,18 @@ body{overflow-x:hidden}
 
 /* Remove oversized decorative driver-number overlays */
 .hero:after,.profile-visual:after{content:none!important;display:none!important}
+
+/* Dedicated public site-views section */
+.site-views-panel{display:grid;grid-template-columns:1fr auto;gap:24px;align-items:center;padding:clamp(28px,5vw,56px);border:1px solid var(--line);background:linear-gradient(135deg,#13263b,#080e17)}
+.site-views-panel h3{margin:12px 0;font-size:clamp(32px,5vw,54px);line-height:.95;letter-spacing:-.06em;text-transform:uppercase}
+.site-views-panel p{max-width:520px;color:var(--muted);font-size:14px;line-height:1.8}
+.site-views-number{min-width:150px;text-align:center;padding:24px 30px;border:1px solid rgba(89,184,255,.45);background:rgba(89,184,255,.08)}
+.site-views-number strong{display:block;color:var(--accent);font-size:clamp(42px,7vw,70px);font-weight:950;line-height:1;letter-spacing:-.07em;font-variant-numeric:tabular-nums}
+.site-views-number span{display:block;margin-top:9px;color:#b9c6d3;font-size:9px;font-weight:900;letter-spacing:.2em;text-transform:uppercase}
+.site-views-congrats{display:none;margin-top:20px;padding:15px 18px;border:1px solid var(--accent);background:rgba(89,184,255,.12);color:#eaf6ff;font-weight:850;letter-spacing:.03em}
+.site-views-congrats.show{display:block;animation:views-celebrate .7s ease both}
+@keyframes views-celebrate{0%{transform:scale(.94);opacity:0}70%{transform:scale(1.03)}100%{transform:scale(1);opacity:1}}
+@media(max-width:650px){.site-views-panel{grid-template-columns:1fr}.site-views-number{justify-self:start;min-width:145px}}
 </style>
 </head>
 <body>
@@ -1316,7 +1328,17 @@ body{overflow-x:hidden}
     </div>
   </aside>
   <button class="back-top" id="back-top" type="button" aria-label="Back to top">↑</button>
-<section class="section" id="contact">
+
+  <section class="section" id="site-views">
+    <div class="wrap">
+      <div class="section-top"><div><div class="section-index">13 / Community milestone</div><h2>Site views.</h2></div><p class="section-intro">Every visit helps Freitas Racing grow. Thanks for checking out the team, the season, and what’s next.</p></div>
+      <div class="site-views-panel">
+        <div><div class="section-index">Freitas Racing · Visitor counter</div><h3>You're part of the journey.</h3><p>This counter starts at 50 as a launch milestone and then adds the real visits recorded by our GoatCounter account. Visits are counted by GoatCounter sessions, so refreshing the page repeatedly won’t keep adding visits during the same session.</p><div class="site-views-congrats" id="site-views-congrats" role="status" aria-live="polite">🎉 Congratulations! Freitas Racing has reached 100 site views — thanks for being part of the journey!</div></div>
+        <div class="site-views-number"><strong id="site-views-count" aria-live="polite">50</strong><span>Total site views</span></div>
+      </div>
+    </div>
+  </section>
+\n<section class="section" id="contact">
     <div class="wrap">
       <div class="contact-band">
         <div><div class="section-index">Freitas Racing · Get in touch</div><h2>Say hello.</h2><p>For general team information or a message of support, contact Freitas Racing directly.</p>
@@ -1327,26 +1349,35 @@ body{overflow-x:hidden}
     </div>
   </section>
 </main>
-<footer class="wrap footer"><span>© 2026 <strong>Freitas Racing</strong>. All rights reserved.</span><span>Northern California · Side-by-side racing</span><span class="site-views" id="site-counter-wrap">SITE VIEWS <span id="site-counter" aria-live="polite">Loading…</span></span></footer>
+<footer class="wrap footer"><span>© 2026 <strong>Freitas Racing</strong>. All rights reserved.</span><span>Northern California · Side-by-side racing</span><span class="site-views" id="site-counter-wrap">SITE VIEWS <span id="site-counter" aria-live="polite">50</span></span></footer>
 <script>
 (function () {
-  var tries = 0;
-  var timer = setInterval(function () {
-    if (window.goatcounter && window.goatcounter.visit_count) {
-      clearInterval(timer);
-      window.goatcounter.visit_count({
-        append: "#site-counter",
-        type: "html",
-        path: "TOTAL",
-        no_branding: true,
-        attr: { "aria-label": "Total Freitas Racing site visits" }
-      });
-    } else if (++tries >= 50) {
-      clearInterval(timer);
-      var counter = document.getElementById("site-counter");
-      if (counter) counter.textContent = "Counter unavailable";
+  var baseCount = 50;
+  var counterUrl = "https://mason192.goatcounter.com/counter/TOTAL.json";
+  function showCount(realCount) {
+    var displayed = baseCount + realCount;
+    var main = document.getElementById("site-views-count");
+    var footer = document.getElementById("site-counter");
+    if (main) main.textContent = displayed.toLocaleString();
+    if (footer) footer.textContent = displayed.toLocaleString();
+    if (displayed >= 100) {
+      var message = document.getElementById("site-views-congrats");
+      if (message) message.classList.add("show");
     }
-  }, 100);
+  }
+  fetch(counterUrl, { cache: "no-store" })
+    .then(function (response) {
+      if (!response.ok) throw new Error("Counter unavailable");
+      return response.json();
+    })
+    .then(function (data) {
+      var realCount = parseInt(String(data.count).replace(/[^0-9]/g, ""), 10);
+      if (Number.isFinite(realCount)) showCount(realCount);
+    })
+    .catch(function () {
+      var main = document.getElementById("site-views-count");
+      if (main) main.textContent = "50+";
+    });
 })();
 </script>
 <script data-goatcounter="https://mason192.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
