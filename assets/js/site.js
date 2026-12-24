@@ -71,28 +71,7 @@
    toggle.textContent="Menu ☰";
   }));
  }
- const proposalForm=document.getElementById("proposal-builder");
- if(proposalForm)proposalForm.addEventListener("submit",event=>{
-  event.preventDefault();
-  if(!proposalForm.reportValidity())return;
-  const data=new FormData(proposalForm);
-  const support=data.getAll("support");
-  const lines=[
-   "Business / brand: "+data.get("company"),
-   "Contact person: "+data.get("contact"),
-   "Business email: "+data.get("email"),
-   "Areas to discuss: "+(support.length?support.join(", "):"Open to discussing options"),
-   "",
-   "Additional notes:",
-   data.get("notes")||"No additional notes provided.",
-   "",
-   "Prepared through the Freitas Racing website. This is an initial inquiry only; all potential arrangements are subject to discussion and parent/guardian involvement."
-  ];
-  const subject="Partnership conversation — "+data.get("company");
-  const status=document.getElementById("proposal-status");
-  if(status)status.textContent="Your email app should open with the proposal outline ready for review. Nothing has been sent.";
-  window.location.href="mailto:freitasracing.team@gmail.com?subject="+encodeURIComponent(subject)+"&body="+encodeURIComponent(lines.join("\n"));
- });
+
 
  // Freitas Racing film: let the browser handle its native media controls.
  // A direct MP4 link is available in the page as a fallback.
