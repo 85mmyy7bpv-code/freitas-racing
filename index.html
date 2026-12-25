@@ -168,8 +168,8 @@ footer{border-top:1px solid rgba(0,229,255,.12)}.media-kit a{border-color:rgba(0
 </main>
 <footer class="wrap"><div class="footer-top"><div><div class="kicker">Freitas Racing / Driver portfolio</div><div class="footer-title">Mason Freitas #119</div></div><div class="footer-links"><a href="#top">Back to top ↑</a><a href="mailto:freitasracing.team@gmail.com">Email</a><a href="https://www.instagram.com/masonfreitas119/" target="_blank" rel="noopener noreferrer">Instagram ↗</a></div></div><div class="media-kit"><div><strong>Team media kit</strong><span>Driver profile and team information · PDF</span></div><a href="assets/documents/freitas-racing-sponsor-media-kit.pdf" download>Download media kit ↗</a></div><a class="counter" href="https://mason192.goatcounter.com/" target="_blank" rel="noopener noreferrer">Website visitor statistics ↗</a><div class="copyright"><span>© 2026 Freitas Racing</span><span>Northern California · Side-by-side racing</span><span>Driver #119</span></div></footer>
 <script>
-(function(){const el=document.getElementById('supportAmount');if(!el)return;const target=200,start=performance.now(),duration=1300;function tick(now){const p=Math.min((now-start)/duration,1),v=Math.round(target*(1-Math.pow(1-p,3)));el.textContent='"https://mason192.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
-</body></html>+v.toLocaleString('en-US');if(p<1)requestAnimationFrame(tick)}requestAnimationFrame(tick)})();
+(function(){const el=document.getElementById('supportAmount');if(!el)return;const low=200,high=10000,duration=18000;let cycleStart=performance.now();function ease(p){return p<.5?4*p*p*p:1-Math.pow(-2*p+2,3)/2}function tick(now){let p=(now-cycleStart)/duration;if(p>=1){cycleStart=now;p=0}const value=low+(high-low)*ease(p);el.textContent='"https://mason192.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+</body></html>+Math.round(value).toLocaleString('en-US');requestAnimationFrame(tick)}el.textContent='$200';requestAnimationFrame(tick)})();
 </script>
 <script data-goatcounter="https://mason192.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 </body></html>
