@@ -52,3 +52,6 @@
 @media(max-width:800px){.fr-ticker-group{font-size:8px;padding:10px 12px}.fr-intro-mark{width:90px;height:90px;font-size:44px}.fr-intro-name{letter-spacing:.2em}.fr-intro-skip{right:14px;bottom:14px}}
 @media(hover:none){.card:hover,.result:hover,.application-card:hover,.sponsor:hover,.stat:hover{transform:none;box-shadow:none}.fr-ticker-track{animation-duration:46s}}
 @media(prefers-reduced-motion:reduce){#fr-intro,.fr-intro-mark,.fr-intro-name,.fr-intro-sub,.fr-ticker-track,.hero h1,.hero-desc,.hero-actions,.hero-art,.hero-photo:after,.contact-panel,.footer-title,.partner-showcase-stat strong{animation:none!important;transition:none!important}#fr-intro{display:none!important}.js-motion [data-reveal]{opacity:1!important;transform:none!important;transition:none!important}}
+
+/* Progressive enhancement: never block content when JavaScript is unavailable. */
+#fr-intro{display:none}body.js-intro #fr-intro{display:grid}
