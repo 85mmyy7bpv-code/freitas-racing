@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://85mmyy7bpv-code.github.io/freitas-racing/sitemap.xml
