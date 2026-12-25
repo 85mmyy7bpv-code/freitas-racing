@@ -19,5 +19,25 @@ const refs=[...html.matchAll(/\b(?:href|src)=["']([^"']+)["']/gi)].map(m=>m[1]);
 for(const ref of refs){if(ref.startsWith("#")){if(!ids.includes(decodeURIComponent(ref.slice(1))))fail("Broken in-page anchor: "+ref)}else if(!/^(?:https?:|mailto:|tel:|data:|javascript:)/i.test(ref)){const local=decodeURIComponent(ref.split(/[?#]/)[0]);if(local){const target=path.resolve(root,local);if(!target.startsWith(root+path.sep)||!fs.existsSync(target))fail("Missing local target: "+ref)}}}
 if(!errors.some(e=>e.startsWith("Broken in-page")||e.startsWith("Missing local")))ok("All local links, assets and anchors resolve");
 if(/<script\b(?![^>]*gc\.zgo\.at)[^>]*src=/i.test(html))fail("Unexpected external/local script on homepage");else ok("No obsolete site scripts loaded");
+
+// Additional regression guards for the media kit and performance hygiene.
+const mediaIds=[...media.matchAll(/\bid=["']([^"']+)["']/g)].map(m=>m[1]);
+const mediaDup=mediaIds.filter((id,i)=>mediaIds.indexOf(id)!==i);
+if(mediaDup.length)fail("Media kit duplicate IDs: "+[...new Set(mediaDup)].join(", "));else ok("Media kit has no duplicate IDs");
+for(const ref of [...media.matchAll(/\b(?:href|src)=["']([^"']+)["']/gi)].map(m=>m[1])){
+  if(ref.startsWith("#")){if(!mediaIds.includes(decodeURIComponent(ref.slice(1))))fail("Media kit broken in-page anchor: "+ref)}
+  else if(!/^(?:https?:|mailto:|tel:|data:|javascript:)/i.test(ref)){
+    const local=decodeURIComponent(ref.split(/[?#]/)[0]);
+    if(local){const target=path.resolve(root,local);if(!target.startsWith(root+path.sep)||!fs.existsSync(target))fail("Media kit missing local target: "+ref)}
+  }
+}
+if(/fonts\.googleapis\.com|fonts\.gstatic\.com/i.test(html+media))fail("Unexpected external Google Fonts request");else ok("No external Google Fonts requests");
+if(html.includes("assets/css/2027.css")||media.includes("assets/css/2027.css"))fail("Unexpected reference to retired unused stylesheet");else ok("Retired unused stylesheet is not referenced");
+for(const [source,label] of [[html,"Homepage"],[media,"Media kit"]]){
+  if(!/^<!doctype html>/i.test(source.trim()))fail(label+" missing HTML doctype");
+  if(!/<html\b[^>]*lang=["']en["']/i.test(source))fail(label+" missing English document language");
+  if(!/<meta[^>]+name=["']viewport["']/i.test(source))fail(label+" missing responsive viewport metadata");
+}
+
 if(errors.length){console.error("\nQUALITY CHECKS FAILED:\n - "+errors.join("\n - "));process.exit(1)}
 console.log("\nAll static site checks passed.");
