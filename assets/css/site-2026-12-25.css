@@ -159,3 +159,56 @@ header{backdrop-filter:none;-webkit-backdrop-filter:none;background:rgba(6,11,16
 /* Keep off-canvas reveal and intro motion from creating horizontal page scroll. */
 html,body{overflow-x:clip}
 @media(max-width:800px){.hero-art{min-width:0}}
+
+
+/* === 2027 season experience: calendar, machine, media archive, and FAQ === */
+.fr-calendar,.fr-machine,.fr-media,.fr-faq{position:relative}
+.calendar-feature{display:grid;grid-template-columns:220px 1fr 220px;align-items:stretch;gap:28px;padding:clamp(22px,4vw,42px);border:1px solid rgba(66,217,255,.28);background:linear-gradient(120deg,rgba(13,29,41,.98),rgba(7,13,20,.96));position:relative;overflow:hidden}
+.calendar-feature:after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(110deg,transparent 30%,rgba(66,217,255,.07) 50%,transparent 70%);transform:translateX(-100%);animation:fr-calendar-scan 7s ease-in-out infinite}
+.calendar-date{display:flex;flex-direction:column;justify-content:center;border-right:1px solid rgba(66,217,255,.24);padding-right:24px}
+.calendar-date span,.calendar-date b,.calendar-status,.roadmap article>span,.machine-specs small,.media-tile figcaption span,.media-bottom>span{font-size:9px;font-weight:900;letter-spacing:.17em;color:#8fa9b9}
+.calendar-date strong{font-size:clamp(70px,10vw,112px);line-height:.95;letter-spacing:-.09em;color:#42d9ff}
+.calendar-date b{margin-top:8px;color:#f4fbff}
+.calendar-info{align-self:center;position:relative;z-index:1}
+.calendar-info h3,.machine-copy h3{font-size:clamp(26px,4vw,42px);line-height:1.08;letter-spacing:-.045em;margin:12px 0}
+.calendar-info p,.machine-copy p{color:#aebdca;max-width:560px;font-size:14px;line-height:1.8}
+.calendar-status{display:inline-flex;align-items:center;gap:9px;margin-top:12px;color:#a8eaff}
+.calendar-status i{width:7px;height:7px;border-radius:50%;background:#42d9ff;box-shadow:0 0 13px #42d9ff}
+.calendar-side{border-left:1px solid rgba(66,217,255,.2);padding-left:24px;display:flex;flex-direction:column;justify-content:center;gap:18px;position:relative;z-index:1}
+.calendar-side strong{font-size:17px;line-height:1.8;letter-spacing:.08em;color:#eaf8ff}
+.roadmap{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:16px}
+.roadmap article{padding:22px;border:1px solid rgba(164,193,211,.16);background:rgba(13,21,29,.75);transition:transform .3s,border-color .3s}
+.roadmap article:hover{transform:translateY(-5px);border-color:rgba(66,217,255,.5)}
+.roadmap h3{font-size:20px;margin:17px 0 8px}
+.roadmap p{font-size:13px;color:#aab9c6;line-height:1.75;margin:0}
+.machine-feature{display:grid;grid-template-columns:1.1fr .9fr;gap:clamp(24px,5vw,64px);align-items:center}
+.machine-photo{position:relative;overflow:hidden;min-height:340px;background:#0b1219;border:1px solid rgba(66,217,255,.2)}
+.machine-photo:after{content:"";position:absolute;inset:45% 0 0;background:linear-gradient(transparent,rgba(3,8,13,.8))}
+.machine-photo img{width:100%;height:100%;min-height:340px;display:block;object-fit:cover;transition:transform .8s}
+.machine-photo:hover img{transform:scale(1.045)}
+.machine-photo>span{position:absolute;z-index:1;left:20px;bottom:18px;font-size:9px;letter-spacing:.2em;font-weight:900}
+.machine-copy{padding:10px 0}
+.machine-specs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0;margin:25px 0;border-top:1px solid rgba(164,193,211,.16)}
+.machine-specs>div{padding:15px 10px 15px 0;border-bottom:1px solid rgba(164,193,211,.16);display:grid;gap:6px}
+.machine-specs strong{font-size:14px}
+.text-link{display:inline-block;color:#a0efff;text-decoration:none;font-size:11px;font-weight:900;letter-spacing:.1em;text-transform:uppercase;border-bottom:1px solid rgba(66,217,255,.45);padding-bottom:7px}
+.text-link:hover{color:#fff;border-color:#fff}
+.media-grid{display:grid;grid-template-columns:1.35fr 1fr 1fr;grid-template-rows:290px;gap:14px}
+.media-tile{position:relative;overflow:hidden;margin:0;background:#0c131a;border:1px solid rgba(164,193,211,.16);min-width:0}
+.media-tile img{width:100%;height:100%;display:block;object-fit:cover;transition:transform .7s,filter .7s;filter:saturate(.82)}
+.media-tile:hover img{transform:scale(1.055);filter:saturate(1.12)}
+.media-tile:after{content:"";position:absolute;inset:40% 0 0;background:linear-gradient(transparent,rgba(2,7,11,.88));pointer-events:none}
+.media-tile figcaption{position:absolute;z-index:1;left:18px;right:18px;bottom:17px;display:grid;gap:6px}
+.media-tile figcaption strong{font-size:20px}
+.media-bottom{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-top:18px}
+.faq-list{max-width:900px;margin-inline:auto;border-top:1px solid rgba(164,193,211,.2)}
+.faq-list details{border-bottom:1px solid rgba(164,193,211,.2);padding:0 4px}
+.faq-list summary{list-style:none;cursor:pointer;position:relative;padding:21px 42px 21px 4px;font-size:16px;font-weight:800}
+.faq-list summary::-webkit-details-marker{display:none}
+.faq-list summary:after{content:"+";position:absolute;right:8px;top:15px;font-size:25px;font-weight:400;color:#42d9ff;transition:transform .25s}
+.faq-list details[open] summary:after{transform:rotate(45deg)}
+.faq-list details p{margin:0;padding:0 44px 22px 4px;max-width:720px;color:#aebdca;font-size:14px;line-height:1.8}
+@keyframes fr-calendar-scan{0%,35%{transform:translateX(-100%)}70%,100%{transform:translateX(100%)}}
+@media(max-width:850px){.calendar-feature{grid-template-columns:160px 1fr}.calendar-side{grid-column:1/-1;border-left:0;border-top:1px solid rgba(66,217,255,.2);padding:18px 0 0;flex-direction:row;align-items:center;justify-content:space-between}.calendar-side strong{font-size:13px}.machine-feature{grid-template-columns:1fr}.machine-photo,.machine-photo img{min-height:280px}.media-grid{grid-template-columns:1fr 1fr;grid-template-rows:250px 220px}.media-tile-large{grid-column:1/-1}}
+@media(max-width:560px){.calendar-feature{grid-template-columns:1fr;gap:18px}.calendar-date{border-right:0;border-bottom:1px solid rgba(66,217,255,.24);padding:0 0 17px}.calendar-date strong{font-size:76px}.calendar-side{grid-column:auto}.roadmap{grid-template-columns:1fr}.media-grid{grid-template-columns:1fr;grid-template-rows:260px 220px 220px}.media-tile-large{grid-column:auto}.media-bottom{align-items:flex-start;flex-direction:column}.machine-photo,.machine-photo img{min-height:230px}}
+@media(prefers-reduced-motion:reduce){.calendar-feature:after,.machine-photo img,.media-tile img,.roadmap article,.faq-list summary:after{animation:none!important;transition:none!important}}
