@@ -5,16 +5,16 @@ const ok=m=>console.log("PASS  "+m), fail=m=>errors.push(m);
 const ids=[...html.matchAll(/\bid=["']([^"']+)["']/g)].map(m=>m[1]);
 const dup=ids.filter((id,i)=>ids.indexOf(id)!==i);
 if(dup.length)fail("Duplicate IDs: "+[...new Set(dup)].join(", "));else ok("No duplicate IDs");
-for(const id of ["driver","story","program","results","support","partners","contact"])if(ids.includes(id))ok("Section #"+id);else fail("Missing section #"+id);
+for(const id of ["driver","story","program","results","support","partners","contact","updates"])if(ids.includes(id))ok("Section #"+id);else fail("Missing section #"+id);
 const sponsors=(html.match(/class="sponsor(?:\s|")/g)||[]).length;
 if(sponsors===8)ok("Exactly eight sponsor/supporter cards");else fail("Expected 8 sponsor cards; found "+sponsors);
 for(const v of ["263581425753058","263581275077060","$200","media-kit.html","application/ld+json","og:title"])if(html.includes(v))ok("Homepage requirement: "+v);else fail("Homepage missing: "+v);
-for(const v of ["application/ld+json","og:title","twitter:card","freitasracing.team@gmail.com"])if(media.includes(v))ok("Media kit requirement: "+v);else fail("Media kit missing: "+v);
+for(const v of ["application/ld+json","og:title","twitter:card","freitasracing.team@gmail.com","fr-favicon.svg"])if(media.includes(v))ok("Media kit requirement: "+v);else fail("Media kit missing: "+v);
 if(!html.includes("The amount shown reflects contributions the team has confirmed.")||html.includes("No contribution total is published until it can be verified."))fail("Donation tracker wording is contradictory or unclear");else ok("Donation tracker wording is consistent");
 if(!html.includes("Andy Rocha Trucking")||!html.includes("SPR Rider Support"))fail("Partner identities missing");else ok("Partner identities present");
 
-for(const id of ["calendar","machine","media","faq"])if(ids.includes(id))ok("New experience section #"+id);else fail("Missing new section #"+id);
-for(const label of ["PLANNED FIRST RACE","07","APR · 2027","EVENT DETAILS PENDING","Polaris RZR RS1","Race day","Quick answers"])if(html.includes(label))ok("New section content: "+label);else fail("Missing new section content: "+label);
+for(const id of ["calendar","machine","media","faq","announcement"])if(ids.includes(id))ok("New experience section #"+id);else fail("Missing new section #"+id);
+for(const label of ["PLANNED FIRST RACE","07","APR · 2027","EVENT DETAILS PENDING","Polaris RZR RS1","Race day","Quick answers","Limited availability notice","January 12 through May or June 2027","Race record","PREPARATION PHASE","PARTNER SPOTLIGHT"])if(html.includes(label))ok("New section content: "+label);else fail("Missing new section content: "+label);
 
 let imageAltMissing=false;
 for(const m of html.matchAll(/<img\b([^>]*)>/gi))if(!/\balt=["'][^"']*["']/i.test(m[1])){fail("Image without alt text: "+m[0].slice(0,100));imageAltMissing=true}
