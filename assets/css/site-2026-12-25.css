@@ -212,3 +212,19 @@ html,body{overflow-x:clip}
 @media(max-width:850px){.calendar-feature{grid-template-columns:160px 1fr}.calendar-side{grid-column:1/-1;border-left:0;border-top:1px solid rgba(66,217,255,.2);padding:18px 0 0;flex-direction:row;align-items:center;justify-content:space-between}.calendar-side strong{font-size:13px}.machine-feature{grid-template-columns:1fr}.machine-photo,.machine-photo img{min-height:280px}.media-grid{grid-template-columns:1fr 1fr;grid-template-rows:250px 220px}.media-tile-large{grid-column:1/-1}}
 @media(max-width:560px){.calendar-feature{grid-template-columns:1fr;gap:18px}.calendar-date{border-right:0;border-bottom:1px solid rgba(66,217,255,.24);padding:0 0 17px}.calendar-date strong{font-size:76px}.calendar-side{grid-column:auto}.roadmap{grid-template-columns:1fr}.media-grid{grid-template-columns:1fr;grid-template-rows:260px 220px 220px}.media-tile-large{grid-column:auto}.media-bottom{align-items:flex-start;flex-direction:column}.machine-photo,.machine-photo img{min-height:230px}}
 @media(prefers-reduced-motion:reduce){.calendar-feature:after,.machine-photo img,.media-tile img,.roadmap article,.faq-list summary:after{animation:none!important;transition:none!important}}
+
+
+/* Text-led RS1 and archive panels: no added photography. */
+.machine-visual{position:relative;isolation:isolate;overflow:hidden;min-height:340px;display:flex;flex-direction:column;justify-content:space-between;padding:clamp(24px,4vw,42px);border:1px solid rgba(66,217,255,.28);background:radial-gradient(ellipse at 72% 44%,rgba(66,217,255,.16),transparent 38%),linear-gradient(135deg,#101e2a,#070d13 72%);color:#f4fbff}
+.machine-visual-grid{position:absolute;inset:0;z-index:-1;opacity:.28;background-image:linear-gradient(rgba(66,217,255,.14) 1px,transparent 1px),linear-gradient(90deg,rgba(66,217,255,.14) 1px,transparent 1px);background-size:34px 34px;mask-image:linear-gradient(120deg,#000,transparent 85%)}
+.machine-visual-kicker,.machine-visual-label{font-size:9px;font-weight:900;letter-spacing:.2em;color:#9cb6c5}
+.machine-visual strong{font-size:clamp(100px,19vw,220px);line-height:.72;letter-spacing:-.11em;color:#42d9ff;text-shadow:0 0 45px rgba(66,217,255,.15)}
+.machine-visual-label{color:#e8f7ff}
+.media-archive{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.media-archive>div{min-height:190px;padding:24px;display:flex;flex-direction:column;justify-content:flex-end;border:1px solid rgba(164,193,211,.18);background:linear-gradient(145deg,rgba(19,35,48,.95),rgba(7,13,20,.98));transition:transform .3s,border-color .3s}
+.media-archive>div:hover{transform:translateY(-5px);border-color:rgba(66,217,255,.5)}
+.media-archive span{font-size:9px;font-weight:900;letter-spacing:.16em;color:#42d9ff}
+.media-archive strong{margin-top:14px;font-size:24px;letter-spacing:-.03em}
+.media-archive p{margin:8px 0 0;color:#aebdca;font-size:13px;line-height:1.7}
+@media(max-width:560px){.machine-visual{min-height:250px}.media-archive{grid-template-columns:1fr}.media-archive>div{min-height:145px}}
+@media(prefers-reduced-motion:reduce){.media-archive>div{transition:none!important}}
