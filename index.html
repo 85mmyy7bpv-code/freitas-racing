@@ -105,6 +105,8 @@
   let alreadySeen = false;
   try { alreadySeen = sessionStorage.getItem('fr-logo-intro-seen') === '1'; } catch (_) {}
   if (intro && !reduced && !alreadySeen) {
+    document.body.classList.add('js-intro');
+    if (skip) skip.focus({ preventScroll: true });
     try { sessionStorage.setItem('fr-logo-intro-seen', '1'); } catch (_) {}
     window.setTimeout(closeIntro, 2850);
     if (skip) skip.addEventListener('click', closeIntro);
