@@ -11,13 +11,13 @@ Official website and driver portfolio for Mason Freitas #119, a Northern Califor
 ## Project structure
 - `index.html` — public team website.
 - `media-kit.html` — printable, responsive team media kit (use Print / Save PDF).
-- `assets/css/2027.css` — site design system and responsive styling.
+- Homepage and media-kit CSS are inlined in their HTML files to reduce render-blocking requests.
 - `assets/logos/` — partner logo/wordmark assets.
 - `assets/documents/` — archived PDF media kit.
 - `assets/images/` — existing photo assets retained in the repository.
 
 ## Quality checks
-GitHub Actions runs on pushes and pull requests. It checks local links/assets, section anchors, required application links, sponsor count, duplicate IDs, image alt text, and an automated axe accessibility scan.
+GitHub Actions runs on pushes and pull requests. Static checks cover local links/assets, section anchors, required application links, sponsor count, duplicate IDs, image alt text, metadata, external font dependencies, and the retired stylesheet. Playwright + axe scans the homepage and media kit at mobile, tablet, and desktop widths. A separate scheduled/manual Lighthouse workflow tracks performance, accessibility, best practices, and SEO.
 
 Run static checks locally with:
 ```bash
