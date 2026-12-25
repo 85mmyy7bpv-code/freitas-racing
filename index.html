@@ -48,12 +48,28 @@
   ]
 }
 </script>
+<link rel="stylesheet" href="assets/css/experience.css">
 <title>Mason Freitas, 15 | Freitas Racing #119 — The Next Chapter</title>
 
 </head>
-<body>
+<body class="js-motion">
+<div id="fr-intro" role="dialog" aria-label="Freitas Racing logo introduction" aria-modal="true">
+  <div class="fr-intro-inner">
+    <div class="fr-intro-mark" aria-hidden="true">FR</div>
+    <div class="fr-intro-name">FREITAS RACING</div>
+    <div class="fr-intro-sub">Mason Freitas · Driver 119</div>
+  </div>
+  <button class="fr-intro-skip" type="button" id="fr-intro-skip">SKIP INTRO ↗</button>
+</div>
+<div id="fr-progress" aria-hidden="true"></div>
 <a class="skip-link" href="#top">Skip to main content</a>
 <header><div class="wrap nav"><a class="brand" href="#top"><span class="brand-mark">FR</span><span>FREITAS RACING<br><small style="font-weight:500;color:#8b98a6;letter-spacing:.12em">MASON FREITAS · #119</small></span></a><nav class="navlinks" aria-label="Primary navigation"><a href="#driver">Driver</a><a href="#story">Story</a><a href="#program">2027 Program</a><a href="#results">Results</a><a href="#support">Support</a><a href="#partners">Partners</a></nav><a class="nav-cta" href="#contact">Contact ↗</a></div></header>
+<div class="fr-ticker" aria-label="Freitas Racing team information">
+  <div class="fr-ticker-track">
+    <div class="fr-ticker-group"><span>FREITAS RACING</span><span>MASON FREITAS</span><span>NORTHERN CALIFORNIA</span><span>SXS RACING</span><span>RS1 STOCK · 2027</span><span>DRIVER 119</span></div>
+    <div class="fr-ticker-group" aria-hidden="true"><span>FREITAS RACING</span><span>MASON FREITAS</span><span>NORTHERN CALIFORNIA</span><span>SXS RACING</span><span>RS1 STOCK · 2027</span><span>DRIVER 119</span></div>
+  </div>
+</div>
 <main id="top">
 <section class="wrap hero"><div class="hero-copy"><div class="eyebrow">15-YEAR-OLD DRIVER · NORCAL SXS · #119</div><h1>Mason <span>Freitas.</span></h1><p class="hero-desc">15 years old. A real racing program. A bigger next chapter. Mason is building Freitas Racing through race experience, team partners, and a bold vision for the 2027 RS1 Stock season.</p><div class="hero-actions"><a class="btn primary" href="#driver">Driver profile ↗</a><a class="btn" href="#program">Explore the program ↓</a></div><div class="hero-foot"><span><b>Age</b> · 15</span><span><b>Home base</b> · Galt, NorCal</span><span><b>Next chapter</b> · 2027 RS1</span></div><div class="hero-proof"><span class="proof-index">THE STORY SO FAR</span><strong>Started racing in 2024.<br>Built the team. Chasing the next level.</strong><p>Real race experience. Eight partners and supporters. A family-backed program with a bigger goal ahead.</p><a href="#story">Meet the driver behind #119 ↓</a></div></div><div class="hero-art" role="img" aria-label="Off-road side-by-side racing photograph"><div class="art-frame hero-photo"><img class="hero-background-image" src="https://images.pexels.com/photos/23325251/pexels-photo-23325251.jpeg?auto=format&fit=crop&w=900&q=72" alt="" width="900" height="738" fetchpriority="high" decoding="async"><div class="hero-photo-shade"></div><div class="art-grid"></div><div class="hero-photo-top"><span>FR / 119</span><span>2027 PROGRAM</span></div><div class="hero-photo-bottom"><strong>BUILT FOR THE NEXT LAP.</strong><span>NORTHERN CALIFORNIA · SXS RACING</span></div></div></div></section>
 <section class="section" id="driver"><div class="wrap"><div class="section-head"><div><div class="kicker">01 / Driver profile</div><h2>Made to<br>keep moving.</h2></div><p class="section-intro">At 15, Mason is building a serious racing program through experience, preparation, sponsor relationships, and a family-supported team. He started with NorCal SxS in 2024 and is working toward the next step in the 2027 RS1 Stock program.</p></div><div class="stats"><div class="stat"><small>Driver</small><strong>Mason Freitas · Age 15</strong></div><div class="stat"><small>Race number</small><strong>#119</strong></div><div class="stat"><small>Home base</small><strong>Galt · NorCal</strong></div></div><div class="driver-portfolio"><div class="portfolio-top"><span class="kicker">Driver / 119</span><span class="portfolio-tag">Northern California · SxS Racing</span></div><div class="portfolio-grid"><div><span class="portfolio-year">2024</span><strong>First season</strong><p>Started racing with NorCal SxS and began building race experience.</p></div><div><span class="portfolio-year">2026</span><strong>Back on track</strong><p>Returned to competition, learned from each event, and completed the season.</p></div><div><span class="portfolio-year">2027</span><strong>RS1 Stock program</strong><p>Preparing for the next chapter with a focus on readiness, consistency, and continued development.</p></div></div></div></div></section>
@@ -76,4 +92,64 @@
 
 
 <script data-goatcounter="https://mason192.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+<script>
+(() => {
+  const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const intro = document.getElementById('fr-intro');
+  const skip = document.getElementById('fr-intro-skip');
+  const closeIntro = () => {
+    if (!intro || intro.classList.contains('is-done')) return;
+    intro.classList.add('is-done');
+    window.setTimeout(() => intro.remove(), 800);
+  };
+  let alreadySeen = false;
+  try { alreadySeen = sessionStorage.getItem('fr-logo-intro-seen') === '1'; } catch (_) {}
+  if (intro && !reduced && !alreadySeen) {
+    try { sessionStorage.setItem('fr-logo-intro-seen', '1'); } catch (_) {}
+    window.setTimeout(closeIntro, 2850);
+    if (skip) skip.addEventListener('click', closeIntro);
+    document.addEventListener('keydown', event => {
+      if (event.key === 'Escape') closeIntro();
+    }, { once: true });
+  } else if (intro) {
+    intro.remove();
+  }
+
+  const revealItems = document.querySelectorAll('.section-head,.stats,.driver-portfolio,.story-grid,.digital-feature,.cards,.results,.support-dashboard,.application-block,.partner-showcase,.sponsors,.partner-footer,.contact-panel,.media-kit');
+  revealItems.forEach((item, index) => {
+    item.setAttribute('data-reveal', index % 4 === 1 ? 'left' : index % 4 === 3 ? 'right' : 'up');
+    if (item.matches('.section-head,.partner-showcase,.contact-panel')) item.setAttribute('data-reveal','up');
+  });
+  if ('IntersectionObserver' in window && !reduced) {
+    const observer = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('is-visible');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12, rootMargin: '0px 0px -35px 0px' });
+    revealItems.forEach(item => observer.observe(item));
+  } else {
+    revealItems.forEach(item => item.classList.add('is-visible'));
+  }
+
+  const progress = document.getElementById('fr-progress');
+  let ticking = false;
+  const updateProgress = () => {
+    if (!progress) return;
+    const max = document.documentElement.scrollHeight - window.innerHeight;
+    const amount = max > 0 ? (window.scrollY / max) * 100 : 0;
+    progress.style.width = amount.toFixed(2) + '%';
+    ticking = false;
+  };
+  window.addEventListener('scroll', () => {
+    if (!ticking) {
+      ticking = true;
+      window.requestAnimationFrame(updateProgress);
+    }
+  }, { passive: true });
+  updateProgress();
+})();
+</script>
 </body></html>
