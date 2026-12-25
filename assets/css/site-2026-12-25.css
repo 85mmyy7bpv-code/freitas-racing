@@ -95,3 +95,63 @@ img{height:auto}
 .art-grid{z-index:2}
 .hero-photo-top,.hero-photo-bottom{z-index:3}
 header{backdrop-filter:none;-webkit-backdrop-filter:none;background:rgba(6,11,16,.97)}
+
+
+/* === Immersive Freitas Racing experience === */
+/* Freitas Racing immersive experience — logo intro, motion system, and responsive effects */
+:root{--fr-cyan:#42d9ff;--fr-cyan-soft:#a0efff}
+#fr-intro{position:fixed;inset:0;z-index:9999;display:grid;place-items:center;overflow:hidden;background:#05090e;color:#f5fbff;transition:opacity .7s ease,visibility .7s ease}
+#fr-intro:before,#fr-intro:after{content:"";position:absolute;inset:-30%;pointer-events:none}
+#fr-intro:before{background:repeating-linear-gradient(116deg,transparent 0 78px,rgba(66,217,255,.055) 79px,transparent 81px);transform:translateX(-18%);animation:fr-lines 2.6s ease-out both}
+#fr-intro:after{inset:auto;width:min(80vw,760px);height:1px;background:linear-gradient(90deg,transparent,var(--fr-cyan),#fff,var(--fr-cyan),transparent);box-shadow:0 0 24px 4px rgba(66,217,255,.45);animation:fr-sweep 1.2s .35s ease-out both}
+#fr-intro.is-done{opacity:0;visibility:hidden;pointer-events:none}
+.fr-intro-inner{position:relative;z-index:1;display:grid;justify-items:center;gap:17px;text-align:center}
+.fr-intro-mark{display:grid;place-items:center;width:112px;height:112px;border:1px solid rgba(66,217,255,.75);color:var(--fr-cyan);font-size:54px;font-weight:1000;letter-spacing:-.12em;box-shadow:0 0 0 9px rgba(66,217,255,.035),0 0 65px rgba(66,217,255,.15);animation:fr-mark-in .75s cubic-bezier(.2,.8,.2,1) both}
+.fr-intro-name{font-size:clamp(19px,4vw,30px);font-weight:950;letter-spacing:.28em;animation:fr-word-in .7s .28s both}
+.fr-intro-sub{color:#8ea6b5;font-size:9px;font-weight:800;letter-spacing:.28em;text-transform:uppercase;animation:fr-word-in .7s .48s both}
+.fr-intro-skip{position:absolute;right:24px;bottom:24px;padding:11px 15px;border:1px solid rgba(190,225,240,.35);background:transparent;color:#d9f5ff;font:800 10px/1 inherit;letter-spacing:.15em;cursor:pointer}
+.fr-intro-skip:hover,.fr-intro-skip:focus-visible{border-color:var(--fr-cyan);color:var(--fr-cyan)}
+#fr-progress{position:fixed;top:0;left:0;z-index:120;display:block;width:0;height:3px;background:linear-gradient(90deg,#159cc5,#42d9ff,#d8faff);box-shadow:0 0 12px rgba(66,217,255,.6);pointer-events:none}
+.fr-ticker{overflow:hidden;border-top:1px solid rgba(66,217,255,.13);border-bottom:1px solid rgba(66,217,255,.2);background:#0a121a}
+.fr-ticker-track{display:flex;width:max-content;animation:fr-marquee 34s linear infinite}
+.fr-ticker-group{display:flex;align-items:center;gap:28px;padding:12px 14px;color:#a9c1cf;font-size:9px;font-weight:900;letter-spacing:.2em;white-space:nowrap}
+.fr-ticker-group span:after{content:"✦";margin-left:28px;color:var(--fr-cyan)}
+.fr-ticker:hover .fr-ticker-track{animation-play-state:paused}
+.js-motion [data-reveal]{opacity:0;transform:translate3d(0,32px,0);transition:opacity .75s ease,transform .8s cubic-bezier(.2,.7,.2,1)}
+.js-motion [data-reveal].is-visible{opacity:1;transform:translate3d(0,0,0)}
+.js-motion [data-reveal="left"]{transform:translate3d(-38px,0,0)}
+.js-motion [data-reveal="right"]{transform:translate3d(38px,0,0)}
+.js-motion [data-reveal].is-visible{transform:translate3d(0,0,0)}
+.hero h1{animation:fr-hero-title .9s .12s both}
+.hero-desc{animation:fr-word-in .75s .28s both}
+.hero-actions{animation:fr-word-in .75s .4s both}
+.hero-art{animation:fr-art-in 1s .16s cubic-bezier(.2,.8,.2,1) both}
+.hero-photo{isolation:isolate}
+.hero-photo:after{content:"";position:absolute;z-index:4;inset:0;pointer-events:none;background:linear-gradient(115deg,transparent 25%,rgba(66,217,255,.13) 48%,transparent 62%);transform:translateX(-120%);animation:fr-photo-glint 1.4s 1s ease-out both}
+.hero-background-image{transition:transform .8s cubic-bezier(.2,.7,.2,1),filter .8s}
+.hero-photo:hover .hero-background-image{transform:scale(1.045);filter:saturate(1.14)}
+.section{position:relative}
+.section .section-head h2{transition:color .3s}
+.section .section-head h2:hover{color:var(--fr-cyan-soft)}
+.card,.result,.application-card,.sponsor,.stat,.story-main,.story-side{transition:transform .35s cubic-bezier(.2,.7,.2,1),border-color .3s,box-shadow .35s}
+.card:hover,.result:hover,.application-card:hover,.sponsor:hover,.stat:hover{transform:translateY(-6px);border-color:rgba(66,217,255,.58);box-shadow:0 18px 45px rgba(0,0,0,.24),0 0 24px rgba(66,217,255,.055)}
+.partner-showcase-stat strong{display:inline-block;animation:fr-number-pulse 3.5s ease-in-out infinite}
+.contact-panel{background-size:180% 180%;animation:fr-contact-glow 9s ease-in-out infinite}
+.footer-title{background:linear-gradient(90deg,#f4f9fc 0%,#42d9ff 48%,#f4f9fc 90%);background-size:220% auto;color:transparent;background-clip:text;-webkit-background-clip:text;animation:fr-title-shine 8s linear infinite}
+@keyframes fr-lines{to{transform:translateX(0)}}
+@keyframes fr-sweep{0%{transform:translateX(-70vw);opacity:0}25%{opacity:1}100%{transform:translateX(70vw);opacity:0}}
+@keyframes fr-mark-in{0%{opacity:0;transform:scale(.72) rotate(-9deg);filter:blur(8px)}70%{opacity:1;transform:scale(1.06) rotate(1deg);filter:blur(0)}100%{transform:scale(1) rotate(0)}}
+@keyframes fr-word-in{from{opacity:0;transform:translateY(14px);letter-spacing:.42em}to{opacity:1;transform:translateY(0)}}
+@keyframes fr-hero-title{from{opacity:0;transform:translateY(24px);filter:blur(5px)}to{opacity:1;transform:translateY(0);filter:blur(0)}}
+@keyframes fr-art-in{from{opacity:0;transform:translate3d(35px,0,0) scale(.96);clip-path:inset(0 0 0 18%)}to{opacity:1;transform:none;clip-path:inset(0)}}
+@keyframes fr-photo-glint{to{transform:translateX(120%)}}
+@keyframes fr-marquee{to{transform:translateX(-50%)}}
+@keyframes fr-number-pulse{0%,100%{text-shadow:0 0 0 rgba(66,217,255,0)}50%{text-shadow:0 0 22px rgba(66,217,255,.35)}}
+@keyframes fr-contact-glow{0%,100%{background-position:0% 50%}50%{background-position:100% 50%}}
+@keyframes fr-title-shine{to{background-position:220% center}}
+@media(max-width:800px){.fr-ticker-group{font-size:8px;padding:10px 12px}.fr-intro-mark{width:90px;height:90px;font-size:44px}.fr-intro-name{letter-spacing:.2em}.fr-intro-skip{right:14px;bottom:14px}}
+@media(hover:none){.card:hover,.result:hover,.application-card:hover,.sponsor:hover,.stat:hover{transform:none;box-shadow:none}.fr-ticker-track{animation-duration:46s}}
+@media(prefers-reduced-motion:reduce){#fr-intro,.fr-intro-mark,.fr-intro-name,.fr-intro-sub,.fr-ticker-track,.hero h1,.hero-desc,.hero-actions,.hero-art,.hero-photo:after,.contact-panel,.footer-title,.partner-showcase-stat strong{animation:none!important;transition:none!important}#fr-intro{display:none!important}.js-motion [data-reveal]{opacity:1!important;transform:none!important;transition:none!important}}
+
+/* Progressive enhancement: never block content when JavaScript is unavailable. */
+#fr-intro{display:none}body.js-intro #fr-intro{display:grid}
