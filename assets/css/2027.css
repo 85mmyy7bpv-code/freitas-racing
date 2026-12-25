@@ -42,3 +42,18 @@ footer{padding-top:35px;padding-bottom:24px;border-top:1px solid var(--line)}.fo
 .media-kit-actions a:last-child{border-color:rgba(150,190,211,.2);color:#a9bac7}
 img{height:auto}
 @media(max-width:560px){.media-kit-actions{width:100%;flex-direction:column;align-items:stretch}.media-kit-actions a{width:100%}}
+
+/* Spotlight feature: make the young driver / ambitious team story unmistakable */
+.digital-feature{position:relative;margin-top:16px;padding:clamp(25px,4.6vw,48px);overflow:hidden;border:1px solid rgba(66,217,255,.34);background:radial-gradient(ellipse at 88% 15%,rgba(66,217,255,.13),transparent 36%),linear-gradient(115deg,rgba(17,31,44,.98),rgba(5,12,19,.98) 72%);box-shadow:0 22px 65px rgba(0,0,0,.24)}
+.digital-feature:after{content:"15";position:absolute;right:7%;top:-25%;font-size:clamp(180px,28vw,340px);font-weight:900;line-height:1;color:rgba(219,245,255,.025);letter-spacing:-.12em;pointer-events:none}
+.digital-feature-top{position:relative;z-index:1;display:flex;align-items:center;justify-content:space-between;gap:15px;padding-bottom:18px;border-bottom:1px solid var(--line)}
+.digital-feature-stamp{color:#8299aa;font-size:8px;font-weight:800;letter-spacing:.16em;text-transform:uppercase}
+.digital-feature-main{position:relative;z-index:1;display:grid;grid-template-columns:1fr auto;align-items:center;gap:35px;padding-top:30px}
+.digital-feature-main h3{margin:0;font-size:clamp(39px,5.8vw,72px);line-height:.86;letter-spacing:-.03em}
+.digital-feature-main p{max-width:630px;margin:18px 0 0;color:var(--muted);font-size:12px;line-height:1.9}
+.digital-feature-side{min-width:190px;padding:23px;border-left:1px solid rgba(66,217,255,.34)}
+.digital-feature-side span,.digital-feature-side small{display:block;color:var(--cyan);font-size:8px;font-weight:800;letter-spacing:.17em}
+.digital-feature-side strong{display:block;margin:12px 0;color:#f4f9fc;font-family:"Barlow Condensed","Arial Narrow",Impact,sans-serif;font-size:clamp(45px,6vw,74px);line-height:.78;letter-spacing:-.04em}
+.digital-feature-side small{color:#8ca4b4;font-size:7px;line-height:1.7}
+@media(max-width:800px){.digital-feature-main{grid-template-columns:1fr;gap:23px}.digital-feature-side{min-width:0;border-left:0;border-top:1px solid rgba(66,217,255,.34);padding:18px 0 0}.digital-feature-side strong{font-size:58px}}
+@media(max-width:560px){.digital-feature{padding:23px 18px}.digital-feature-top{align-items:flex-start;flex-direction:column}.digital-feature-stamp{font-size:7px}.digital-feature-main h3{font-size:43px}.digital-feature-main p{font-size:11px}}
