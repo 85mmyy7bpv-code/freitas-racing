@@ -38,7 +38,7 @@ if(!html.includes('rel="preload" href="assets/css/site-2026-12-25.css" as="style
 if(!/rel="stylesheet" href="assets\/css\/site-2026-12-25\.css" media="print" onload="this\.media='all'"/.test(html))fail("Main stylesheet is still render-blocking");else ok("Main stylesheet is applied asynchronously after preload");
 if(!html.includes('<noscript><style>@import url("assets/css/site-2026-12-25.css");</style></noscript>'))fail("No-JavaScript stylesheet fallback is missing");else ok("No-JavaScript stylesheet fallback is present");
 const mobileLhci=JSON.parse(fs.readFileSync(path.join(root,".lighthouserc.mobile.json"),"utf8"));
-if(mobileLhci.ci?.collect?.settings?.preset!=="mobile")fail("Mobile Lighthouse config is not using the mobile preset");else ok("Dedicated mobile Lighthouse configuration is present");
+if(mobileLhci.ci?.collect?.settings?.formFactor!=="mobile")fail("Mobile Lighthouse config is not using the mobile preset");else ok("Dedicated mobile Lighthouse configuration is present");
 if(/fonts\.googleapis\.com|fonts\.gstatic\.com/i.test(html+media))fail("Unexpected external Google Fonts request");else ok("No external Google Fonts requests");
 if(html.includes("assets/css/2027.css")||media.includes("assets/css/2027.css"))fail("Unexpected reference to retired unused stylesheet");else ok("Retired unused stylesheet is not referenced");
 for(const [source,label] of [[html,"Homepage"],[media,"Media kit"]]){
