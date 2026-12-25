@@ -30,6 +30,7 @@ jobs:
         run: |
           npm install --no-save @lhci/cli
           npx lhci autorun --config=.lighthouserc.json
+          npx lhci autorun --config=.lighthouserc.mobile.json
       - name: Stop static site
         if: always()
         run: |
