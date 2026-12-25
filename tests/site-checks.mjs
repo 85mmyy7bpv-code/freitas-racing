@@ -42,5 +42,11 @@ for(const [source,label] of [[html,"Homepage"],[media,"Media kit"]]){
   if(!/<meta[^>]+name=["']viewport["']/i.test(source))fail(label+" missing responsive viewport metadata");
 }
 
+for(const [source,label] of [[html,"Homepage"],[media,"Media kit"]]){
+  for(const image of source.matchAll(/<img\\b([^>]*)>/gi)){
+    if(!/\\balt=["'][^"']*["']/i.test(image[1]))fail(label+" image missing alt text");
+    if(!/\\bwidth=["']\\d+["']/i.test(image[1])||!/\\bheight=["']\\d+["']/i.test(image[1]))fail(label+" image missing intrinsic dimensions");
+  }
+}
 if(errors.length){console.error("\nQUALITY CHECKS FAILED:\n - "+errors.join("\n - "));process.exit(1)}
 console.log("\nAll static site checks passed.");
