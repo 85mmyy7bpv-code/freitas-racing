@@ -22,6 +22,8 @@ try{
         brokenImages:[...document.images].filter(img=>img.complete&&img.naturalWidth===0).map(img=>img.src),
         structuredData:[...document.querySelectorAll('script[type="application/ld+json"]')].map(s=>{try{return JSON.parse(s.textContent)}catch{return null}}),
         siteScriptLoaded:performance.getEntriesByType("resource").some(entry=>new URL(entry.name).pathname.endsWith("/assets/js/site.js")),
+        mediaKitScriptLoaded:performance.getEntriesByType("resource").some(entry=>new URL(entry.name).pathname.endsWith("/assets/js/media-kit.js")),
+        printButton:!!document.querySelector("#media-kit-print"),
         revealElements:document.querySelectorAll("[data-reveal]").length
       }));
       if(metrics.document>metrics.viewport)failures.push(route+" "+viewport.name+": horizontal overflow");
@@ -30,6 +32,12 @@ try{
       if(metrics.brokenImages.length)failures.push(route+" "+viewport.name+": broken images "+metrics.brokenImages.join(", "));
       if(metrics.structuredData.some(x=>x===null))failures.push(route+" "+viewport.name+": invalid JSON-LD");
       if(route==="/"&&!metrics.siteScriptLoaded)failures.push(route+" "+viewport.name+": homepage script failed to load");
+      if(route==="/media-kit.html"&&(!metrics.mediaKitScriptLoaded||!metrics.printButton))failures.push(route+" "+viewport.name+": media kit print control or script failed to load");
+      if(route==="/media-kit.html"){
+        await page.evaluate(()=>{window.__frPrintCalled=false;window.print=()=>{window.__frPrintCalled=true}});
+        await page.locator("#media-kit-print").click();
+        if(!await page.evaluate(()=>window.__frPrintCalled))failures.push(route+" "+viewport.name+": print button did not invoke the browser print action");
+      }
       if(route==="/"&&!metrics.revealElements)failures.push(route+" "+viewport.name+": reveal behavior did not initialize");
       if(pageErrors.length)failures.push(route+" "+viewport.name+": browser errors "+pageErrors.join("; "));
       console.log("PASS responsive smoke test "+route+" / "+viewport.name+" ("+metrics.viewport+"px)");
