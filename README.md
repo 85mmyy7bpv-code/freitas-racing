@@ -23,6 +23,8 @@ GitHub Actions runs on pushes and pull requests. Static checks cover local links
 
 Run static checks locally with:
 ```bash
+node --check assets/js/site.js
+node --check assets/js/media-kit.js
 node tests/site-checks.mjs
 ```
 
