@@ -54,6 +54,9 @@ if(!html.includes('rel="preload" href="assets/css/site-2026-12-25.css" as="style
 if(!/rel="stylesheet" href="assets\/css\/site-2026-12-25\.css" media="print" onload="this\.media='all'"/.test(html))fail("Main stylesheet is still render-blocking");else ok("Main stylesheet is applied asynchronously after preload");
 if(!html.includes('<noscript><style>@import url("assets/css/site-2026-12-25.css");</style></noscript>'))fail("No-JavaScript stylesheet fallback is missing");else ok("No-JavaScript stylesheet fallback is present");
 const css=fs.readFileSync(path.join(root,"assets/css/site-2026-12-25.css"),"utf8");
+const rootRules=[...css.matchAll(/:root\\s*\\{/g)];
+if(rootRules.length!==1)fail("Global CSS tokens should be defined in one root block; found "+rootRules.length);else ok("Global CSS tokens are consolidated into one root block");
+for(const token of ["--fr-cyan:#00cfff","--fr-void:#05080d","--fr-electric-blue:#087eab"])if(!css.includes(token))fail("Missing final design token "+token);
 if(!css.includes(".roadmap.race-schedule{grid-template-columns:repeat(4,minmax(0,1fr))}")||!css.includes(".roadmap.race-schedule{grid-template-columns:repeat(2,minmax(0,1fr))}")||!css.includes(".roadmap.race-schedule{grid-template-columns:1fr}"))fail("Four-race calendar grid is missing responsive desktop, tablet, or mobile layouts");else ok("Four-race calendar grid has desktop, tablet, and mobile layouts");
 const mobileLhci=JSON.parse(fs.readFileSync(path.join(root,".lighthouserc.mobile.json"),"utf8"));
 if(mobileLhci.ci?.collect?.settings?.formFactor!=="mobile")fail("Mobile Lighthouse config is not using the mobile preset");else ok("Dedicated mobile Lighthouse configuration is present");
