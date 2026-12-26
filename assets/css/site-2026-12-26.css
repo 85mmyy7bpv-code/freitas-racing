@@ -1,0 +1,101 @@
+/* FREITAS RACING — TITANIUM / CYAN DESIGN SYSTEM · 2026-12-26
+   Additive visual layer: original page content, assets and interactions remain intact. */
+:root{
+  --bg:#05090e;--ink:#f5f8fb;--muted:#a4b2bf;--soft:#738596;
+  --cyan:#00cfff;--cyan2:#8be9ff;--line:rgba(161,198,218,.16);
+  --fr-void:#03070b;--fr-cyan:#00cfff;--fr-cyan-soft:rgba(0,207,255,.14);
+  --fr-line:rgba(139,233,255,.2);--shadow:0 28px 90px rgba(0,0,0,.48);
+}
+html{background:#05090e;scroll-padding-top:108px}
+body{
+ background:
+  radial-gradient(ellipse at 86% 4%,rgba(0,145,190,.13),transparent 34rem),
+  radial-gradient(ellipse at 0% 38%,rgba(0,207,255,.045),transparent 28rem),
+  linear-gradient(180deg,#05090e 0%,#080e15 52%,#05090e 100%);
+}
+body:before{opacity:.055;background-size:92px 92px}
+header{background:rgba(4,8,13,.82);border-bottom-color:rgba(139,233,255,.16);box-shadow:0 12px 35px rgba(0,0,0,.18)}
+.nav{min-height:88px}
+.brand-mark{width:44px;height:44px;border-color:rgba(0,207,255,.75);background:linear-gradient(145deg,rgba(0,207,255,.18),rgba(255,255,255,.015));box-shadow:inset 0 0 22px rgba(0,207,255,.1),0 0 22px rgba(0,207,255,.07)}
+.navlinks{gap:clamp(10px,1.55vw,21px);font-size:8px;letter-spacing:.12em}
+.nav-cta{padding:13px 18px;border-color:rgba(0,207,255,.6);background:linear-gradient(135deg,rgba(0,207,255,.12),rgba(0,207,255,.025));box-shadow:inset 0 0 18px rgba(0,207,255,.04)}
+.hero{min-height:760px;grid-template-columns:.88fr 1.12fr;gap:clamp(32px,5.4vw,84px);padding-top:92px;padding-bottom:104px}
+.hero:before{width:900px;height:900px;right:-390px;top:-150px;background:radial-gradient(circle,rgba(0,207,255,.17),transparent 67%)}
+.eyebrow,.kicker{letter-spacing:.24em}
+h1{font-size:clamp(84px,10.5vw,154px);letter-spacing:-.055em}
+h1 span{color:#f6fbff;text-shadow:3px 3px 0 rgba(0,207,255,.52),0 0 38px rgba(0,207,255,.18)}
+.hero-desc{max-width:500px;font-size:14px;color:#b9c6d0}
+.future-status{border:1px solid rgba(0,207,255,.22);background:linear-gradient(90deg,rgba(0,207,255,.08),rgba(255,255,255,.018));box-shadow:inset 3px 0 0 var(--cyan)}
+.btn{border-radius:2px;min-height:49px;letter-spacing:.15em}
+.btn.primary{background:linear-gradient(110deg,#00bde9,#9af0ff);box-shadow:0 10px 30px rgba(0,180,220,.18)}
+.art-frame{max-width:760px;aspect-ratio:1.16/1;border:1px solid rgba(139,233,255,.4);box-shadow:0 32px 90px rgba(0,0,0,.55),0 0 0 8px rgba(255,255,255,.018),0 0 65px rgba(0,174,220,.12);clip-path:polygon(0 0,96% 0,100% 5%,100% 100%,4% 100%,0 95%)}
+.art-frame:after{content:"";position:absolute;z-index:2;inset:12px;border:1px solid rgba(255,255,255,.14);pointer-events:none}
+.art-frame:before{color:rgba(255,255,255,.09);text-shadow:0 5px 28px rgba(0,0,0,.5)}
+.hero-photo-bottom strong{font-size:clamp(38px,5vw,70px);text-shadow:0 4px 30px rgba(0,0,0,.8)}
+.hero-photo-top span:first-child{border-color:rgba(139,233,255,.55);background:rgba(2,9,15,.72)}
+.hero-foot{gap:13px 23px}
+.hero-proof{border-top-color:rgba(0,207,255,.25)}
+.section{padding:116px 0;border-top-color:rgba(161,198,218,.12)}
+.section:before{width:96px;height:2px;box-shadow:0 0 20px rgba(0,207,255,.55)}
+.section-head{margin-bottom:50px}
+h2{font-size:clamp(56px,7.6vw,102px);letter-spacing:-.045em}
+.section-intro{border-left:2px solid rgba(0,207,255,.45);color:#aebdca}
+.stat,.card,.result,.story-side,.application-block,.application-card{
+ background:linear-gradient(145deg,rgba(19,31,43,.88),rgba(6,12,19,.96));
+ border-color:rgba(161,198,218,.15);
+ box-shadow:inset 0 1px 0 rgba(255,255,255,.025);
+}
+.stat{min-height:145px}
+.stat:after{width:58px;height:2px;box-shadow:0 0 14px rgba(0,207,255,.4)}
+.driver-portfolio,.program-tracker,.results-ledger,.calendar-feature,.contact-panel{
+ border-color:rgba(0,207,255,.24);
+ background:linear-gradient(135deg,rgba(12,30,42,.94),rgba(5,11,18,.98) 65%,rgba(9,22,32,.96));
+ box-shadow:0 22px 70px rgba(0,0,0,.2),inset 0 1px 0 rgba(255,255,255,.035);
+}
+.story-main{background:linear-gradient(135deg,#00bfe9,#a1efff);box-shadow:0 22px 60px rgba(0,177,220,.12)}
+.story-side{background:linear-gradient(145deg,#111e2a,#070d14)}
+.digital-feature{border-color:rgba(0,207,255,.25);background:linear-gradient(110deg,rgba(0,207,255,.08),rgba(7,14,22,.96) 60%)}
+.card,.result{min-height:260px}
+.card:before,.result:before{width:58px;height:2px;box-shadow:0 0 14px rgba(0,207,255,.4)}
+.card:hover,.result:hover,.stat:hover,.application-card:hover{border-color:rgba(0,207,255,.48);box-shadow:0 18px 42px rgba(0,0,0,.24),0 0 25px rgba(0,207,255,.045)}
+.program-tracker,.results-ledger{margin-top:18px}
+.calendar-feature{gap:0}
+.calendar-date{background:linear-gradient(145deg,#0c2431,#07121c);border-right:1px solid rgba(0,207,255,.2)}
+.calendar-date strong{color:var(--cyan);text-shadow:0 0 32px rgba(0,207,255,.15)}
+.calendar-info{padding:clamp(24px,4vw,48px)}
+.calendar-side{background:linear-gradient(145deg,rgba(0,207,255,.1),rgba(5,12,19,.6))}
+.partner-showcase{border-color:rgba(0,207,255,.3);background:linear-gradient(110deg,rgba(0,207,255,.1),rgba(9,18,27,.97) 55%,rgba(15,29,42,.9))}
+.sponsor{background:linear-gradient(145deg,rgba(22,34,46,.82),rgba(6,12,19,.95));border-color:rgba(161,198,218,.14);transition:transform .25s,border-color .25s,box-shadow .25s}
+.sponsor:hover{transform:translateY(-4px);border-color:rgba(0,207,255,.42);box-shadow:0 18px 42px rgba(0,0,0,.3),0 0 24px rgba(0,207,255,.05)}
+.sponsor img{filter:drop-shadow(0 5px 15px rgba(0,0,0,.22))}
+.partner-footer{border-color:rgba(0,207,255,.2)}
+.contact-panel{padding:clamp(28px,5vw,60px)}
+.contact-links a{color:#9cecff}
+footer{border-top-color:rgba(0,207,255,.22)}
+.footer-title{letter-spacing:-.04em}
+.footer-links a:hover,.text-link:hover{color:var(--cyan2)}
+#fr-progress{background:linear-gradient(90deg,#00a9d4,#a1efff);box-shadow:0 0 12px rgba(0,207,255,.45)}
+#fr-intro{background:radial-gradient(ellipse at 50% 42%,rgba(0,207,255,.12),transparent 32rem),#04080d}
+.fr-intro-mark{border-color:rgba(0,207,255,.75);box-shadow:0 0 45px rgba(0,207,255,.1)}
+.fr-ticker{border-block-color:rgba(0,207,255,.15);background:#050a10}
+.availability-banner{border-bottom-color:rgba(0,207,255,.2);background:linear-gradient(90deg,rgba(0,207,255,.06),rgba(8,15,23,.92))}
+::selection{background:#00cfff;color:#031019}
+@media(max-width:1000px){
+ .nav{min-height:82px}.navlinks{gap:14px}.hero{min-height:0;padding:80px 0 88px}
+}
+@media(max-width:800px){
+ .hero{padding:70px 0 76px;gap:36px}
+ .section{padding:82px 0}
+ .section-head{margin-bottom:32px}
+}
+@media(max-width:560px){
+ .hero{padding:58px 0 62px}
+ h1{font-size:clamp(76px,18vw,108px)}
+ .section{padding:70px 0}
+ .stat{min-height:116px;padding:18px}
+ .driver-portfolio{padding:22px}
+ .hero-photo-top,.hero-photo-bottom{left:17px;right:17px}
+}
+@media(prefers-reduced-motion:reduce){
+ *,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+}
