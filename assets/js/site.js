@@ -40,7 +40,7 @@
     intro.remove();
   }
 
-  const revealItems = document.querySelectorAll('.section-head,.stats,.driver-portfolio,.story-grid,.digital-feature,.cards,.results,.results-ledger,.program-tracker,.announcement-card,.partner-spotlight,.support-dashboard,.application-block,.partner-showcase,.sponsors,.partner-footer,.contact-panel,.media-kit');
+  const revealItems = document.querySelectorAll('.section-head,.stats,.driver-portfolio,.story-grid,.digital-feature,.race-hq,.cards,.results,.results-ledger,.program-tracker,.calendar-feature,.announcement-card,.partner-spotlight,.support-dashboard,.application-block,.partner-showcase,.sponsors,.partner-footer,.contact-panel,.media-kit');
   revealItems.forEach((item, index) => {
     item.setAttribute('data-reveal', index % 4 === 1 ? 'left' : index % 4 === 3 ? 'right' : 'up');
     if (item.matches('.section-head,.partner-showcase,.contact-panel')) item.setAttribute('data-reveal','up');
@@ -57,6 +57,24 @@
     revealItems.forEach(item => observer.observe(item));
   } else {
     revealItems.forEach(item => item.classList.add('is-visible'));
+  }
+
+  // Keep the primary navigation in sync with the section currently in view.
+  const navLinks = [...document.querySelectorAll('.navlinks a[href^="#"]')];
+  const navSections = navLinks.map(link => document.querySelector(link.getAttribute('href'))).filter(Boolean);
+  if ('IntersectionObserver' in window && navSections.length) {
+    const navObserver = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (!entry.isIntersecting) return;
+        navLinks.forEach(link => {
+          const active = link.getAttribute('href') === '#' + entry.target.id;
+          link.classList.toggle('is-active', active);
+          if (active) link.setAttribute('aria-current', 'location');
+          else link.removeAttribute('aria-current');
+        });
+      });
+    }, { rootMargin: '-28% 0px -62% 0px', threshold: 0 });
+    navSections.forEach(section => navObserver.observe(section));
   }
 
   const progress = document.getElementById('fr-progress');
