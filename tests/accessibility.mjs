@@ -21,7 +21,7 @@ try{
         missingAlt:[...document.querySelectorAll("img")].filter(img=>!img.hasAttribute("alt")).length,
         brokenImages:[...document.images].filter(img=>img.complete&&img.naturalWidth===0).map(img=>img.src),
         structuredData:[...document.querySelectorAll('script[type="application/ld+json"]')].map(s=>{try{return JSON.parse(s.textContent)}catch{return null}}),
-        siteScriptLoaded:route==="/"&&performance.getEntriesByType("resource").some(entry=>new URL(entry.name).pathname.endsWith("/assets/js/site.js")),
+        siteScriptLoaded:performance.getEntriesByType("resource").some(entry=>new URL(entry.name).pathname.endsWith("/assets/js/site.js")),
         revealElements:document.querySelectorAll("[data-reveal]").length
       }));
       if(metrics.document>metrics.viewport)failures.push(route+" "+viewport.name+": horizontal overflow");
