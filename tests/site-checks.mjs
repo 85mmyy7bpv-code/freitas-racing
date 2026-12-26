@@ -49,7 +49,7 @@ for(const ref of [...media.matchAll(/\b(?:href|src)=["']([^"']+)["']/gi)].map(m=
 }
 const stylesheetLinks=[...html.matchAll(/<link\b[^>]*>/gi)].filter(m=>/\brel=["']stylesheet["']/i.test(m[0]));
 const externalCss=stylesheetLinks.map(m=>m[0].match(/\bhref=["']([^"']+)["']/i)?.[1]).filter(Boolean);
-if(stylesheetLinks.length!==1||externalCss.length!==1||externalCss[0]!=="assets/css/site-2026-12-25.css")fail("Homepage should load exactly one versioned local stylesheet");else ok("Versioned local stylesheet is linked");
+if(stylesheetLinks.length!==2||externalCss.length!==2||!externalCss.includes("assets/css/site-2026-12-25.css")||!externalCss.includes("assets/css/site-2026-12-26.css"))fail("Homepage should load the base stylesheet and the additive 2026-12-26 visual layer exactly once each");else ok("Base stylesheet and additive visual layer are both linked exactly once");
 if(!html.includes('rel="preload" href="assets/css/site-2026-12-25.css" as="style"'))fail("Homepage stylesheet is not preloaded");else ok("Main stylesheet is preloaded");
 if(!/rel="stylesheet" href="assets\/css\/site-2026-12-25\.css" media="print" onload="this\.media='all'"/.test(html))fail("Main stylesheet is still render-blocking");else ok("Main stylesheet is applied asynchronously after preload");
 if(!html.includes('<noscript><style>@import url("assets/css/site-2026-12-25.css");</style></noscript>'))fail("No-JavaScript stylesheet fallback is missing");else ok("No-JavaScript stylesheet fallback is present");
