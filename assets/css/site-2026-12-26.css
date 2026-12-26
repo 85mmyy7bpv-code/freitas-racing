@@ -99,3 +99,22 @@ footer{border-top-color:rgba(0,207,255,.22)}
 @media(prefers-reduced-motion:reduce){
  *,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
 }
+/* Driver dedication / closing footer message */
+.footer-dedication{
+  position:relative;isolation:isolate;overflow:hidden;
+  margin:42px 0 34px;padding:clamp(28px,5vw,58px);
+  border:1px solid rgba(0,207,255,.27);
+  background:radial-gradient(ellipse at 92% 0%,rgba(0,207,255,.12),transparent 34rem),linear-gradient(145deg,rgba(14,29,41,.96),rgba(5,10,16,.98));
+  box-shadow:0 24px 70px rgba(0,0,0,.28),inset 0 1px 0 rgba(255,255,255,.035);
+}
+.footer-dedication:before{content:"FR / 119";position:absolute;right:clamp(20px,4vw,48px);top:18px;color:rgba(139,233,255,.12);font-size:clamp(34px,7vw,76px);font-weight:900;letter-spacing:-.06em;pointer-events:none}
+.footer-dedication .kicker{color:#80e7ff;font-size:9px;letter-spacing:.24em}
+.footer-dedication h2{position:relative;max-width:760px;margin:16px 0 22px;font-size:clamp(38px,6vw,68px);line-height:.98;letter-spacing:-.045em}
+.footer-dedication>p{position:relative;max-width:760px;color:#b7c5d0;font-size:14px;line-height:1.85}
+.footer-dedication>p strong{color:#f4fbff}
+.footer-dedication blockquote{position:relative;margin:28px 0 0;padding:18px 22px;border-left:2px solid #00cfff;background:rgba(0,207,255,.055);color:#eafaff;font-size:clamp(16px,2.3vw,21px);font-weight:700}
+.footer-dedication blockquote cite{display:block;margin-top:9px;color:#8deaff;font-size:10px;font-style:normal;letter-spacing:.12em;text-transform:uppercase}
+.footer-hours{position:relative;display:flex;align-items:center;gap:18px;margin-top:30px;padding-top:22px;border-top:1px solid rgba(139,233,255,.16)}
+.footer-hours strong{flex:none;color:#00cfff;font-size:clamp(25px,4vw,38px);letter-spacing:-.04em}
+.footer-hours span{max-width:440px;color:#9eafbc;font-size:11px;line-height:1.7;letter-spacing:.08em;text-transform:uppercase}
+@media(max-width:560px){.footer-dedication{margin:30px 0 26px;padding:25px 21px}.footer-hours{align-items:flex-start;flex-direction:column;gap:6px}}
