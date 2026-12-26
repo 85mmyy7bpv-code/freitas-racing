@@ -12,11 +12,6 @@ try{
       page.on("pageerror",error=>pageErrors.push(error.message));
       const response=await page.goto("http://127.0.0.1:4173"+route,{waitUntil:"networkidle"});
       if(!response||!response.ok())failures.push(route+" "+viewport.name+": page did not return HTTP success");
-      // The homepage has a timed brand intro. Wait for it to finish before
-      // measuring the underlying page so the audit sees the normal experience.
-      if(route==="/" && await page.locator("#fr-intro").count()){
-        await page.waitForFunction(()=>!document.querySelector("#fr-intro"),null,{timeout:6000});
-      }
       const metrics=await page.evaluate(()=>({
         viewport:document.documentElement.clientWidth,
         document:document.documentElement.scrollWidth,
