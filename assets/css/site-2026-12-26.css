@@ -533,3 +533,21 @@ footer{padding-top:55px}
   *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
   [data-reveal]{opacity:1!important;transform:none!important}
 }
+
+
+/* Intro skip control — discreet, keyboard accessible, and visible on every viewport. */
+.fr-intro-skip{
+  position:absolute;z-index:5;top:clamp(18px,3vw,34px);right:clamp(18px,4vw,48px);
+  display:inline-flex;align-items:center;gap:13px;min-height:42px;padding:0 16px;
+  border:1px solid rgba(140,236,255,.42);border-radius:3px;
+  color:#dffaff;background:rgba(5,15,23,.72);
+  font:900 9px/1 Inter,"SF Pro Display",Arial,sans-serif;letter-spacing:.18em;
+  cursor:pointer;backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);
+  transition:transform .28s cubic-bezier(.2,.75,.25,1),border-color .28s,background .28s,box-shadow .28s;
+}
+.fr-intro-skip span{color:#8cecff;font-size:15px;transition:transform .28s}
+.fr-intro-skip:hover{transform:translateY(-2px);border-color:#8cecff;background:rgba(40,217,255,.13);box-shadow:0 9px 28px rgba(0,207,255,.12)}
+.fr-intro-skip:hover span{transform:translate(2px,-2px)}
+.fr-intro-skip:focus-visible{outline:2px solid #c7f36b;outline-offset:4px}
+@media(max-width:560px){.fr-intro-skip{top:14px;right:14px;min-height:38px;padding:0 12px;font-size:8px;gap:9px}}
+@media(prefers-reduced-motion:reduce){.fr-intro-skip,.fr-intro-skip span{transition:none}}
