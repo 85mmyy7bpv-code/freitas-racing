@@ -551,3 +551,50 @@ footer{padding-top:55px}
 .fr-intro-skip:focus-visible{outline:2px solid #c7f36b;outline-offset:4px}
 @media(max-width:560px){.fr-intro-skip{top:14px;right:14px;min-height:38px;padding:0 12px;font-size:8px;gap:9px}}
 @media(prefers-reduced-motion:reduce){.fr-intro-skip,.fr-intro-skip span{transition:none}}
+
+
+/* FREITAS RACING — TITANIUM SERIES
+   Restrained industrial monochrome: no rainbow gradients or multicolor accents. */
+:root {
+  --fr-bg: #080a0d;
+  --fr-surface: #171b20;
+  --fr-surface-raised: #222830;
+  --fr-gunmetal: #343a42;
+  --fr-titanium: #aeb7c1;
+  --fr-silver: #d8dee5;
+  --fr-white: #edf1f5;
+  --fr-accent: #28d9ff;
+}
+html { color-scheme: dark; }
+body {
+  background-color: #080a0d;
+  color: #edf1f5;
+}
+:where(section, article, .card, .panel, .surface, .stat-card, .race-card, .partner-card) {
+  border-color: rgba(174,183,193,.2);
+}
+:where(.card, .panel, .surface, .stat-card, .race-card, .partner-card, .dashboard-card) {
+  background-color: #171b20;
+}
+:where(h1, h2, h3, h4, .section-title, .page-title) { color: #edf1f5; }
+:where(p, .muted, .eyebrow, .section-kicker, small) { color: #aeb7c1; }
+:where(a:not(.button):not(.btn), .active, [aria-current="page"]) { 
+  text-decoration-color: rgba(40,217,255,.45);
+}
+:where(button, .button, .btn, .cta) {
+  border-color: rgba(174,183,193,.42);
+}
+:where(.button-primary, .btn-primary, .cta-primary, button[type="submit"]) {
+  background: linear-gradient(180deg, #d8dee5 0%, #aeb7c1 100%);
+  color: #080a0d;
+  border-color: #d8dee5;
+}
+:where(.button-primary:hover, .btn-primary:hover, .cta-primary:hover, button[type="submit"]:hover) {
+  background: #edf1f5;
+  color: #080a0d;
+}
+:where(.accent, .highlight, .active-indicator, .nav-link.active)::after {
+  background-color: #28d9ff;
+}
+/* One cold-metal highlight only; no rainbow, multicolor, or neon gradients. */
+::selection { background: rgba(40,217,255,.28); color: #edf1f5; }
