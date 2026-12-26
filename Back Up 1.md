@@ -2108,3 +2108,93 @@ GitHub Pages publishes the default branch. No paid hosting or domain is required
 ```xml
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 150" role="img" aria-labelledby="t"><title>AMSOIL</title><text x="300" y="105" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-size="104" font-weight="900" font-style="italic" letter-spacing="-8" fill="#EC2224" stroke="#093B66" stroke-width="5" paint-order="stroke">AMSOIL</text><path d="M76 119H524" stroke="#093B66" stroke-width="5"/><text x="300" y="145" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-size="13" font-weight="700" letter-spacing="3" fill="#093B66">PROTECTION · PERFORMANCE</text></svg>
 ```
+
+
+---
+
+## Additional original file: `assets/logos/andy-rocha-trucking.svg`
+
+```xml
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 150" role="img" aria-labelledby="t"><title>Andy Rocha Trucking</title><rect width="600" height="150" fill="#101820"/><path d="M24 25H576V125H24Z" fill="none" stroke="#E04436" stroke-width="5"/><text x="300" y="82" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-size="52" font-weight="900" letter-spacing="-2" fill="#fff">ANDY ROCHA</text><text x="300" y="124" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-size="31" font-weight="800" letter-spacing="7" fill="#E04436">TRUCKING</text></svg>
+```
+
+
+---
+
+## Additional original file: `assets/logos/focus-x.svg`
+
+```xml
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 150" role="img" aria-labelledby="t"><title>Focus X</title><path d="M20 24H580L540 126H60Z" fill="#0b1118"/><text x="35" y="108" font-family="Arial,Helvetica,sans-serif" font-size="86" font-weight="900" font-style="italic" letter-spacing="-5" fill="#fff">FOCUS</text><text x="405" y="112" font-family="Arial,Helvetica,sans-serif" font-size="110" font-weight="900" font-style="italic" fill="#28D9FF">X</text><path d="M70 124H535" stroke="#28D9FF" stroke-width="4"/></svg>
+```
+
+
+---
+
+## Additional original file: `assets/logos/fr-favicon.svg`
+
+```xml
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="10" fill="#080d13"/><path d="M8 8h48v48H8z" fill="none" stroke="#42d9ff" stroke-width="2"/><path d="M16 44V20h7l9 13 9-13h7v24h-7V31l-9 12-9-12v13z" fill="#42d9ff"/><path d="M15 51h34" stroke="#f3f7fa" stroke-width="2"/></svg>
+```
+
+
+---
+
+## Additional original file: `assets/logos/hmf-racing.svg`
+
+```xml
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 150" role="img" aria-labelledby="t"><title>HMF Racing</title><path d="M22 77C45 18 210 8 355 20S564 44 578 70 518 126 350 132 65 127 22 77Z" fill="#0D5AA7" stroke="#fff" stroke-width="5"/><text x="300" y="104" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-size="105" font-weight="900" font-style="italic" letter-spacing="-8" fill="#fff" stroke="#07111b" stroke-width="2" paint-order="stroke">HMF</text><text x="495" y="132" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-size="22" font-weight="900" letter-spacing="3" fill="#fff">RACING</text></svg>
+```
+
+
+---
+
+## Additional original file: `assets/logos/maxxis.svg`
+
+```xml
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 150" role="img" aria-labelledby="t"><title>MAXXIS brand wordmark</title><g fill="#FD4703"><path d="M24 31 72 31 99 68 126 31 174 31 133 81 174 119 124 119 99 94 74 119 24 119 65 81Z"/><text x="195" y="112" font-family="Arial,Helvetica,sans-serif" font-size="100" font-weight="900" font-style="italic" letter-spacing="-7">MAXXIS</text></g></svg>
+```
+
+
+---
+
+## Additional original file: `assets/logos/spider-graphix.svg`
+
+```xml
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 150" role="img" aria-labelledby="t"><title>Spider Graphix</title><path d="M20 25H580V125H20Z" fill="#101820"/><path d="M35 35 565 115M565 35 35 115" stroke="#E83B31" stroke-width="3" opacity=".45"/><text x="300" y="91" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-size="77" font-weight="900" font-style="italic" letter-spacing="-4" fill="#fff">SPIDER</text><text x="300" y="137" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-size="29" font-weight="900" letter-spacing="7" fill="#E83B31">GRAPHIX</text></svg>
+```
+
+
+---
+
+## Additional original file: `assets/logos/spr-rider-support.svg`
+
+```xml
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 220" role="img" aria-labelledby="t"><title>SPR Rider Support</title><rect width="720" height="220" fill="#fff"/><text x="360" y="140" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-size="150" font-weight="900" font-style="italic" letter-spacing="-10" fill="#111">SPR</text><text x="360" y="190" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-size="28" font-weight="800" letter-spacing="8" fill="#111">RIDER SUPPORT</text></svg>
+```
+
+
+---
+
+## Additional original file: `robots.txt`
+
+```text
+User-agent: *
+Allow: /
+
+Sitemap: https://85mmyy7bpv-code.github.io/freitas-racing/sitemap.xml
+
+```
+
+
+---
+
+## Additional original file: `sitemap.xml`
+
+```text
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url><loc>https://85mmyy7bpv-code.github.io/freitas-racing/</loc></url>
+  <url><loc>https://85mmyy7bpv-code.github.io/freitas-racing/media-kit.html</loc></url>
+</urlset>
+
+```
