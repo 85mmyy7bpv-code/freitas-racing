@@ -11,10 +11,13 @@ if(sponsors===8)ok("Exactly eight sponsor/supporter cards");else fail("Expected 
 for(const v of ["263581425753058","263581275077060","$200","media-kit.html","application/ld+json","og:title"])if(html.includes(v))ok("Homepage requirement: "+v);else fail("Homepage missing: "+v);
 for(const v of ["application/ld+json","og:title","twitter:card","freitasracing.team@gmail.com","fr-favicon.svg"])if(media.includes(v))ok("Media kit requirement: "+v);else fail("Media kit missing: "+v);
 if(!html.includes("The amount shown reflects contributions the team has confirmed.")||html.includes("No contribution total is published until it can be verified."))fail("Donation tracker wording is contradictory or unclear");else ok("Donation tracker wording is consistent");
-if(!html.includes("Andy Rocha Trucking")||!html.includes("SPR Rider Support"))fail("Partner identities missing");else ok("Partner identities present");
+if(!html.includes("Andy Rocha Trucking")||!html.includes("SPR Rider Support")||!html.includes("Spider Graphix"))fail("Partner identities missing");else ok("All sponsor and supporter identities present");
+const spiderCard=html.match(/<a\\b[^>]*href="https:\\/\\/www\\.spider-graphix\\.com\\/"[^>]*>[\\s\\S]*?<\\/a>/);
+if(!spiderCard||!spiderCard[0].includes("Official Freitas Racing sponsor"))fail("Spider Graphix is not clearly identified as an official sponsor");else ok("Spider Graphix is clearly identified as an official sponsor");
 
 for(const id of ["calendar","machine","media","faq","announcement"])if(ids.includes(id))ok("New experience section #"+id);else fail("Missing new section #"+id);
-for(const label of ["PLANNED FIRST RACE","07","APR · 2027","EVENT DETAILS PENDING","Polaris RZR RS1","Race day","Quick answers","Limited availability notice","January 12 through May or June 2027","Race record","PREPARATION PHASE","PARTNER SPOTLIGHT"])if(html.includes(label))ok("New section content: "+label);else fail("Missing new section content: "+label);
+for(const label of ["RACE 1 · NOT ATTENDING","RACE 2 · RS1 STOCK","June 4–5, 2027","July 9–10, 2027","September 17–18, 2027","Prairie City State Vehicular Recreation Area (SVRA)","Polaris RZR RS1","Race day","Quick answers","Limited availability notice","January 12 through May or June 2027","Race record","PREPARATION PHASE","PARTNER SPOTLIGHT"])if(html.includes(label))ok("Current section content: "+label);else fail("Missing current section content: "+label);
+for(const stale of ["PLANNED FIRST RACE","APR · 2027","EVENT DETAILS PENDING"])if(html.includes(stale))fail("Stale calendar copy remains: "+stale);else ok("No stale calendar copy: "+stale);
 
 let imageAltMissing=false;
 for(const m of html.matchAll(/<img\b([^>]*)>/gi))if(!/\balt=["'][^"']*["']/i.test(m[1])){fail("Image without alt text: "+m[0].slice(0,100));imageAltMissing=true}
@@ -41,6 +44,8 @@ if(stylesheetLinks.length!==1||externalCss.length!==1||externalCss[0]!=="assets/
 if(!html.includes('rel="preload" href="assets/css/site-2026-12-25.css" as="style"'))fail("Homepage stylesheet is not preloaded");else ok("Main stylesheet is preloaded");
 if(!/rel="stylesheet" href="assets\/css\/site-2026-12-25\.css" media="print" onload="this\.media='all'"/.test(html))fail("Main stylesheet is still render-blocking");else ok("Main stylesheet is applied asynchronously after preload");
 if(!html.includes('<noscript><style>@import url("assets/css/site-2026-12-25.css");</style></noscript>'))fail("No-JavaScript stylesheet fallback is missing");else ok("No-JavaScript stylesheet fallback is present");
+const css=fs.readFileSync(path.join(root,"assets/css/site-2026-12-25.css"),"utf8");
+if(!/\\.roadmap\\.race-schedule\\s*\\{[^}]*grid-template-columns:\\s*repeat\\(4,minmax\\(0,1fr\\)\\)/.test(css)||!css.includes(".roadmap.race-schedule{grid-template-columns:repeat(2,minmax(0,1fr))}")||!css.includes(".roadmap.race-schedule{grid-template-columns:1fr}"))fail("Four-race calendar grid is missing responsive desktop, tablet, or mobile layouts");else ok("Four-race calendar grid has desktop, tablet, and mobile layouts");
 const mobileLhci=JSON.parse(fs.readFileSync(path.join(root,".lighthouserc.mobile.json"),"utf8"));
 if(mobileLhci.ci?.collect?.settings?.formFactor!=="mobile")fail("Mobile Lighthouse config is not using the mobile preset");else ok("Dedicated mobile Lighthouse configuration is present");
 if(/fonts\.googleapis\.com|fonts\.gstatic\.com/i.test(html+media))fail("Unexpected external Google Fonts request");else ok("No external Google Fonts requests");
