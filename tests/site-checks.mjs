@@ -17,7 +17,8 @@ const spiderEnd=spiderStart>=0?html.indexOf("</a>",spiderStart):-1;
 const spiderCard=spiderEnd>=0?html.slice(spiderStart,spiderEnd+4):"";
 if(!spiderCard||!spiderCard.includes("Official Freitas Racing sponsor"))fail("Spider Graphix is not clearly identified as an official sponsor");else ok("Spider Graphix is clearly identified as an official sponsor");
 
-for(const id of ["calendar","machine","media","faq","announcement"])if(ids.includes(id))ok("New experience section #"+id);else fail("Missing new section #"+id);
+for(const id of ["calendar","machine","faq","announcement"])if(ids.includes(id))ok("New experience section #"+id);else fail("Missing new section #"+id);
+if(html.includes('id="media"')||html.includes('href="#media"'))fail("Instagram is the home for photos and videos; the website should not include a media archive");else ok("No on-site media archive or media navigation remains");
 for(const label of ["RACE 1 · NOT ATTENDING","RACE 2 · RS1 STOCK","June 4–5, 2027","July 9–10, 2027","September 17–18, 2027","Prairie City State Vehicular Recreation Area (SVRA)","Polaris RZR RS1","Race day","Quick answers","Limited availability notice","January 12 through May or June 2027","Race record","PREPARATION PHASE","PARTNER SPOTLIGHT"])if(html.includes(label))ok("Current section content: "+label);else fail("Missing current section content: "+label);
 for(const stale of ["PLANNED FIRST RACE","APR · 2027","EVENT DETAILS PENDING"])if(html.includes(stale))fail("Stale calendar copy remains: "+stale);else ok("No stale calendar copy: "+stale);
 
