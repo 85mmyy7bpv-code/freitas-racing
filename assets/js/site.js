@@ -34,6 +34,10 @@
       }, 800);
     };
 
+    // Skip control uses the same one-shot close path as the timed finish.
+    const skipButton = document.getElementById('fr-intro-skip');
+    if (skipButton) skipButton.addEventListener('click', closeIntro, { once: true });
+
     // One finite entrance sequence. It closes once; no interval, recursive timer, or replay loop.
     window.setTimeout(closeIntro, 15000);
   } else if (intro) {
