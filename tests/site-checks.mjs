@@ -30,7 +30,7 @@ if(!errors.some(e=>e.startsWith("Broken in-page")||e.startsWith("Missing local")
 const customScriptTag='<script src="assets/js/site.js" defer></script>';
 if(!html.includes(customScriptTag))fail("Homepage must load the dedicated deferred site script");else ok("Dedicated homepage script is loaded with defer");
 if(!fs.existsSync(path.join(root,"assets/js/site.js")))fail("Dedicated homepage JavaScript file is missing");else ok("Dedicated homepage JavaScript file exists");
-const inlineExecutable=[...html.matchAll(/<script\\b([^>]*)>([\\s\\S]*?)<\\/script>/gi)].filter(m=>!/type=["']application\\/ld\\+json["']/i.test(m[1])&&!/\\bsrc=/i.test(m[1])&&m[2].trim());
+const inlineExecutable=[...html.matchAll(/<script\b([^>]*)>([\s\S]*?)<\/script>/gi)].filter(m=>!/type=["']application\/ld\+json["']/i.test(m[1])&&!/\bsrc=/i.test(m[1])&&m[2].trim());
 if(inlineExecutable.length)fail("Unexpected inline executable JavaScript remains on homepage");else ok("No duplicate inline homepage JavaScript remains");
 
 // Additional regression guards for the media kit and performance hygiene.
