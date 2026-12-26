@@ -35,7 +35,7 @@
     };
 
     // One finite entrance sequence. It closes once; no interval, recursive timer, or replay loop.
-    window.setTimeout(closeIntro, 25000);
+    window.setTimeout(closeIntro, 15000);
   } else if (intro) {
     intro.remove();
   }
