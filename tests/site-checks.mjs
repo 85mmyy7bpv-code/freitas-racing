@@ -27,7 +27,11 @@ if(!imageAltMissing)ok("All homepage images have alt text");
 const refs=[...html.matchAll(/\b(?:href|src)=["']([^"']+)["']/gi)].map(m=>m[1]);
 for(const ref of refs){if(ref.startsWith("#")){if(!ids.includes(decodeURIComponent(ref.slice(1))))fail("Broken in-page anchor: "+ref)}else if(!/^(?:https?:|mailto:|tel:|data:|javascript:)/i.test(ref)){const local=decodeURIComponent(ref.split(/[?#]/)[0]);if(local){const target=path.resolve(root,local);if(!target.startsWith(root+path.sep)||!fs.existsSync(target))fail("Missing local target: "+ref)}}}
 if(!errors.some(e=>e.startsWith("Broken in-page")||e.startsWith("Missing local")))ok("All local links, assets and anchors resolve");
-if(/<script\b(?![^>]*gc\.zgo\.at)[^>]*src=/i.test(html))fail("Unexpected external/local script on homepage");else ok("No obsolete site scripts loaded");
+const customScriptTag='<script src="assets/js/site.js" defer></script>';
+if(!html.includes(customScriptTag))fail("Homepage must load the dedicated deferred site script");else ok("Dedicated homepage script is loaded with defer");
+if(!fs.existsSync(path.join(root,"assets/js/site.js")))fail("Dedicated homepage JavaScript file is missing");else ok("Dedicated homepage JavaScript file exists");
+const inlineExecutable=[...html.matchAll(/<script\\b([^>]*)>([\\s\\S]*?)<\\/script>/gi)].filter(m=>!/type=["']application\\/ld\\+json["']/i.test(m[1])&&!/\\bsrc=/i.test(m[1])&&m[2].trim());
+if(inlineExecutable.length)fail("Unexpected inline executable JavaScript remains on homepage");else ok("No duplicate inline homepage JavaScript remains");
 
 // Additional regression guards for the media kit and performance hygiene.
 const mediaIds=[...media.matchAll(/\bid=["']([^"']+)["']/g)].map(m=>m[1]);
