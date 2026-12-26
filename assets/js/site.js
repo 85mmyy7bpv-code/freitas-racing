@@ -34,8 +34,8 @@
       }, 800);
     };
 
-    // Slightly longer than the longest intro animation; no repeating timer or animation loop.
-    window.setTimeout(closeIntro, 3400);
+    // One finite entrance sequence. It closes once; no interval, recursive timer, or replay loop.
+    window.setTimeout(closeIntro, 4700);
   } else if (intro) {
     intro.remove();
   }
