@@ -418,3 +418,61 @@ a:focus-visible,button:focus-visible,summary:focus-visible{
 .roadmap.race-schedule{grid-template-columns:repeat(4,minmax(0,1fr))}
 @media(max-width:850px){.roadmap.race-schedule{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:560px){.roadmap.race-schedule{grid-template-columns:1fr}}
+
+
+/* ELECTRIC VENOM palette refresh — color-only; preserve all existing layout and sizing. */
+:root{
+  --fr-cyan:#00cfff;
+  --fr-cyan-soft:rgba(0,207,255,.16);
+  --fr-titanium:#c5d4df;
+  --fr-muted:#91a6b6;
+  --fr-line:rgba(137,190,215,.2);
+  --fr-electric-blue:#087eab;
+  --fr-ice:#8be9ff;
+}
+::selection{background:#00cfff;color:#031018}
+body{
+  background:
+    radial-gradient(ellipse at 82% 4%,rgba(0,207,255,.11),transparent 34rem),
+    radial-gradient(ellipse at 12% 48%,rgba(8,126,171,.10),transparent 42rem),
+    linear-gradient(180deg,#05070d 0%,#070d16 56%,#05080e 100%);
+}
+.brand-mark{color:#00cfff;border-color:#00cfff;box-shadow:inset 0 0 18px rgba(0,207,255,.12),0 0 20px rgba(0,207,255,.10)}
+.navlinks a:hover,.navlinks a:focus-visible,.footer-links a:hover,.counter:hover{color:#8be9ff}
+.nav-cta{border-color:rgba(0,207,255,.62);color:#8be9ff}
+.hero h1 span{color:#00cfff;text-shadow:0 0 12px rgba(0,207,255,.28),0 0 38px rgba(8,126,171,.24)}
+.hero:before{background:radial-gradient(circle,rgba(0,207,255,.18),transparent 69%);filter:blur(14px)}
+.art-frame,.hero-art .art-frame{border-color:rgba(0,207,255,.48);box-shadow:0 25px 80px rgba(0,0,0,.42),0 0 42px rgba(0,207,255,.11)}
+.eyebrow,.kicker,.section .section-head .kicker{color:#8be9ff}
+.section:before{background:linear-gradient(90deg,#00cfff,#087eab);box-shadow:0 0 16px rgba(0,207,255,.5)}
+.btn.primary,.application-card .btn,.support-cta .btn{
+  background:linear-gradient(110deg,#00cfff 0%,#8be9ff 58%,#087eab 100%);
+  color:#031018;
+  box-shadow:0 8px 28px rgba(0,174,220,.2);
+}
+.btn.primary:hover,.application-card .btn:hover,.support-cta .btn:hover{background:linear-gradient(110deg,#8be9ff,#00cfff 58%,#087eab)}
+.story-main,.contact-panel{
+  background:linear-gradient(120deg,#00cfff 0%,#8be9ff 48%,#087eab 100%);
+  color:#031018;
+  box-shadow:0 18px 55px rgba(0,174,220,.14);
+}
+.story-main .kicker,.contact-panel .kicker{color:#06445a}
+.story-main p,.contact-panel p{color:#123b4c}
+.card:before,.result:before,.stat:after{background:linear-gradient(90deg,#00cfff,#087eab)}
+.card:hover,.result:hover,.application-card:hover,.sponsor:hover,.stat:hover{border-color:rgba(0,207,255,.58)}
+.support-dashboard,.partner-showcase,.calendar-feature,.announcement-card,.partner-spotlight{
+  border-color:rgba(0,207,255,.32);
+  background-color:#08131e;
+}
+.support-amount,.result-number,.calendar-date strong,.machine-visual strong,.partner-showcase-stat strong{color:#00cfff}
+.machine-visual{
+  background:
+    radial-gradient(ellipse at 72% 44%,rgba(0,207,255,.2),transparent 38%),
+    radial-gradient(ellipse at 20% 90%,rgba(8,126,171,.15),transparent 42%),
+    linear-gradient(135deg,#101d29,#050a12 76%);
+}
+.text-link,.availability-link,.nav-cta,.media-kit a{color:#8be9ff}
+.fr-ticker{border-color:rgba(0,207,255,.22);background:rgba(5,12,20,.94)}
+.fr-ticker-group span:first-child,.availability-tag,.announcement-pin,.tracker-index{color:#00cfff}
+.calendar-status i,.tracker-overall i,.future-status-dot{background:#00cfff;box-shadow:0 0 13px #00cfff}
+footer{border-top-color:rgba(0,207,255,.24)}
