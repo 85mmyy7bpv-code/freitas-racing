@@ -9,10 +9,12 @@ for(const id of ["driver","story","program","results","support","partners","cont
 const sponsors=(html.match(/class="sponsor(?:\s|")/g)||[]).length;
 if(sponsors===8)ok("Exactly eight sponsor/supporter cards");else fail("Expected 8 sponsor cards; found "+sponsors);
 for(const v of ["263581425753058","263581275077060","$200","media-kit.html","application/ld+json","og:title"])if(html.includes(v))ok("Homepage requirement: "+v);else fail("Homepage missing: "+v);
-for(const v of ["application/ld+json","og:title","twitter:card","freitasracing.team@gmail.com","fr-favicon.svg"])if(media.includes(v))ok("Media kit requirement: "+v);else fail("Media kit missing: "+v);
+for(const v of ["application/ld+json","og:title","twitter:card","freitasracing.team@gmail.com","fr-favicon.svg","Spider Graphix","Official sponsors:","Andy Rocha Trucking"])if(media.includes(v))ok("Media kit requirement: "+v);else fail("Media kit missing: "+v);
 if(!html.includes("The amount shown reflects contributions the team has confirmed.")||html.includes("No contribution total is published until it can be verified."))fail("Donation tracker wording is contradictory or unclear");else ok("Donation tracker wording is consistent");
 if(!html.includes("Andy Rocha Trucking")||!html.includes("SPR Rider Support")||!html.includes("Spider Graphix"))fail("Partner identities missing");else ok("All sponsor and supporter identities present");
-const spiderCard=html.match(/<a\\b[^>]*href="https:\\/\\/www\\.spider-graphix\\.com\\/"[^>]*>[\\s\\S]*?<\\/a>/);
+const spiderStart=html.indexOf('href="https://www.spider-graphix.com/"');
+const spiderEnd=spiderStart>=0?html.indexOf("</a>",spiderStart):-1;
+const spiderCard=spiderEnd>=0?html.slice(spiderStart,spiderEnd+4):"";
 if(!spiderCard||!spiderCard[0].includes("Official Freitas Racing sponsor"))fail("Spider Graphix is not clearly identified as an official sponsor");else ok("Spider Graphix is clearly identified as an official sponsor");
 
 for(const id of ["calendar","machine","media","faq","announcement"])if(ids.includes(id))ok("New experience section #"+id);else fail("Missing new section #"+id);
@@ -45,7 +47,7 @@ if(!html.includes('rel="preload" href="assets/css/site-2026-12-25.css" as="style
 if(!/rel="stylesheet" href="assets\/css\/site-2026-12-25\.css" media="print" onload="this\.media='all'"/.test(html))fail("Main stylesheet is still render-blocking");else ok("Main stylesheet is applied asynchronously after preload");
 if(!html.includes('<noscript><style>@import url("assets/css/site-2026-12-25.css");</style></noscript>'))fail("No-JavaScript stylesheet fallback is missing");else ok("No-JavaScript stylesheet fallback is present");
 const css=fs.readFileSync(path.join(root,"assets/css/site-2026-12-25.css"),"utf8");
-if(!/\\.roadmap\\.race-schedule\\s*\\{[^}]*grid-template-columns:\\s*repeat\\(4,minmax\\(0,1fr\\)\\)/.test(css)||!css.includes(".roadmap.race-schedule{grid-template-columns:repeat(2,minmax(0,1fr))}")||!css.includes(".roadmap.race-schedule{grid-template-columns:1fr}"))fail("Four-race calendar grid is missing responsive desktop, tablet, or mobile layouts");else ok("Four-race calendar grid has desktop, tablet, and mobile layouts");
+if(!css.includes(".roadmap.race-schedule{grid-template-columns:repeat(4,minmax(0,1fr))}")||!css.includes(".roadmap.race-schedule{grid-template-columns:repeat(2,minmax(0,1fr))}")||!css.includes(".roadmap.race-schedule{grid-template-columns:1fr}"))fail("Four-race calendar grid is missing responsive desktop, tablet, or mobile layouts");else ok("Four-race calendar grid has desktop, tablet, and mobile layouts");
 const mobileLhci=JSON.parse(fs.readFileSync(path.join(root,".lighthouserc.mobile.json"),"utf8"));
 if(mobileLhci.ci?.collect?.settings?.formFactor!=="mobile")fail("Mobile Lighthouse config is not using the mobile preset");else ok("Dedicated mobile Lighthouse configuration is present");
 if(/fonts\.googleapis\.com|fonts\.gstatic\.com/i.test(html+media))fail("Unexpected external Google Fonts request");else ok("No external Google Fonts requests");
