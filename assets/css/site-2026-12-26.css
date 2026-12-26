@@ -187,3 +187,22 @@ footer{border-top-color:rgba(0,207,255,.22)}
  #fr-intro:before,#fr-intro:after,.fr-intro-hud,.fr-intro-mark,.fr-intro-mark:before,.fr-intro-mark:after,.fr-intro-overline,.fr-intro-name,.fr-intro-sub,.fr-intro-tagline,.fr-intro-footnote,.fr-intro-loading span{animation:none!important}
  .fr-intro-loading span{transform:scaleX(1)}
 }
+
+/* Race HQ: compact, high-contrast command dashboard. */
+.race-hq{position:relative;overflow:hidden;margin:0 0 28px;padding:22px;border:1px solid rgba(0,207,255,.28);background:linear-gradient(130deg,rgba(13,28,40,.98),rgba(5,10,16,.98));box-shadow:0 22px 70px rgba(0,0,0,.22)}
+.race-hq:before{content:"";position:absolute;inset:0 auto 0 0;width:2px;background:linear-gradient(180deg,transparent,var(--fr-cyan),transparent)}
+.race-hq-top,.race-hq-bottom{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;color:#8fa9b9;font-size:9px;font-weight:900;letter-spacing:.16em}
+.race-hq-top{padding-bottom:16px;border-bottom:1px solid rgba(164,193,211,.13)}
+.race-hq-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0}
+.race-hq-cell{min-width:0;padding:22px 18px 20px;border-right:1px solid rgba(164,193,211,.13)}
+.race-hq-cell:first-child{padding-left:0}
+.race-hq-cell:last-child{border-right:0}
+.race-hq-cell>span{display:block;color:#8fa9b9;font-size:9px;font-weight:900;letter-spacing:.14em}
+.race-hq-cell strong{display:block;margin:10px 0 5px;color:#f3f7fa;font-size:clamp(18px,2vw,27px);line-height:1;letter-spacing:-.04em}
+.race-hq-cell small{color:#9eafbc;font-size:11px}
+.race-hq-featured strong{color:var(--fr-cyan)}
+.race-hq-bottom{padding-top:15px;border-top:1px solid rgba(164,193,211,.13)}
+.race-hq-bottom span:first-child{color:#d5e1e9}
+@media(max-width:760px){.race-hq-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.race-hq-cell:nth-child(2){border-right:0}.race-hq-cell:nth-child(3){padding-left:0;border-top:1px solid rgba(164,193,211,.13)}.race-hq-cell:nth-child(4){border-top:1px solid rgba(164,193,211,.13)}}
+@media(max-width:480px){.race-hq{padding:16px}.race-hq-cell{padding:17px 11px}.race-hq-cell strong{font-size:19px}.race-hq-top,.race-hq-bottom{font-size:8px}}
+@media(prefers-reduced-motion:reduce){.race-hq{scroll-behavior:auto}}
