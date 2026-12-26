@@ -11,7 +11,9 @@ Official website and driver portfolio for Mason Freitas #119, a Northern Califor
 ## Project structure
 - `index.html` — public team website.
 - `media-kit.html` — printable, responsive team media kit (use Print / Save PDF).
-- Homepage and media-kit CSS are inlined in their HTML files to reduce render-blocking requests.
+- The homepage keeps a small critical-style block inline and loads its main stylesheet from `assets/css/`.
+- Homepage and media-kit interactions are maintained as deferred scripts in `assets/js/`.
+- The media kit keeps its presentation CSS inline so its print layout remains self-contained.
 - `assets/logos/` — partner logo/wordmark assets.
 - `assets/documents/` — archived PDF media kit.
 - `assets/images/` — existing photo assets retained in the repository.
