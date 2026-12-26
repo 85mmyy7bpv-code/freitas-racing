@@ -1840,3 +1840,271 @@ if(errors.length){console.error("\nQUALITY CHECKS FAILED:\n - "+errors.join("\n 
 console.log("\nAll static site checks passed.");
 
 ```
+
+
+---
+
+## Additional original file: `.github/workflows/lighthouse.yml`
+
+```yaml
+name: Lighthouse performance audit
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+  schedule:
+    - cron: "23 8 * * 1"
+permissions:
+  contents: read
+jobs:
+  lighthouse:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+      - name: Set up Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - name: Start static site
+        run: |
+          python3 -m http.server 4173 --bind 127.0.0.1 > /tmp/freitas-site.log 2>&1 &
+          echo $! > /tmp/freitas-site.pid
+          for i in {1..20}; do
+            if curl -fsS http://127.0.0.1:4173/ >/dev/null; then break; fi
+            sleep 1
+          done
+          curl -fsS http://127.0.0.1:4173/ >/dev/null || { cat /tmp/freitas-site.log; exit 1; }
+      - name: Run Lighthouse CI
+        run: |
+          npm install --no-save @lhci/cli
+          npx lhci autorun --config=.lighthouserc.json
+          npx lhci autorun --config=.lighthouserc.mobile.json
+      - name: Stop static site
+        if: always()
+        run: |
+          if [ -f /tmp/freitas-site.pid ]; then kill "$(cat /tmp/freitas-site.pid)" 2>/dev/null || true; fi
+
+```
+
+
+---
+
+## Additional original file: `.github/workflows/site-quality.yml`
+
+```yaml
+name: Website quality checks
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  quality:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+      - name: Set up Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - name: Install browser test dependencies
+        run: |
+          npm install --no-save playwright @axe-core/playwright
+          npx playwright install --with-deps chromium
+      - name: Run static site checks
+        run: node --check assets/js/site.js && node --check assets/js/media-kit.js && node tests/site-checks.mjs
+      - name: Run axe accessibility scans
+        run: |
+          python3 -m http.server 4173 --bind 127.0.0.1 > /tmp/freitas-site.log 2>&1 &
+          server_pid=$!
+          trap 'kill "$server_pid" 2>/dev/null || true' EXIT
+          for i in {1..20}; do
+            if curl -fsS http://127.0.0.1:4173/ >/dev/null; then break; fi
+            sleep 1
+          done
+          curl -fsS http://127.0.0.1:4173/ >/dev/null || { cat /tmp/freitas-site.log; exit 1; }
+          node tests/accessibility.mjs
+
+```
+
+
+---
+
+## Additional original file: `.lighthouserc.json`
+
+```json
+{
+  "ci": {
+    "collect": {
+      "url": [
+        "http://127.0.0.1:4173/",
+        "http://127.0.0.1:4173/media-kit.html"
+      ],
+      "numberOfRuns": 2,
+      "settings": {
+        "preset": "desktop"
+      }
+    },
+    "assert": {
+      "assertions": {
+        "categories:performance": ["warn", { "minScore": 0.75 }],
+        "categories:accessibility": ["warn", { "minScore": 0.9 }],
+        "categories:best-practices": ["warn", { "minScore": 0.85 }],
+        "categories:seo": ["warn", { "minScore": 0.9 }]
+      }
+    },
+    "upload": {
+      "target": "temporary-public-storage"
+    }
+  }
+}
+
+```
+
+
+---
+
+## Additional original file: `.lighthouserc.mobile.json`
+
+```json
+{
+  "ci": {
+    "collect": {
+      "url": [
+        "http://127.0.0.1:4173/",
+        "http://127.0.0.1:4173/media-kit.html"
+      ],
+      "numberOfRuns": 2,
+      "settings": {
+        "formFactor": "mobile",
+        "screenEmulation": {
+          "mobile": true,
+          "width": 390,
+          "height": 844,
+          "deviceScaleFactor": 2
+        }
+      }
+    },
+    "assert": {
+      "assertions": {
+        "categories:performance": [
+          "warn",
+          {
+            "minScore": 0.75
+          }
+        ],
+        "categories:accessibility": [
+          "warn",
+          {
+            "minScore": 0.9
+          }
+        ],
+        "categories:best-practices": [
+          "warn",
+          {
+            "minScore": 0.85
+          }
+        ],
+        "categories:seo": [
+          "warn",
+          {
+            "minScore": 0.9
+          }
+        ]
+      }
+    },
+    "upload": {
+      "target": "temporary-public-storage"
+    }
+  }
+}
+
+```
+
+
+---
+
+## Additional original file: `README.md`
+
+```text
+# Freitas Racing
+
+Official website and driver portfolio for Mason Freitas #119, a Northern California side-by-side racer.
+
+## Website
+- Live: https://85mmyy7bpv-code.github.io/freitas-racing/
+- Media kit: https://85mmyy7bpv-code.github.io/freitas-racing/media-kit.html
+- Instagram: https://www.instagram.com/masonfreitas119/
+- Team contact: freitasracing.team@gmail.com
+
+## Project structure
+- `index.html` — public team website.
+- `media-kit.html` — printable, responsive team media kit (use Print / Save PDF).
+- The homepage keeps a small critical-style block inline and loads its main stylesheet from `assets/css/`.
+- Homepage and media-kit interactions are maintained as deferred scripts in `assets/js/`.
+- The media kit keeps its presentation CSS inline so its print layout remains self-contained.
+- `assets/logos/` — partner logo/wordmark assets.
+- `assets/documents/` — archived PDF media kit.
+- `assets/images/` — existing photo assets retained in the repository.
+
+## Quality checks
+GitHub Actions runs on pushes and pull requests. Static checks cover local links/assets, section anchors, required application links, sponsor count, duplicate IDs, image alt text, metadata, external font dependencies, and the retired stylesheet. Playwright + axe scans the homepage and media kit at mobile, tablet, and desktop widths. A separate scheduled/manual Lighthouse workflow tracks performance, accessibility, best practices, and SEO.
+
+Run static checks locally with:
+```bash
+node --check assets/js/site.js
+node --check assets/js/media-kit.js
+node tests/site-checks.mjs
+```
+
+## Publishing
+GitHub Pages publishes the default branch. No paid hosting or domain is required.
+
+```
+
+
+---
+
+## Additional original file: `_headers`
+
+```text
+# Cloudflare Pages cache policy
+# These rules take effect only when deployed on a host that supports _headers,
+# such as Cloudflare Pages. GitHub Pages ignores this file as HTTP header config.
+
+/assets/*
+  Cache-Control: public, max-age=31536000, immutable
+
+/*.css
+  Cache-Control: public, max-age=31536000, immutable
+
+/*.js
+  Cache-Control: public, max-age=31536000, immutable
+
+/*.html
+  Cache-Control: public, max-age=0, must-revalidate
+
+```
+
+
+---
+
+## Additional original file: `assets/logos/action-offroad.svg`
+
+```xml
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 150" role="img" aria-labelledby="t"><title>Action Offroad</title><path d="M22 22H578L550 130H50Z" fill="#101820"/><text x="300" y="94" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-size="72" font-weight="900" font-style="italic" letter-spacing="-3" fill="#fff">ACTION</text><path d="M80 110H520" stroke="#F04432" stroke-width="8"/><text x="300" y="136" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-size="25" font-weight="800" letter-spacing="10" fill="#F04432">OFFROAD</text></svg>
+```
+
+
+---
+
+## Additional original file: `assets/logos/amsoil.svg`
+
+```xml
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 150" role="img" aria-labelledby="t"><title>AMSOIL</title><text x="300" y="105" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-size="104" font-weight="900" font-style="italic" letter-spacing="-8" fill="#EC2224" stroke="#093B66" stroke-width="5" paint-order="stroke">AMSOIL</text><path d="M76 119H524" stroke="#093B66" stroke-width="5"/><text x="300" y="145" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-size="13" font-weight="700" letter-spacing="3" fill="#093B66">PROTECTION · PERFORMANCE</text></svg>
+```
