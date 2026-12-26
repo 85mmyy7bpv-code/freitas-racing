@@ -1,7 +1,6 @@
 (() => {
   const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   const intro = document.getElementById('fr-intro');
-  const skip = document.getElementById('fr-intro-skip');
   const mainContent = document.querySelector('main');
   const backgroundRegions = [
     document.querySelector('header'),
@@ -9,41 +8,34 @@
     document.querySelector('.fr-ticker'),
     mainContent
   ].filter(Boolean);
-  let introOpen = false;
-  const closeIntro = () => {
-    if (!intro || !introOpen) return;
-    introOpen = false;
-    intro.classList.add('is-done');
-    backgroundRegions.forEach(region => region.removeAttribute('inert'));
-    window.setTimeout(() => {
-      intro.remove();
-      if (mainContent) {
-        mainContent.setAttribute('tabindex', '-1');
-        mainContent.focus({ preventScroll: true });
-        mainContent.addEventListener('blur', () => mainContent.removeAttribute('tabindex'), { once: true });
-      }
-    }, 800);
-  };
+
+  // The intro is a one-shot sequence: it runs once per tab session, then is removed.
   let alreadySeen = false;
   try { alreadySeen = sessionStorage.getItem('fr-logo-intro-seen') === '1'; } catch (_) {}
+
   if (intro && !reduced && !alreadySeen) {
-    introOpen = true;
+    let introOpen = true;
     document.body.classList.add('js-intro');
     backgroundRegions.forEach(region => region.setAttribute('inert', ''));
-    if (skip) skip.focus({ preventScroll: true });
     try { sessionStorage.setItem('fr-logo-intro-seen', '1'); } catch (_) {}
-    window.setTimeout(closeIntro, 2850);
-    if (skip) skip.addEventListener('click', closeIntro);
-    document.addEventListener('keydown', event => {
+
+    const closeIntro = () => {
       if (!introOpen) return;
-      if (event.key === 'Escape') {
-        event.preventDefault();
-        closeIntro();
-      } else if (event.key === 'Tab') {
-        event.preventDefault();
-        if (skip) skip.focus({ preventScroll: true });
-      }
-    });
+      introOpen = false;
+      intro.classList.add('is-done');
+      backgroundRegions.forEach(region => region.removeAttribute('inert'));
+      window.setTimeout(() => {
+        intro.remove();
+        if (mainContent) {
+          mainContent.setAttribute('tabindex', '-1');
+          mainContent.focus({ preventScroll: true });
+          mainContent.addEventListener('blur', () => mainContent.removeAttribute('tabindex'), { once: true });
+        }
+      }, 800);
+    };
+
+    // Slightly longer than the longest intro animation; no repeating timer or animation loop.
+    window.setTimeout(closeIntro, 3400);
   } else if (intro) {
     intro.remove();
   }
