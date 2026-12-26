@@ -20,13 +20,17 @@ try{
         main:document.querySelectorAll("main").length,
         missingAlt:[...document.querySelectorAll("img")].filter(img=>!img.hasAttribute("alt")).length,
         brokenImages:[...document.images].filter(img=>img.complete&&img.naturalWidth===0).map(img=>img.src),
-        structuredData:[...document.querySelectorAll('script[type="application/ld+json"]')].map(s=>{try{return JSON.parse(s.textContent)}catch{return null}})
+        structuredData:[...document.querySelectorAll('script[type="application/ld+json"]')].map(s=>{try{return JSON.parse(s.textContent)}catch{return null}}),
+        siteScriptLoaded:route==="/"&&performance.getEntriesByType("resource").some(entry=>new URL(entry.name).pathname.endsWith("/assets/js/site.js")),
+        revealElements:document.querySelectorAll("[data-reveal]").length
       }));
       if(metrics.document>metrics.viewport)failures.push(route+" "+viewport.name+": horizontal overflow");
       if(!metrics.title||metrics.h1!==1||metrics.main!==1)failures.push(route+" "+viewport.name+": title, H1, or main landmark issue");
       if(metrics.missingAlt)failures.push(route+" "+viewport.name+": images missing alt attributes");
       if(metrics.brokenImages.length)failures.push(route+" "+viewport.name+": broken images "+metrics.brokenImages.join(", "));
       if(metrics.structuredData.some(x=>x===null))failures.push(route+" "+viewport.name+": invalid JSON-LD");
+      if(route==="/"&&!metrics.siteScriptLoaded)failures.push(route+" "+viewport.name+": homepage script failed to load");
+      if(route==="/"&&!metrics.revealElements)failures.push(route+" "+viewport.name+": reveal behavior did not initialize");
       if(pageErrors.length)failures.push(route+" "+viewport.name+": browser errors "+pageErrors.join("; "));
       console.log("PASS responsive smoke test "+route+" / "+viewport.name+" ("+metrics.viewport+"px)");
       const axe=await new AxeBuilder({page}).withTags(["wcag2a","wcag2aa","wcag21a","wcag21aa"]).analyze();
