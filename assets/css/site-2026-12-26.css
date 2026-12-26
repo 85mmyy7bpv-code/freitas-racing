@@ -169,19 +169,19 @@ footer{border-top-color:rgba(0,207,255,.22)}
  #fr-intro:before,#fr-intro:after,.fr-intro-hud,.fr-intro-mark:before,.fr-intro-mark:after{animation:none!important}
 }
 
-/* 25-second deliberate entrance: slow reveals, all finite (no infinite loops) */
-#fr-intro:before{animation:fr-intro-grid 23s cubic-bezier(.16,.75,.25,1) both}
-#fr-intro:after{animation:fr-sweep 5.2s 2s cubic-bezier(.2,.7,.2,1) both}
-.fr-intro-hud{animation:fr-hud-in 1.8s .8s both}
-.fr-intro-mark{animation:fr-mark-in 2.8s 1.8s cubic-bezier(.16,.85,.24,1) both}
-.fr-intro-mark:before{animation:fr-mark-frame 2.4s 3.2s ease-out both}
-.fr-intro-mark:after{animation:fr-mark-frame 2.8s 3.8s ease-out both}
-.fr-intro-overline{animation:fr-word-in 1.8s .8s both}
-.fr-intro-name{animation:fr-word-in 2s 5.2s both}
-.fr-intro-sub{animation:fr-word-in 2s 7.8s both}
-.fr-intro-tagline{animation:fr-word-in 2.2s 10.4s both}
-.fr-intro-footnote{animation:fr-word-in 2s 14s both}
-.fr-intro-loading span{animation:fr-intro-load 19.5s 2.2s cubic-bezier(.18,.65,.22,1) forwards}
+/* 15-second entrance: reveal pacing is 1.2x faster; all animations remain finite. */
+#fr-intro:before{animation:fr-intro-grid 19.17s cubic-bezier(.16,.75,.25,1) both}
+#fr-intro:after{animation:fr-sweep 4.33s 1.67s cubic-bezier(.2,.7,.2,1) both}
+.fr-intro-hud{animation:fr-hud-in 1.5s .67s both}
+.fr-intro-mark{animation:fr-mark-in 2.33s 1.5s cubic-bezier(.16,.85,.24,1) both}
+.fr-intro-mark:before{animation:fr-mark-frame 2s 2.67s ease-out both}
+.fr-intro-mark:after{animation:fr-mark-frame 2.33s 3.17s ease-out both}
+.fr-intro-overline{animation:fr-word-in 1.5s .67s both}
+.fr-intro-name{animation:fr-word-in 1.67s 4.33s both}
+.fr-intro-sub{animation:fr-word-in 1.67s 6.5s both}
+.fr-intro-tagline{animation:fr-word-in 1.83s 8.67s both}
+.fr-intro-footnote{animation:fr-word-in 1.67s 11.67s both}
+.fr-intro-loading span{animation:fr-intro-load 12.8s 1.83s cubic-bezier(.18,.65,.22,1) forwards}
 @keyframes fr-intro-load{0%{transform:scaleX(0)}12%{transform:scaleX(.08)}35%{transform:scaleX(.32)}62%{transform:scaleX(.64)}84%{transform:scaleX(.88)}100%{transform:scaleX(1)}}
 @media(prefers-reduced-motion:reduce){
  #fr-intro:before,#fr-intro:after,.fr-intro-hud,.fr-intro-mark,.fr-intro-mark:before,.fr-intro-mark:after,.fr-intro-overline,.fr-intro-name,.fr-intro-sub,.fr-intro-tagline,.fr-intro-footnote,.fr-intro-loading span{animation:none!important}
