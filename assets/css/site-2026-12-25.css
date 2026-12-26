@@ -412,3 +412,9 @@ a:focus-visible,button:focus-visible,summary:focus-visible{
   html{scroll-behavior:auto}
   .navlinks a,.navlinks a:after,.nav-cta,.btn{transition:none!important}
 }
+
+
+/* Four confirmed 2027 schedule cards: balanced at every breakpoint. */
+.roadmap.race-schedule{grid-template-columns:repeat(4,minmax(0,1fr))}
+@media(max-width:850px){.roadmap.race-schedule{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.roadmap.race-schedule{grid-template-columns:1fr}}
