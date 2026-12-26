@@ -170,7 +170,7 @@ footer{border-top-color:rgba(0,207,255,.22)}
 }
 
 /* 15-second entrance: reveal pacing is 1.2x faster; all animations remain finite. */
-#fr-intro:before{animation:fr-intro-grid 19.17s cubic-bezier(.16,.75,.25,1) both}
+#fr-intro:before{animation:fr-intro-grid 12.5s cubic-bezier(.16,.75,.25,1) both}
 #fr-intro:after{animation:fr-sweep 4.33s 1.67s cubic-bezier(.2,.7,.2,1) both}
 .fr-intro-hud{animation:fr-hud-in 1.5s .67s both}
 .fr-intro-mark{animation:fr-mark-in 2.33s 1.5s cubic-bezier(.16,.85,.24,1) both}
