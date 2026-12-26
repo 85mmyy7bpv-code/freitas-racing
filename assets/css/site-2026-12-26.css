@@ -828,3 +828,15 @@ main>.section:nth-of-type(even){background:linear-gradient(180deg,#0b0e12 0%,#11
 @keyframes fr-home-art-in{from{opacity:0;transform:translateX(24px) scale(.985);filter:blur(5px)}to{opacity:1;transform:translateX(0) scale(1);filter:blur(0)}}
 @media(max-width:800px){.sponsors{grid-template-columns:repeat(2,minmax(0,1fr))!important}#partners{padding-top:90px;padding-bottom:90px}.section:after{width:calc(100% - 20px)}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto} [data-reveal],.hero-copy,.hero-art,.sponsor,.stat,.card,.result,.application-card{animation:none!important;transition:none!important;filter:none!important;transform:none!important}}
+
+/* TITANIUM PARTNER WALL — cleaner authentic logo presentation */
+#partners .partner-showcase{margin-bottom:clamp(28px,4vw,54px)}
+#partners .sponsors{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:clamp(14px,2vw,24px)!important}
+#partners .sponsor{position:relative;min-height:clamp(190px,20vw,260px)!important;padding:clamp(22px,3vw,38px)!important;overflow:hidden;border:1px solid rgba(174,183,193,.2)!important;border-radius:8px!important;background:linear-gradient(155deg,#20252B 0%,#171b20 48%,#0b0e12 100%)!important;box-shadow:inset 0 1px 0 rgba(237,241,245,.055),0 18px 44px rgba(0,0,0,.22)!important}
+#partners .sponsor:after{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 28%,rgba(237,241,245,.025) 50%,transparent 72%);pointer-events:none}
+#partners .sponsor img{width:min(100%,250px)!important;max-height:82px!important;filter:grayscale(0)!important;brightness:1!important;drop-shadow:none!important;object-fit:contain!important}
+#partners .sponsor:hover img{filter:brightness(1.06)!important;transform:translateY(-2px)!important}
+#partners .sponsor-num{letter-spacing:.14em!important;font-size:9px!important;color:#AEB7C1!important}
+#partners .sponsor small{font-size:10px!important;color:#626B75!important;letter-spacing:.07em!important}
+@media(max-width:800px){#partners .sponsors{grid-template-columns:repeat(2,minmax(0,1fr))!important}}
+@media(max-width:480px){#partners .sponsors{grid-template-columns:1fr!important}#partners .sponsor{min-height:170px!important}}
