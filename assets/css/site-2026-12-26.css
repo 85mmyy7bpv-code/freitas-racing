@@ -118,3 +118,34 @@ footer{border-top-color:rgba(0,207,255,.22)}
 .footer-hours strong{flex:none;color:#00cfff;font-size:clamp(25px,4vw,38px);letter-spacing:-.04em}
 .footer-hours span{max-width:440px;color:#9eafbc;font-size:11px;line-height:1.7;letter-spacing:.08em;text-transform:uppercase}
 @media(max-width:560px){.footer-dedication{margin:30px 0 26px;padding:25px 21px}.footer-hours{align-items:flex-start;flex-direction:column;gap:6px}}
+
+
+/* Cinematic FR entrance sequence */
+#fr-intro{background:radial-gradient(ellipse at 50% 48%,rgba(0,207,255,.16),transparent 26rem),linear-gradient(145deg,#03070b 0%,#07121b 52%,#020509 100%)}
+#fr-intro:before{inset:-35%;opacity:.8;background:linear-gradient(90deg,transparent 49.8%,rgba(0,207,255,.11) 50%,transparent 50.2%),linear-gradient(rgba(0,207,255,.045) 1px,transparent 1px),linear-gradient(90deg,rgba(0,207,255,.045) 1px,transparent 1px);background-size:auto,58px 58px,58px 58px;mask-image:radial-gradient(ellipse at center,#000 8%,transparent 72%);transform:perspective(500px) rotateX(58deg) scale(1.8);animation:fr-intro-grid 3.1s ease-out both}
+#fr-intro:after{height:2px;animation:fr-sweep 1.5s .35s ease-out both}
+.fr-intro-inner{gap:13px;width:min(90vw,620px)}
+.fr-intro-hud{position:absolute;left:clamp(18px,4vw,54px);right:clamp(18px,4vw,54px);display:flex;justify-content:space-between;gap:16px;color:rgba(169,215,231,.48);font-size:9px;font-weight:850;letter-spacing:.2em}
+.fr-intro-hud-top{top:clamp(20px,4vw,48px)}
+.fr-intro-hud-bottom{bottom:clamp(22px,4vw,48px);color:rgba(0,207,255,.68)}
+.fr-intro-hud i,.fr-intro-overline span{display:inline-block;width:6px;height:6px;margin:0 7px 1px;border-radius:50%;background:#00cfff;box-shadow:0 0 12px #00cfff}
+.fr-intro-overline{color:#85eaff;font-size:9px;font-weight:900;letter-spacing:.3em;animation:fr-word-in .6s .1s both}
+.fr-intro-mark{position:relative;width:clamp(108px,17vw,142px);height:clamp(108px,17vw,142px);border:1px solid rgba(0,207,255,.8);background:linear-gradient(145deg,rgba(0,207,255,.12),rgba(255,255,255,.015));clip-path:polygon(0 0,78% 0,100% 22%,100% 100%,22% 100%,0 78%);box-shadow:0 0 0 8px rgba(0,207,255,.035),0 0 80px rgba(0,207,255,.2);animation:fr-mark-in .85s cubic-bezier(.2,.8,.2,1) both}
+.fr-intro-mark span{font-size:clamp(52px,8vw,70px);font-style:italic;letter-spacing:-.15em;text-shadow:0 0 26px rgba(0,207,255,.3)}
+.fr-intro-mark i{position:absolute;inset:9px;border:1px solid rgba(255,255,255,.1);clip-path:inherit}
+.fr-intro-name{font-size:clamp(25px,5vw,43px);letter-spacing:.22em;animation:fr-word-in .65s .28s both}
+.fr-intro-name em{color:#00cfff;font-style:normal}
+.fr-intro-sub{color:#9ab0bf;font-size:10px;letter-spacing:.32em;animation:fr-word-in .65s .42s both}
+.fr-intro-sub b{color:#00cfff}
+.fr-intro-tagline{margin-top:10px;color:#dcebf2;font-size:10px;font-weight:900;letter-spacing:.2em;animation:fr-word-in .65s .58s both}
+.fr-intro-tagline strong{color:#00cfff}
+.fr-intro-loading{width:min(270px,65vw);height:2px;margin-top:9px;overflow:hidden;background:rgba(157,205,222,.15)}
+.fr-intro-loading span{display:block;width:100%;height:100%;background:linear-gradient(90deg,transparent,#00cfff,#e6fbff);transform:scaleX(0);transform-origin:left;animation:fr-intro-load 2.65s .12s cubic-bezier(.3,.6,.2,1) forwards}
+.fr-intro-footnote{color:rgba(160,193,208,.55);font-size:8px;font-weight:800;letter-spacing:.22em;animation:fr-word-in .65s .72s both}
+.fr-intro-footnote b{color:#00cfff}
+.fr-intro-skip{border-color:rgba(0,207,255,.35);background:rgba(2,8,13,.45);backdrop-filter:blur(10px)}
+.fr-intro-skip span{color:#00cfff;margin-left:7px}
+@keyframes fr-intro-grid{from{opacity:0;transform:perspective(500px) rotateX(58deg) scale(2.2)}to{opacity:.8;transform:perspective(500px) rotateX(58deg) scale(1.8)}}
+@keyframes fr-intro-load{to{transform:scaleX(1)}}
+@media(max-width:560px){.fr-intro-hud{font-size:7px;letter-spacing:.12em}.fr-intro-name{letter-spacing:.15em}.fr-intro-sub{letter-spacing:.22em}.fr-intro-tagline{font-size:8px;letter-spacing:.13em}.fr-intro-footnote{font-size:7px;letter-spacing:.13em}.fr-intro-skip{right:16px;bottom:18px}}
+@media(prefers-reduced-motion:reduce){#fr-intro:before,.fr-intro-overline,.fr-intro-mark,.fr-intro-name,.fr-intro-sub,.fr-intro-tagline,.fr-intro-footnote,.fr-intro-loading span{animation:none!important}.fr-intro-loading span{transform:scaleX(1)}}
