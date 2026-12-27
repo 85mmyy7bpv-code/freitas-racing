@@ -49,7 +49,8 @@ for(const ref of [...media.matchAll(/\b(?:href|src)=["']([^"']+)["']/gi)].map(m=
     if(local){const target=path.resolve(root,local);if(!target.startsWith(root+path.sep)||!fs.existsSync(target))fail("Media kit missing local target: "+ref)}
   }
 }
-const stylesheetLinks=[...html.matchAll(/<link\b[^>]*>/gi)].filter(m=>/\brel=["']stylesheet["']/i.test(m[0]));
+const activeDocumentHtml=html.replace(/<noscript>[\s\S]*?<\/noscript>/gi,"");
+const stylesheetLinks=[...activeDocumentHtml.matchAll(/<link\b[^>]*>/gi)].filter(m=>/\brel=["']stylesheet["']/i.test(m[0]));
 const externalCss=stylesheetLinks.map(m=>m[0].match(/\bhref=["']([^"']+)["']/i)?.[1]).filter(Boolean);
 if(stylesheetLinks.length!==2||externalCss.length!==2||!externalCss.includes("assets/css/site-2026-12-25.css")||!externalCss.includes("assets/css/site-2026-12-26.css"))fail("Homepage should load the base stylesheet and the additive 2026-12-26 visual layer exactly once each");else ok("Base stylesheet and additive visual layer are both linked exactly once");
 if(!html.includes('rel="preload" href="assets/css/site-2026-12-25.css" as="style"'))fail("Homepage stylesheet is not preloaded");else ok("Main stylesheet is preloaded");
