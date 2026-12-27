@@ -857,3 +857,27 @@ main>.section:nth-of-type(even){background:linear-gradient(180deg,#0b0e12 0%,#11
 #partners .sponsor small{font-size:10px!important;color:#626B75!important;letter-spacing:.07em!important}
 @media(max-width:800px){#partners .sponsors{grid-template-columns:repeat(2,minmax(0,1fr))!important}}
 @media(max-width:480px){#partners .sponsors{grid-template-columns:1fr!important}#partners .sponsor{min-height:170px!important}}
+
+
+/* FINAL OVERRIDE — keep the uploaded city wallpaper visible on the homepage */
+main > section.hero.wrap{
+  background-color:#05090e!important;
+  background-image:
+    linear-gradient(90deg,rgba(3,7,12,.88) 0%,rgba(3,7,12,.66) 48%,rgba(3,7,12,.38) 100%),
+    linear-gradient(180deg,rgba(3,7,12,.12),rgba(3,7,12,.56)),
+    url("../freitas-racing-city-wallpaper-sharpened.webp")!important;
+  background-size:cover!important;
+  background-position:center 43%!important;
+  background-repeat:no-repeat!important;
+}
+@media(max-width:800px){
+  main > section.hero.wrap{
+    background-image:
+      linear-gradient(180deg,rgba(3,7,12,.58),rgba(3,7,12,.82)),
+      url("../freitas-racing-city-wallpaper-sharpened.webp")!important;
+    background-position:54% center!important;
+  }
+}
+@media(max-width:560px){
+  main > section.hero.wrap{background-position:52% center!important}
+}
