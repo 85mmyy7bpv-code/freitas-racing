@@ -881,3 +881,32 @@ main > section.hero.wrap{
 @media(max-width:560px){
   main > section.hero.wrap{background-position:52% center!important}
 }
+
+
+/* HOMEPAGE WALLPAPER — replace the plain black page background */
+html,body{background-color:#080a0d!important}
+body{
+  background-image:
+    linear-gradient(rgba(5,8,12,.72),rgba(5,8,12,.78)),
+    url("../freitas-racing-city-wallpaper-sharpened.webp")!important;
+  background-size:cover!important;
+  background-position:center center!important;
+  background-repeat:no-repeat!important;
+  background-attachment:fixed!important;
+}
+/* Let the wallpaper show through the page instead of opaque black section bands. */
+main>.section,
+main>.section:nth-of-type(even){
+  background:transparent!important;
+}
+main>.section:before,
+main>.section:after{pointer-events:none}
+@media(max-width:800px){
+  body{
+    background-image:
+      linear-gradient(rgba(5,8,12,.68),rgba(5,8,12,.78)),
+      url("../freitas-racing-city-wallpaper-sharpened.webp")!important;
+    background-position:center center!important;
+    background-attachment:scroll!important;
+  }
+}
