@@ -50,9 +50,10 @@ for(const ref of [...media.matchAll(/\b(?:href|src)=["']([^"']+)["']/gi)].map(m=
   }
 }
 const activeDocumentHtml=html.replace(/<noscript>[\s\S]*?<\/noscript>/gi,"");
-const stylesheetLinks=[...activeDocumentHtml.matchAll(/<link\b[^>]*>/gi)].filter(m=>/\brel=["']stylesheet["']/i.test(m[0]));
-const externalCss=stylesheetLinks.map(m=>m[0].match(/\bhref=["']([^"']+)["']/i)?.[1]).filter(Boolean);
-if(stylesheetLinks.length!==2||externalCss.length!==2||!externalCss.includes("assets/css/site-2026-12-25.css")||!externalCss.includes("assets/css/site-2026-12-26.css"))fail("Homepage should load the base stylesheet and the additive 2026-12-26 visual layer exactly once each");else ok("Base stylesheet and additive visual layer are both linked exactly once");
+const activeStylesheetHrefs=[...activeDocumentHtml.matchAll(/<link\b(?=[^>]*\brel=["']stylesheet["'])[^>]*\bhref=["']([^"']+)["'][^>]*>/gi)].map(m=>m[1]);
+const baseCssCount=activeStylesheetHrefs.filter(href=>href==="assets/css/site-2026-12-25.css").length;
+const visualCssCount=activeStylesheetHrefs.filter(href=>href==="assets/css/site-2026-12-26.css").length;
+if(baseCssCount!==1||visualCssCount!==1)fail("Homepage should load the base stylesheet and the additive 2026-12-26 visual layer exactly once each (found base: "+baseCssCount+", visual: "+visualCssCount+")");else ok("Base stylesheet and additive visual layer are both linked exactly once");
 if(!html.includes('rel="preload" href="assets/css/site-2026-12-25.css" as="style"'))fail("Homepage stylesheet is not preloaded");else ok("Main stylesheet is preloaded");
 if(!/rel="stylesheet" href="assets\/css\/site-2026-12-25\.css" media="print" onload="this\.media='all'"/.test(html))fail("Main stylesheet is still render-blocking");else ok("Main stylesheet is applied asynchronously after preload");
 if(!html.includes('<noscript><style>@import url("assets/css/site-2026-12-25.css");</style></noscript>'))fail("No-JavaScript stylesheet fallback is missing");else ok("No-JavaScript stylesheet fallback is present");
