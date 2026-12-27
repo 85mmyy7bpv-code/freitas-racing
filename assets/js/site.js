@@ -83,18 +83,29 @@
 
   const progress = document.getElementById('fr-progress');
   let ticking = false;
+  let maxScroll = 0;
+
+  // Read document geometry only when layout may change, never in the scroll frame.
+  const refreshScrollRange = () => {
+    maxScroll = Math.max(0, document.documentElement.scrollHeight - window.innerHeight);
+    updateProgress();
+  };
+
   const updateProgress = () => {
     if (!progress) return;
-    const max = document.documentElement.scrollHeight - window.innerHeight;
-    const amount = max > 0 ? (window.scrollY / max) * 100 : 0;
-    progress.style.width = amount.toFixed(2) + '%';
+    const amount = maxScroll > 0 ? Math.min(1, Math.max(0, window.scrollY / maxScroll)) : 0;
+    progress.style.transform = 'scaleX(' + amount + ')';
     ticking = false;
   };
+
   window.addEventListener('scroll', () => {
     if (!ticking) {
       ticking = true;
       window.requestAnimationFrame(updateProgress);
     }
   }, { passive: true });
-  updateProgress();
+
+  window.addEventListener('resize', refreshScrollRange, { passive: true });
+  window.addEventListener('load', refreshScrollRange, { once: true });
+  refreshScrollRange();
 })();
