@@ -968,3 +968,13 @@ main,main>.section,main>.section:nth-of-type(even){
 #fr-intro .fr-intro-mark i{
   border-color:rgba(174,183,193,.18)!important;
 }
+
+
+/* CONTACT EMAIL AVAILABILITY NOTICE — high-contrast readable white text */
+.contact-links .contact-availability{
+  color:#EDF1F5!important;
+  opacity:1!important;
+  font-weight:600!important;
+  line-height:1.7!important;
+  text-shadow:0 1px 8px rgba(0,0,0,.45)!important;
+}
