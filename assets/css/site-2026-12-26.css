@@ -910,3 +910,32 @@ main>.section:after{pointer-events:none}
     background-attachment:scroll!important;
   }
 }
+
+
+/* WALLPAPER FIX — paint the image on the root canvas so it remains visible
+   behind every section, including pages scrolled below the hero. */
+html{
+  background-color:#080a0d!important;
+  background-image:
+    linear-gradient(rgba(5,8,12,.66),rgba(5,8,12,.74)),
+    url("../freitas-racing-city-wallpaper-sharpened.webp")!important;
+  background-size:cover!important;
+  background-position:center center!important;
+  background-repeat:no-repeat!important;
+  background-attachment:fixed!important;
+}
+body{
+  background:transparent!important;
+}
+main,main>.section,main>.section:nth-of-type(even){
+  background-color:transparent!important;
+}
+@media(max-width:800px){
+  html{
+    background-image:
+      linear-gradient(rgba(5,8,12,.62),rgba(5,8,12,.76)),
+      url("../freitas-racing-city-wallpaper-sharpened.webp")!important;
+    background-position:center center!important;
+    background-attachment:scroll!important;
+  }
+}
