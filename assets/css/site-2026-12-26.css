@@ -1085,3 +1085,5 @@ main,main>.section,main>.section:nth-of-type(even){
 
 /* High-contrast keyboard focus for links and interactive controls. */
 a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,summary:focus-visible,[tabindex]:focus-visible{outline:3px solid #b8f4ff;outline-offset:4px;box-shadow:0 0 0 2px #06131b;border-radius:3px}
+
+.section .kicker,.section .tag,.section .result-label,.section .partner-proofline,.section .marquee-caption,.driver-overview .overview-grid span,.driver-overview .overview-status{text-transform:none!important;letter-spacing:.045em!important}.section .section-intro,.section p,.section li,.results-ledger,.tracker-note{text-transform:none!important}
