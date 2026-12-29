@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#070c13">
+<meta name="description" content="Ask questions about the published Freitas Racing driver profile, planned 2027 schedule and documented results. Answers are limited to information published on the site.">
+<link rel="canonical" href="https://masonfreitasdev.github.io/freitas-racing/race-guide.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Freitas Racing">
+<meta property="og:title" content="Freitas Racing | Race Record Guide">
+<meta property="og:description" content="A source-grounded Q&A guide to Mason Freitas #119, the planned 2027 schedule and the published racing record.">
+<meta property="og:url" content="https://masonfreitasdev.github.io/freitas-racing/race-guide.html">
+<title>Freitas Racing | Race Record Guide</title>
+<style>
+:root{color-scheme:dark;--bg:#070c13;--panel:#101a25;--line:rgba(130,190,215,.2);--cyan:#42d9ff;--ink:#f3f7fa;--muted:#aab8c4}
+*{box-sizing:border-box}html{background:var(--bg);scroll-behavior:smooth}body{margin:0;background:radial-gradient(ellipse at 80% 0%,rgba(0,207,255,.1),transparent 38rem),var(--bg);color:var(--ink);font:16px/1.7 Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif}
+a{color:#8be9ff;text-underline-offset:4px}a:hover{color:#fff}a:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid var(--cyan);outline-offset:3px}
+header,footer{border-color:var(--line);border-style:solid}header{border-width:0 0 1px;padding:18px max(22px,calc((100vw - 1080px)/2));display:flex;justify-content:space-between;align-items:center;gap:20px}footer{border-width:1px 0 0;padding:22px max(22px,calc((100vw - 1080px)/2));color:var(--muted);font-size:13px}
+.brand{font-weight:900;letter-spacing:.14em;color:var(--ink);text-decoration:none}.brand b{color:var(--cyan)}nav{display:flex;gap:18px;flex-wrap:wrap;font-size:13px}nav a{color:var(--muted)}
+main{width:min(900px,calc(100% - 40px));margin:0 auto;padding:56px 0 76px}.crumb{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--cyan)}h1{font-size:clamp(38px,7vw,68px);line-height:1.03;letter-spacing:-.055em;margin:14px 0 20px}h2{font-size:24px;line-height:1.2;margin:0 0 12px}.lead{font-size:19px;color:#d1dce5;max-width:72ch}.muted{color:var(--muted)}
+.panel{background:linear-gradient(145deg,rgba(16,29,41,.94),rgba(7,13,20,.96));border:1px solid var(--line);padding:clamp(18px,4vw,28px);border-radius:8px;margin:24px 0}
+.eyebrow{font-size:11px;letter-spacing:.14em;font-weight:900;color:var(--cyan);text-transform:uppercase}.search-row{display:flex;gap:10px;margin:18px 0 12px}.search-row input{min-width:0;flex:1;padding:14px 15px;border:1px solid var(--line);border-radius:5px;background:#08121c;color:var(--ink);font:inherit}.search-row button,.prompt{border:1px solid var(--cyan);border-radius:5px;background:rgba(66,217,255,.08);color:#baf3ff;padding:11px 15px;font:inherit;font-weight:750;cursor:pointer}.search-row button{background:var(--cyan);color:#041018}.prompts{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}.prompt{font-size:13px}.answer{min-height:150px;margin-top:22px;padding:20px;border:1px solid var(--line);background:rgba(7,15,23,.72);border-radius:6px}.answer h2{font-size:20px}.answer p{color:#d1dce5}.answer ul{padding-left:20px;color:#d1dce5}.sources{display:flex;flex-wrap:wrap;gap:14px;margin-top:16px;font-size:13px}.disclaimer{border-left:3px solid var(--cyan);padding:12px 16px;background:rgba(66,217,255,.07);color:#d4e3ec}.small{font-size:13px;color:var(--muted)}
+@media(max-width:650px){header{align-items:flex-start;flex-direction:column}nav{gap:12px}main{padding-top:38px}.search-row{flex-direction:column}.search-row button{width:100%}}
+</style>
+</head>
+<body>
+<header><a class="brand" href="/freitas-racing/">FREITAS <b>RACING</b> · #119</a><nav aria-label="Main navigation"><a href="/freitas-racing/">Home</a><a href="driver.html">Driver</a><a href="results.html">Results</a><a href="schedule.html">Schedule</a><a href="partners.html">Partners</a><a href="faq.html">FAQ</a><a href="updates.html">Updates</a><a href="contact.html">Contact</a></nav></header>
+<main>
+<div class="crumb">Freitas Racing / Race record guide</div>
+<div class="eyebrow">SITE-GROUNDED Q&amp;A</div>
+<h1>Ask about the racing program.</h1>
+<p class="lead">Ask a question about Mason Freitas #119, the planned 2027 race schedule or the published racing record. This guide answers from the information currently published on this website—not guesses or outside assumptions.</p>
+<section class="panel" aria-labelledby="ask-heading">
+<h2 id="ask-heading">What would you like to know?</h2>
+<form id="question-form">
+<div class="search-row"><input id="question" type="search" maxlength="240" placeholder="e.g. Which 2027 races are planned?" aria-label="Ask a question about Freitas Racing" required><button type="submit">Ask question</button></div>
+</form>
+<div class="eyebrow">Try asking</div>
+<div class="prompts">
+<button class="prompt" type="button" data-question="What races are planned for 2027?">2027 planned races</button>
+<button class="prompt" type="button" data-question="Which results are verified?">Verified results</button>
+<button class="prompt" type="button" data-question="What class and machine are planned?">RS1 Stock plan</button>
+<button class="prompt" type="button" data-question="Who are the current sponsors?">Team partners</button>
+<button class="prompt" type="button" data-question="Where can I find team updates?">Latest updates</button>
+</div>
+<div class="answer" id="answer" aria-live="polite" aria-atomic="true">
+<div class="eyebrow">READY WHEN YOU ARE</div><h2>Ask a question to get started.</h2><p class="muted">Answers include links to the relevant pages so you can check the source details.</p>
+</div>
+<p class="small">Coverage is limited to the published driver profile, schedule, results, partners, FAQ and updates pages. If a detail is not published or confirmed, this guide will say so.</p>
+</section>
+<p class="disclaimer"><strong>Accuracy note:</strong> Planned dates are not guarantees of attendance. The 2026 season summary and podium mention are team-reported; no event-level result is currently marked as independently verified in the results archive.</p>
+</main>
+<footer>Freitas Racing · Mason Freitas #119 · Galt, Northern California · <a href="/freitas-racing/">Return to homepage</a></footer>
+<script>
+(function(){
+ const form=document.getElementById("question-form");
+ const input=document.getElementById("question");
+ const output=document.getElementById("answer");
+ const sources={
+  schedule:'<a href="schedule.html">2027 race schedule</a>',
+  results:'<a href="results.html">Racing results archive</a>',
+  driver:'<a href="driver.html">Driver profile</a>',
+  partners:'<a href="partners.html">Partner directory</a>',
+  updates:'<a href="updates.html">Team updates</a>',
+  contact:'<a href="contact.html">Contact page</a>'
+ };
+ function show(title,body,links){
+  output.innerHTML='<div class="eyebrow">PUBLISHED SITE INFORMATION</div><h2>'+title+'</h2>'+body+'<div class="sources"><strong>Sources:</strong> '+links.join(' · ')+'</div>';
+ }
+ function answer(raw){
+  const q=raw.toLowerCase().replace(/[^a-z0-9\s-]/g,' ');
+  if(!q.trim()){show('Enter a question','<p>Please type a question about the published Freitas Racing information.</p>',[sources.driver]);return;}
+  if(/schedule|race date|race dates|when.*race|planned race|2027.*race|race.*2027/.test(q)){
+   show('2027 races currently listed','<p>The current team schedule lists three planned race weekends at Prairie City State Vehicular Recreation Area (SVRA) in Rancho Cordova, California:</p><ul><li><strong>Race 1:</strong> Not attending.</li><li><strong>Race 2:</strong> June 4–5, 2027.</li><li><strong>Race 3:</strong> July 9–10, 2027.</li><li><strong>Race 4:</strong> September 17–18, 2027.</li></ul><p>These are planned dates, not a guarantee of attendance. Dates and venue details may change.</p>',[sources.schedule,sources.updates]);return;
+  }
+  if(/verif|official result|podium|finish|race result|result archive|what results/.test(q)){
+   show('What is verified in the results archive?','<p>The archive currently contains one <strong>team-reported 2026 NorCal SxS season summary</strong>. It says the season was completed and one podium finish was reported by the team.</p><p><strong>No event-level result is currently marked as independently verified.</strong> The specific event, class, date and official finishing position remain pending. The Instagram profile link is not treated as proof of that specific podium.</p>',[sources.results,sources.updates]);return;
+  }
+  if(/class|rs1|machine|vehicle|rzr|build|car/.test(q)){
+   show('Planned machine and class','<p>The published plan is a <strong>2018 Polaris RZR RS1</strong> for the <strong>RS1 Stock</strong> class. The build, setup and final readiness remain in preparation; the website does not describe the machine as race-ready.</p>',[sources.driver,sources.results]);return;
+  }
+  if(/sponsor|partner|supporter|who.*support|company/.test(q)){
+   show('Published team partners','<p>The partner directory lists nine 2027 sponsor partners: Maxxis, Action Offroad, AMSOIL, HMF Racing, Focus X, Blud Lubricants, SPR Gear, Spider Graphix and CT Race Worx. Andy Rocha Trucking is listed separately as a team supporter.</p><p>Partner recognition and promotional deliverables remain subject to each organization’s agreement.</p>',[sources.partners,sources.contact]);return;
+  }
+  if(/update|announcement|instagram|news|latest/.test(q)){
+   show('Where to find team updates','<p>Dated team notices and announcements are published on the Updates page. Photos and videos are also shared through <a href="https://www.instagram.com/masonfreitas119/" target="_blank" rel="noopener noreferrer">@masonfreitas119 on Instagram</a>.</p>',[sources.updates,sources.driver]);return;
+  }
+  if(/contact|email|inquir|apply|application/.test(q)){
+   show('Contacting Freitas Racing','<p>Business, media and general inquiries are handled through the Contact page. Sponsor applications and partnership discussions include parent/guardian involvement. An inquiry does not guarantee a partnership.</p>',[sources.contact,sources.partners]);return;
+  }
+  if(/who.*mason|who.*driver|age|where.*based|galt|background|started/.test(q)){
+   show('Driver profile','<p>Mason Freitas is a 15-year-old Northern California side-by-side racer based in Galt, California, and the driver behind Freitas Racing #119. The profile states that he began competing in 2024 and completed the 2026 NorCal SxS season.</p>',[sources.driver,sources.results]);return;
+  }
+  show('That detail is not in the published site information','<p>I can’t answer that from the currently published Freitas Racing pages. To avoid inventing details, this guide only responds when it finds a supported topic. Check the schedule, results and updates pages, or send the team a question.</p>',[sources.schedule,sources.results,sources.updates,sources.contact]);
+ }
+ form.addEventListener('submit',function(event){event.preventDefault();answer(input.value);});
+ document.querySelectorAll('[data-question]').forEach(function(button){button.addEventListener('click',function(){input.value=button.getAttribute('data-question');answer(input.value);});});
+})();
+</script>
+</body>
+</html>
