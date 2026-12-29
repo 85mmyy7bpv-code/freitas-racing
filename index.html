@@ -154,7 +154,28 @@
 @media(max-width:760px){.homepage-proof-four{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:460px){.homepage-proof-four{grid-template-columns:1fr}}
 </style>
-</head>
+<style id="fr-intro-tech-overrides">
+#fr-intro{background:radial-gradient(ellipse at 50% 42%,rgba(10,63,83,.42),transparent 42%),linear-gradient(135deg,#05090e 0%,#08131d 52%,#03070b 100%);isolation:isolate;overflow:hidden}
+#fr-intro:before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background-image:linear-gradient(rgba(66,217,255,.075) 1px,transparent 1px),linear-gradient(90deg,rgba(66,217,255,.075) 1px,transparent 1px);background-size:46px 46px;mask-image:linear-gradient(transparent,black 18%,black 82%,transparent);opacity:.65}
+#fr-intro:after{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:repeating-linear-gradient(0deg,transparent 0 3px,rgba(255,255,255,.018) 4px);mix-blend-mode:screen}
+#fr-intro .fr-intro-inner{position:relative;padding:clamp(30px,5vw,64px);border:1px solid rgba(66,217,255,.28);background:linear-gradient(145deg,rgba(9,23,34,.82),rgba(4,10,16,.72));box-shadow:0 0 0 7px rgba(66,217,255,.025),0 24px 90px rgba(0,0,0,.5),inset 0 0 55px rgba(66,217,255,.045);backdrop-filter:blur(12px)}
+#fr-intro .fr-intro-inner:before,#fr-intro .fr-intro-inner:after{content:"";position:absolute;width:34px;height:34px;border-color:#42d9ff;border-style:solid;pointer-events:none}
+#fr-intro .fr-intro-inner:before{top:-1px;left:-1px;border-width:2px 0 0 2px}
+#fr-intro .fr-intro-inner:after{right:-1px;bottom:-1px;border-width:0 2px 2px 0}
+#fr-intro .fr-intro-overline{color:#75dff7;letter-spacing:.24em;font-size:10px}
+#fr-intro .fr-intro-mark{filter:drop-shadow(0 0 22px rgba(66,217,255,.32))}
+#fr-intro .fr-intro-name{letter-spacing:-.055em;text-shadow:0 0 34px rgba(66,217,255,.14)}
+#fr-intro .fr-intro-name em{color:#42d9ff}
+#fr-intro .fr-intro-sub{color:#c0d2df;letter-spacing:.18em;text-transform:uppercase;font-size:10px}
+#fr-intro .fr-intro-footnote{color:#83a6b9;font-size:9px;letter-spacing:.2em;text-transform:uppercase}
+#fr-intro .fr-intro-footnote span{color:#42d9ff;padding:0 8px}
+#fr-intro .fr-intro-hud{color:#8da9b9;font-size:9px;letter-spacing:.16em;text-transform:uppercase}
+#fr-intro .fr-intro-hud i{display:inline-block;width:6px;height:6px;margin:0 5px;border-radius:50%;background:#42d9ff;box-shadow:0 0 12px #42d9ff}
+#fr-intro .fr-intro-loading{background:rgba(66,217,255,.12)}
+#fr-intro .fr-intro-loading span{background:linear-gradient(90deg,#167b9a,#42d9ff);box-shadow:0 0 14px rgba(66,217,255,.7)}
+#fr-intro .fr-intro-skip{border:1px solid rgba(66,217,255,.35);background:rgba(4,12,19,.75);color:#c8eefa;letter-spacing:.12em;text-transform:uppercase}
+@media(max-width:600px){#fr-intro .fr-intro-inner{margin:0 18px;padding:34px 20px}#fr-intro .fr-intro-hud{font-size:8px;letter-spacing:.08em}}
+</style></head>
 <body class="js-motion">
 
 <div id="fr-progress" aria-hidden="true"></div>
@@ -280,11 +301,10 @@
     <div class="fr-intro-mark" aria-hidden="true"><span>FR</span><i></i></div>
     <div class="fr-intro-name">Freitas <em>Racing</em></div>
     <div class="fr-intro-sub">Mason Freitas · Driver #119</div>
-    <div class="fr-intro-tagline">A website built by <strong>a 15-year-old boy.</strong></div>
     <div class="fr-intro-loading"><span></span></div>
-    <div class="fr-intro-footnote">One kid's idea · built from the ground up</div>
+    <div class="fr-intro-footnote">NORCAL SXS <span>·</span> DRIVER PROFILE <span>·</span> 2027 PROGRAM</div>
   </div>
-  <div class="fr-intro-hud fr-intro-hud-bottom"><span>FR—119—CA</span><span>Designed &amp; built by a 15-year-old</span></div>
+  <div class="fr-intro-hud fr-intro-hud-bottom"><span>FR—119—CA</span><span>RACE HISTORY / NEXT CHAPTER</span></div>
 </div>
 
 <footer class="wrap"><div class="footer-top"><div><div class="kicker">Driver portfolio</div><div class="footer-title">Mason Freitas #119</div></div><div class="footer-links"><a href="#top">Back to top ↑</a><a href="results.html">Race record</a><a href="schedule.html">Schedule</a><a href="partners.html">Partners</a><a href="contact.html">Contact</a><a href="updates.html">Updates</a><a href="media-library.html">Media library</a><a href="race-guide.html">Race guide</a><a href="mailto:freitasracing.team@gmail.com">Email</a><a href="https://www.instagram.com/masonfreitas119/" target="_blank" rel="noopener noreferrer">Instagram</a></div></div><div class="media-kit"><div><strong>Freitas Racing partner overview</strong><span>Driver profile, 2027 program, partner network and contact information</span></div><div class="media-kit-actions"><a href="media-kit.html">Partner overview</a><a href="assets/documents/freitas-racing-sponsor-media-kit.pdf" download>Download partner overview PDF</a></div></div>
