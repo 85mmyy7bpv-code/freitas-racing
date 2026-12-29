@@ -1,1 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 150" role="img" aria-labelledby="t"><title>Blud Lubricants wordmark</title><path d="M18 20H582V130H18Z" fill="#07111a"/><path d="M26 28H574V122H26Z" fill="none" stroke="#a9d84d" stroke-width="4"/><text x="300" y="94" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-size="92" font-weight="900" font-style="italic" letter-spacing="-5" fill="#fff">BLUD</text><text x="300" y="139" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-size="22" font-weight="800" letter-spacing="7" fill="#a9d84d">LUBRICANTS</text></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 150" role="img" aria-labelledby="title desc">
+<title id="title">Blud Lubricants official logo</title>
+<desc id="desc">Official color logo supplied by Blud Lubricants.</desc>
+<image href="https://www.bludlubricants.com/cdn/shop/files/Blud-Corporate-Logo-Color.svg?v=1796773596" x="0" y="0" width="600" height="150" preserveAspectRatio="xMidYMid meet"/>
+</svg>
