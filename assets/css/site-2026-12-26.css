@@ -996,3 +996,20 @@ main,main>.section,main>.section:nth-of-type(even){
 @keyframes fr-sponsor-scroll{from{transform:translateX(0)}to{transform:translateX(-50%)}}
 @media(max-width:600px){.sponsor-marquee{margin-inline:-8px}.sponsor-mark{width:190px;height:78px;margin:0 9px}.sponsor-mark img{max-height:52px}.andy-supporter{align-items:flex-start;flex-direction:column}}
 @media(prefers-reduced-motion:reduce){.sponsor-marquee{overflow-x:auto;mask-image:none}.sponsor-marquee-track{animation:none}.sponsor-marquee-copy{display:none}}
+
+
+/* MOBILE QUICK SECTION INDEX — compact jump links remain visible with sticky site header */
+.mobile-section-index{display:none}
+@media(max-width:800px){
+  html{scroll-padding-top:154px}
+  .mobile-section-index{display:flex;align-items:center;gap:8px;overflow-x:auto;overscroll-behavior-x:contain;white-space:nowrap;padding:0 20px 11px;scrollbar-width:none;-webkit-overflow-scrolling:touch;border-top:1px solid rgba(174,183,193,.12)}
+  .mobile-section-index::-webkit-scrollbar{display:none}
+  .mobile-section-index-label{position:sticky;left:0;z-index:1;flex:0 0 auto;padding:6px 7px 6px 0;background:rgba(8,10,13,.96);color:#7e8a96;font-size:8px;font-weight:900;letter-spacing:.16em}
+  .mobile-section-index a{flex:0 0 auto;display:inline-flex;align-items:center;min-height:32px;padding:0 12px;border:1px solid rgba(174,183,193,.22);border-radius:3px;background:linear-gradient(145deg,rgba(32,37,43,.94),rgba(8,10,13,.96));color:#dce5eb;text-decoration:none;font-size:10px;font-weight:800;letter-spacing:.04em;transition:border-color .2s,color .2s,background .2s}
+  .mobile-section-index a:focus-visible,.mobile-section-index a:hover{outline:2px solid #28d9ff;outline-offset:2px;color:#fff;border-color:rgba(40,217,255,.65)}
+}
+@media(max-width:560px){
+  .mobile-section-index{gap:7px;padding-inline:16px;padding-bottom:10px}
+  .mobile-section-index a{min-height:34px;padding-inline:11px;font-size:10px}
+}
+@media(prefers-reduced-motion:reduce){.mobile-section-index a{transition:none}}
