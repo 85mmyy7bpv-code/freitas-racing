@@ -12,6 +12,8 @@ const schedule=read("schedule.html");
 const partners=read("partners.html");
 const updates=read("updates.html");
 const contact=read("contact.html");
+const raceGuide=read("race-guide.html");
+const mediaLibrary=read("media-library.html");
 const robots=read("robots.txt");
 const sitemap=read("sitemap.xml");
 const workflow=read(".github/workflows/pages.yml");
@@ -60,9 +62,9 @@ if(!html.includes('src="https://form.jotform.com/263581425753058"')||!html.inclu
 if(!contact.includes('src="https://form.jotform.com/263581425753058"'))fail("Contact page sponsor form embed is missing");else ok("Contact page retains the sponsor inquiry form");
 
 if(!robots.includes("User-agent: *")||!robots.includes("Allow: /")||!robots.includes("sitemap.xml"))fail("robots.txt is incomplete");else ok("Project robots.txt allows crawling and references the sitemap");
-const expectedUrls=["/freitas-racing/","driver.html","results.html","schedule.html","partners.html","faq.html","updates.html","contact.html","media-kit.html"];
+const expectedUrls=["/freitas-racing/","driver.html","results.html","race-guide.html","media-library.html","schedule.html","partners.html","faq.html","updates.html","contact.html","media-kit.html"];
 for(const url of expectedUrls)if(!sitemap.includes(url))fail("Sitemap is missing "+url);
-if((sitemap.match(/<url>/g)||[]).length!==9)fail("Sitemap should contain nine internal page URLs");else ok("Sitemap lists the homepage and all eight internal pages");
+if((sitemap.match(/<url>/g)||[]).length!==12)fail("Sitemap should contain twelve internal page URLs");else ok("Sitemap lists the homepage and all eleven internal pages");
 
 const navMatch=html.match(/<nav class="navlinks"[^>]*>([\s\S]*?)<\/nav>/);
 if(!navMatch)fail("Homepage primary navigation is missing");
@@ -101,13 +103,18 @@ for(const ref of refs){
 }
 if(!errors.some(error=>error.startsWith("Broken homepage anchor")||error.startsWith("Missing local target")))ok("Homepage local links, anchors and source/generated assets resolve");
 
-for(const [source,label] of [[html,"Homepage"],[driver,"Driver"],[media,"Media kit"],[faq,"FAQ"],[results,"Results"],[schedule,"Schedule"],[partners,"Partners"],[updates,"Updates"],[contact,"Contact"]]){
+for(const [source,label] of [[html,"Homepage"],[driver,"Driver"],[media,"Media kit"],[faq,"FAQ"],[results,"Results"],[schedule,"Schedule"],[partners,"Partners"],[updates,"Updates"],[contact,"Contact"],[raceGuide,"Race guide"],[mediaLibrary,"Media library"]]){
   if(!/^<!doctype html>/i.test(source.trim()))fail(label+" missing HTML doctype");
   if(!/<html\b[^>]*lang=["']en["']/i.test(source))fail(label+" missing English document language");
   if(!/<meta[^>]+name=["']viewport["']/i.test(source))fail(label+" missing responsive viewport metadata");
 }
 if(!html.includes('<script src="assets/js/site.js" defer></script>')||!fs.existsSync(path.join(root,"assets/js/site.js")))fail("Dedicated deferred homepage script is missing");else ok("Dedicated homepage script is present and deferred");
 if(!media.includes('<script src="assets/js/media-kit.js" defer></script>')||!fs.existsSync(path.join(root,"assets/js/media-kit.js")))fail("Dedicated deferred media-kit script is missing");else ok("Dedicated media-kit script is present and deferred");
+if(!media.includes('<script src="assets/js/sponsor-kit.js" defer></script>')||!fs.existsSync(path.join(root,"assets/js/sponsor-kit.js"))||!media.includes("partner-type"))fail("Tailored sponsor proposal generator is missing");else ok("Tailored sponsor one-pager generator is present");
+if(!contact.includes('<script src="assets/js/sponsor-fit.js" defer></script>')||!fs.existsSync(path.join(root,"assets/js/sponsor-fit.js"))||!contact.includes("fit-classify"))fail("Sponsor-fit intake pre-screen is missing");else ok("Sponsor-fit classifier is present in the contact workflow");
+if(!updates.includes('<script src="assets/js/social-posts.js" defer></script>')||!fs.existsSync(path.join(root,"assets/js/social-posts.js"))||!updates.includes("social-generate"))fail("Update-to-social content helper is missing");else ok("Update-to-social post generator is present");
+if(!raceGuide.includes("PUBLISHED SITE INFORMATION")||!raceGuide.includes("Verified results")||!raceGuide.includes("schedule.html"))fail("Source-grounded race guide is incomplete");else ok("Race guide answers from published site topics and links to source pages");
+if(!mediaLibrary.includes("Needs review")||!mediaLibrary.includes("media-search")||!fs.existsSync(path.join(root,"assets/js/media-library.js")))fail("Media library tagging tool is incomplete");else ok("Media library includes editable, searchable asset tags");
 if(/\sonclick\s*=/i.test(media))fail("Inline media-kit event handlers are not allowed");else ok("Media kit has no inline event handlers");
 
 const mediaIds=[...media.matchAll(/\bid=["']([^"']+)["']/g)].map(match=>match[1]);
