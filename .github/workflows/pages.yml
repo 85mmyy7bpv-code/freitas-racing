@@ -24,14 +24,23 @@ jobs:
       - name: Configure GitHub Pages
         uses: actions/configure-pages@v5
 
-      - name: Create optimized social preview image
+      - name: Optimize large images for web delivery
         run: |
           python -m pip install --disable-pip-version-check Pillow
           python - <<'PY'
+          from pathlib import Path
           from PIL import Image, ImageOps
-          source = Image.open("assets/images/hero-racing.png").convert("RGB")
-          preview = ImageOps.fit(source, (1200, 630), method=Image.Resampling.LANCZOS, centering=(0.5, 0.5))
-          preview.save("assets/images/hero-racing-social.jpg", "JPEG", quality=82, optimize=True, progressive=True)
+          wallpaper = Path("assets/Manhattan Nights_ Empire State Glow.png")
+          with Image.open(wallpaper) as source:
+              source.convert("RGB").save("assets/Manhattan Nights_ Empire State Glow.webp", "WEBP", quality=78, method=6)
+          hero = Path("assets/images/hero-racing.png")
+          with Image.open(hero) as source:
+              rgb = source.convert("RGB")
+              preview = ImageOps.fit(rgb, (1200, 630), method=Image.Resampling.LANCZOS, centering=(0.5, 0.5))
+              preview.save("assets/images/hero-racing-social.jpg", "JPEG", quality=80, optimize=True, progressive=True)
+          # The optimized derivatives are used by the published pages.
+          wallpaper.unlink()
+          hero.unlink()
           PY
 
       - name: Upload website files
