@@ -38,7 +38,8 @@ if(!updates.includes("Limited email availability")||!contact.includes("Availabil
 
 if(!html.includes("02 / 2027 Program Status")||!html.includes("CONFIRMED VS. PLANNED")||!html.includes("Status reviewed December 29, 2026"))fail("Definitive dated 2027 program status block is incomplete");else ok("2027 status block is dated and separates planned from confirmed");
 if(!html.includes("Last reviewed December 29, 2026")||!results.includes("Evidence log · December 29, 2026"))fail("Results evidence log or last-reviewed callout is missing");else ok("Results page includes a dated evidence log");
-if(!results.includes("One podium reported by team")||!results.includes("Event, date, venue and official position pending confirmation")||!results.includes("<table class=\"results-table\">"))fail("Results page lacks a clear verification-status table");else ok("Results page presents the team-reported podium with missing event facts clearly marked");
+if(!results.includes("id="results-archive"")||!results.includes("data-archive-entry")||!results.includes("id="result-search"")||!results.includes("Team-reported summary")||!results.includes("Specific post/source link pending.")||!results.includes("How entries are verified"))fail("Searchable results archive or transparent source trail is incomplete");else ok("Results page has a searchable archive with event fields, verification labels and source transparency");
+if(!results.includes("https://www.instagram.com/masonfreitas119/")||!results.includes("Specific post links will be added as they become available"))fail("Instagram source/update process is missing");else ok("Results archive points to the driver's Instagram and explains how individual post sources will be added");
 if(!schedule.includes("Schedule reviewed December 29, 2026"))fail("Schedule last-reviewed date is missing");else ok("Schedule has a dated review callout");
 
 const sponsorLinks=[...html.matchAll(/<a class="sponsor-mark"/g)].length;
