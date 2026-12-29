@@ -25,14 +25,14 @@ header{background:rgba(4,8,13,.82);border-bottom-color:rgba(139,233,255,.16);box
  background-image:
   linear-gradient(90deg,rgba(3,7,12,.94) 0%,rgba(3,7,12,.78) 42%,rgba(3,7,12,.45) 100%),
   linear-gradient(180deg,rgba(3,7,12,.18),rgba(3,7,12,.62)),
-  url("../Manhattan%20Nights_%20Empire%20State%20Glow.png");
+  url("../Manhattan%20Nights_%20Empire%20State%20Glow.webp");
  background-size:cover;
  background-position:center 43%;
  background-repeat:no-repeat;
  border-bottom:1px solid rgba(0,207,255,.12);
 }
 @media(max-width:800px){
- .hero{background-position:54% center;background-image:linear-gradient(180deg,rgba(3,7,12,.72),rgba(3,7,12,.88)),url("../Manhattan%20Nights_%20Empire%20State%20Glow.png")}
+ .hero{background-position:54% center;background-image:linear-gradient(180deg,rgba(3,7,12,.72),rgba(3,7,12,.88)),url("../Manhattan%20Nights_%20Empire%20State%20Glow.webp")}
 }
 @media(max-width:560px){
  .hero{background-position:52% center;padding-top:58px;padding-bottom:62px}
@@ -865,7 +865,7 @@ main > section.hero.wrap{
   background-image:
     linear-gradient(90deg,rgba(3,7,12,.88) 0%,rgba(3,7,12,.66) 48%,rgba(3,7,12,.38) 100%),
     linear-gradient(180deg,rgba(3,7,12,.12),rgba(3,7,12,.56)),
-    url("../Manhattan%20Nights_%20Empire%20State%20Glow.png")!important;
+    url("../Manhattan%20Nights_%20Empire%20State%20Glow.webp")!important;
   background-size:cover!important;
   background-position:center 43%!important;
   background-repeat:no-repeat!important;
@@ -874,7 +874,7 @@ main > section.hero.wrap{
   main > section.hero.wrap{
     background-image:
       linear-gradient(180deg,rgba(3,7,12,.58),rgba(3,7,12,.82)),
-      url("../Manhattan%20Nights_%20Empire%20State%20Glow.png")!important;
+      url("../Manhattan%20Nights_%20Empire%20State%20Glow.webp")!important;
     background-position:54% center!important;
   }
 }
@@ -888,7 +888,7 @@ html,body{background-color:#080a0d!important}
 body{
   background-image:
     linear-gradient(rgba(5,8,12,.72),rgba(5,8,12,.78)),
-    url("../Manhattan%20Nights_%20Empire%20State%20Glow.png")!important;
+    url("../Manhattan%20Nights_%20Empire%20State%20Glow.webp")!important;
   background-size:cover!important;
   background-position:center center!important;
   background-repeat:no-repeat!important;
@@ -905,7 +905,7 @@ main>.section:after{pointer-events:none}
   body{
     background-image:
       linear-gradient(rgba(5,8,12,.68),rgba(5,8,12,.78)),
-      url("../Manhattan%20Nights_%20Empire%20State%20Glow.png")!important;
+      url("../Manhattan%20Nights_%20Empire%20State%20Glow.webp")!important;
     background-position:center center!important;
     background-attachment:scroll!important;
   }
@@ -918,7 +918,7 @@ html{
   background-color:#080a0d!important;
   background-image:
     linear-gradient(rgba(5,8,12,.66),rgba(5,8,12,.74)),
-    url("../Manhattan%20Nights_%20Empire%20State%20Glow.png")!important;
+    url("../Manhattan%20Nights_%20Empire%20State%20Glow.webp")!important;
   background-size:cover!important;
   background-position:center center!important;
   background-repeat:no-repeat!important;
@@ -934,7 +934,7 @@ main,main>.section,main>.section:nth-of-type(even){
   html{
     background-image:
       linear-gradient(rgba(5,8,12,.62),rgba(5,8,12,.76)),
-      url("../Manhattan%20Nights_%20Empire%20State%20Glow.png")!important;
+      url("../Manhattan%20Nights_%20Empire%20State%20Glow.webp")!important;
     background-position:center center!important;
     background-attachment:scroll!important;
   }
