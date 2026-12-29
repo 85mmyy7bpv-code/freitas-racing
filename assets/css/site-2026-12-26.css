@@ -1082,3 +1082,6 @@ main,main>.section,main>.section:nth-of-type(even){
   #partners .andy-supporter strong{font-size:13px}
   #partners .andy-supporter small{font-size:10px;line-height:1.5}
 }
+
+/* High-contrast keyboard focus for links and interactive controls. */
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,summary:focus-visible,[tabindex]:focus-visible{outline:3px solid #b8f4ff;outline-offset:4px;box-shadow:0 0 0 2px #06131b;border-radius:3px}
