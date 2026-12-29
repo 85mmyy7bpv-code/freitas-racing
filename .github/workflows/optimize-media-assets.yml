@@ -80,8 +80,8 @@ jobs:
                           return tag
                       if re.search(r'\bwidth=', tag, re.I) and re.search(r'\bheight=', tag, re.I):
                           return tag
-                      tag = re.sub(r'\swidth=["\\'][^"\\']*["\\']', "", tag, flags=re.I)
-                      tag = re.sub(r'\sheight=["\\'][^"\\']*["\\']', "", tag, flags=re.I)
+                      tag = re.sub(r"""\swidth=["'][^"']*["']""", "", tag, flags=re.I)
+                      tag = re.sub(r"""\sheight=["'][^"']*["']""", "", tag, flags=re.I)
                       return tag[:-1] + f' width="{width}" height="{height}">'
                   updated = re.sub(r'<img\b[^>]*>', add_dimensions, updated, flags=re.I)
               if updated != original:
