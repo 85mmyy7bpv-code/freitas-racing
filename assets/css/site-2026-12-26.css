@@ -978,3 +978,21 @@ main,main>.section,main>.section:nth-of-type(even){
   line-height:1.7!important;
   text-shadow:0 1px 8px rgba(0,0,0,.45)!important;
 }
+
+/* Continuous partner logo marquee */
+.sponsor-marquee{position:relative;overflow:hidden;margin:30px 0 10px;padding:25px 0;border-block:1px solid rgba(0,207,255,.2);background:linear-gradient(90deg,rgba(0,207,255,.035),rgba(255,255,255,.012),rgba(0,207,255,.035));mask-image:linear-gradient(90deg,transparent,#000 5%,#000 95%,transparent)}
+.sponsor-marquee-track{display:flex;align-items:center;width:max-content;animation:fr-sponsor-scroll 42s linear infinite}
+.sponsor-marquee:hover .sponsor-marquee-track,.sponsor-marquee:focus-within .sponsor-marquee-track{animation-play-state:paused}
+.sponsor-marquee-copy{display:flex;align-items:center}
+.sponsor-mark{width:clamp(190px,20vw,250px);height:92px;flex:0 0 auto;display:grid;place-items:center;margin:0 16px;padding:12px 20px;border:1px solid rgba(161,198,218,.12);background:linear-gradient(145deg,rgba(18,32,45,.82),rgba(6,12,19,.95));transition:border-color .2s,background .2s}
+.sponsor-mark:hover{border-color:rgba(0,207,255,.48);background:rgba(0,207,255,.06)}
+.sponsor-mark img{display:block;max-width:100%;max-height:66px;object-fit:contain}
+.marquee-caption{margin:0 0 28px;color:#8399a8;font-size:8px;font-weight:850;letter-spacing:.2em;text-align:center}
+.andy-supporter{display:flex;align-items:center;gap:22px;margin-top:18px;padding:20px 24px;border:1px dashed rgba(161,198,218,.24);background:rgba(10,18,27,.7)}
+.andy-supporter img{display:block;width:clamp(190px,25vw,245px);height:auto}
+.andy-supporter>div{display:grid;gap:5px}
+.andy-supporter strong{font-size:16px;letter-spacing:.04em;text-transform:uppercase}
+.andy-supporter small{color:#9eafbc;font-size:11px}
+@keyframes fr-sponsor-scroll{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+@media(max-width:600px){.sponsor-marquee{margin-inline:-8px}.sponsor-mark{width:190px;height:78px;margin:0 9px}.sponsor-mark img{max-height:52px}.andy-supporter{align-items:flex-start;flex-direction:column}}
+@media(prefers-reduced-motion:reduce){.sponsor-marquee{overflow-x:auto;mask-image:none}.sponsor-marquee-track{animation:none}.sponsor-marquee-copy{display:none}}
