@@ -41,6 +41,15 @@ jobs:
           # The optimized derivatives are used by the published pages.
           wallpaper.unlink()
           hero.unlink()
+          # Keep original race photos in the Git repository, but omit them from
+          # the deployed artifact while no page references them. This avoids
+          # shipping 11 MB of unused images to every site visitor.
+          import re
+          site_files = [p for p in Path(".").rglob("*") if p.is_file() and p.suffix.lower() in {".html", ".css", ".js"}]
+          site_text = "\\n".join(p.read_text(encoding="utf-8", errors="ignore") for p in site_files)
+          for photo in (Path("assets/images/race-photo-01.jpg"), Path("assets/images/race-photo-02.jpg")):
+              if photo.exists() and photo.name not in site_text:
+                  photo.unlink()
           PY
 
       - name: Upload website files
