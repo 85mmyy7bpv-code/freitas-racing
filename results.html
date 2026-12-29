@@ -27,7 +27,7 @@ document.addEventListener("DOMContentLoaded",function(){
   empty.hidden=visible!==0;
  });
 });
-</script></head><body><header><a class="brand" href="/freitas-racing/">FREITAS <b>RACING</b> · #119</a><nav aria-label="Main navigation"><a href="/freitas-racing/">Home</a><a href="results.html">Results</a><a href="race-guide.html">Race guide</a><a href="schedule.html">Schedule</a><a href="partners.html">Partners</a><a href="faq.html">FAQ</a><a href="updates.html">Updates</a><a href="contact.html">Contact</a></nav></header><main>
+</script><style>.tag,.crumb,.archive-tools label,.results-table th{text-transform:none;letter-spacing:.05em}</style></head><body><header><a class="brand" href="/freitas-racing/">FREITAS <b>RACING</b> · #119</a><nav aria-label="Main navigation"><a href="/freitas-racing/">Home</a><a href="results.html">Results</a><a href="race-guide.html">Race guide</a><a href="schedule.html">Schedule</a><a href="partners.html">Partners</a><a href="faq.html">FAQ</a><a href="updates.html">Updates</a><a href="contact.html">Contact</a></nav></header><main>
 <div class="crumb">Freitas Racing / Competition record</div><h1>Racing results</h1><p class="lead">A searchable archive of Freitas Racing competition records, with event, class, date, result and source details where available.</p><aside class="note" aria-labelledby="confirmation-title"><strong id="confirmation-title">What’s confirmed vs. planned:</strong> The 2026 NorCal SxS season is complete. Individual event results are not currently published with supporting event records. The 2027 RS1 Stock program and races 2–4 are plans, not completed results.</aside>
 <section class="panel" aria-labelledby="archive-heading">
 <div class="tag">Competition archive · Evidence-led</div>
@@ -36,18 +36,21 @@ document.addEventListener("DOMContentLoaded",function(){
 <div class="archive-tools">
 <label for="result-search">Search archive</label>
 <input id="result-search" type="search" placeholder="Try 2026, NorCal SxS, season…" autocomplete="off">
-<p id="archive-count" class="muted" aria-live="polite">Showing 1 archive entry.</p>
+<p id="archive-count" class="muted" aria-live="polite">Showing 2 archive entries.</p>
 </div>
 <div class="table-wrap" role="region" aria-label="Searchable race result archive" tabindex="0">
 <table class="results-table" id="results-archive">
-<thead><tr><th scope="col">Event</th><th scope="col">Class</th><th scope="col">Date</th><th scope="col">Result / status</th><th scope="col">Source</th></tr></thead>
+<thead><tr><th scope="col">Event</th><th scope="col">Date</th><th scope="col">Venue</th><th scope="col">Class</th><th scope="col">Attendance / result</th><th scope="col">Verification source</th></tr></thead>
 <tbody>
-<tr data-archive-entry data-search="2026 NorCal SxS season season summary class not published event details unavailable source team season summary">
-<td>2026 NorCal SxS season summary</td>
-<td>Not published</td>
-<td>2026 season</td>
-<td><strong>Season completed</strong><br>Individual event finishes are not published in this archive.</td>
-<td><span class="source-status">Team season summary</span><br><span class="muted">No event-specific result source is currently linked.</span></td>
+<tr data-archive-entry data-search="2026 first race back 4th fourth of five team reported date venue class unknown">
+<td>2026 first race back</td><td>Not recorded</td><td>Not recorded</td><td>Not recorded</td>
+<td><strong>Attended · 4th of 5</strong><br>Team-reported finish.</td>
+<td><span class="source-status">Team-reported</span><br><span class="muted">Driver/team account; official event result link not yet available.</span></td>
+</tr>
+<tr data-archive-entry data-search="2026 NorCal SxS season summary completed team reported">
+<td>2026 NorCal SxS season summary</td><td>2026 season</td><td>Multiple events</td><td>Not published</td>
+<td><strong>Season completed</strong><br>Season attendance reported by the team.</td>
+<td><span class="source-status">Team season summary</span><br><span class="muted">Not an event-specific official result.</span></td>
 </tr>
 </tbody></table>
 </div>
@@ -70,5 +73,5 @@ document.addEventListener("DOMContentLoaded",function(){
 <h2>2027 · RS1 Stock program</h2>
 <p>The team’s 2027 direction is RS1 Stock with a 2018 Polaris RZR RS1.</p>
 </section>
-<p class="note">No event date, venue, class or finishing position is invented. Event-specific entries will be expanded when details can be checked against an official series result or event record.</p>
+<p class="note">Unknown date, venue and class fields are marked as not recorded rather than estimated. Official series documentation will be linked when it becomes available.</p>
 <p><a class="btn primary" href="schedule.html">2027 race schedule</a><a class="btn" href="race-guide.html">Ask the race guide</a><a class="btn" href="contact.html">Send a team inquiry</a></p></main><footer>Freitas Racing · Mason Freitas #119 · Galt, Northern California · <a href="/freitas-racing/">Return to the homepage</a></footer></body></html>
