@@ -28,7 +28,7 @@ for(const id of ["driver","program","results","calendar","machine","faq","update
 if(!html.includes("Partner inquiry")||!html.includes("View Racing Record"))fail("Hero sponsor and racing-record actions are missing");else ok("Hero has one clear sponsor CTA and a racing-record CTA");
 if(!html.includes("For Sponsors")||!html.includes("For Fans")||!html.includes("For Media"))fail("Audience paths are incomplete");else ok("Sponsor, fan and media audience paths are present");
 if(!html.includes("Mason Freitas is a Galt, California side-by-side racer")||!html.includes("hero-facts"))fail("Fact-first hero summary or driver stats are missing");else ok("Hero opens with a plain-language driver summary and key facts");
-if(!html.includes("\\\"@type\\\": \\\"FAQPage\\\"")&&!html.includes("\\"@type\\": \\"FAQPage\\""))fail("Homepage FAQ structured data is missing");else ok("Homepage visible FAQ has matching FAQPage structured data");
+if(!html.includes('"@type": "FAQPage"'))fail("Homepage FAQ structured data is missing");else ok("Homepage visible FAQ has matching FAQPage structured data");
 const heroStart=html.indexOf('<section class="wrap hero"');
 const heroEnd=html.indexOf("</section>",heroStart);
 const hero=html.slice(heroStart,heroEnd);
