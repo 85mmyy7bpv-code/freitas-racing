@@ -1013,3 +1013,17 @@ main,main>.section,main>.section:nth-of-type(even){
   .mobile-section-index a{min-height:34px;padding-inline:11px;font-size:10px}
 }
 @media(prefers-reduced-motion:reduce){.mobile-section-index a{transition:none}}
+
+
+/* Audience paths: fast self-selection after the hero */
+.audience-paths{position:relative;z-index:2;border-top:1px solid rgba(174,183,193,.12);border-bottom:1px solid rgba(174,183,193,.16);background:linear-gradient(90deg,rgba(11,18,25,.98),rgba(14,25,34,.96),rgba(8,13,19,.98))}
+.audience-paths-inner{width:min(1280px,calc(100% - 64px));margin:0 auto;display:grid;grid-template-columns:1.15fr repeat(3,1fr);align-items:stretch;gap:0}
+.audience-label{align-self:center;color:#7e8d99;font-size:9px;font-weight:900;letter-spacing:.17em}
+.audience-paths a{display:flex;flex-direction:column;gap:3px;padding:17px 20px;border-left:1px solid rgba(174,183,193,.12);text-decoration:none;transition:background .18s ease}
+.audience-paths a strong{color:#f1f7fb;font-size:12px;letter-spacing:.04em}
+.audience-paths a span{color:#93a4b1;font-size:10px}
+.audience-paths a:hover,.audience-paths a:focus-visible{background:rgba(66,217,255,.07);outline:2px solid #42d9ff;outline-offset:-2px}
+.audience-paths a:hover strong,.audience-paths a:focus-visible strong{color:#a9f0ff}
+@media(max-width:800px){.audience-paths-inner{width:100%;grid-template-columns:repeat(3,minmax(0,1fr))}.audience-label{grid-column:1/-1;padding:10px 20px 4px}.audience-paths a{padding:12px 14px;border-left:0;border-right:1px solid rgba(174,183,193,.12)}.audience-paths a:last-child{border-right:0}.audience-paths a strong{font-size:11px}.audience-paths a span{font-size:9px}}
+@media(max-width:420px){.audience-paths a{padding:11px 9px}.audience-paths a strong{font-size:10px}.audience-paths a span{font-size:8px}}
+@media(prefers-reduced-motion:reduce){.audience-paths a{transition:none}}
