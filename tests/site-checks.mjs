@@ -5,6 +5,7 @@ const root=process.cwd();
 const read=name=>fs.readFileSync(path.join(root,name),"utf8");
 const html=read("index.html");
 const media=read("media-kit.html");
+const driver=read("driver.html");
 const faq=read("faq.html");
 const results=read("results.html");
 const schedule=read("schedule.html");
@@ -25,7 +26,7 @@ if(duplicates.length)fail("Duplicate homepage IDs: "+[...new Set(duplicates)].jo
 for(const id of ["driver","program","results","calendar","machine","faq","updates","support","partners","contact"]){
   if(ids.includes(id))ok("Homepage section #"+id);else fail("Missing homepage section #"+id);
 }
-if(!html.includes("Partner inquiry")||!html.includes("View Racing Record"))fail("Hero sponsor and racing-record actions are missing");else ok("Hero has one clear sponsor CTA and a racing-record CTA");
+if(!html.includes('href="driver.html">Driver</a>')||!html.includes("Partner inquiry")||!html.includes("View Racing Record"))fail("Hero sponsor and racing-record actions are missing");else ok("Hero has one clear sponsor CTA and a racing-record CTA");
 if(!html.includes("For Sponsors")||!html.includes("For Fans")||!html.includes("For Media"))fail("Audience paths are incomplete");else ok("Sponsor, fan and media audience paths are present");
 if(!html.includes("Mason Freitas is a Galt, California side-by-side racer")||!html.includes("hero-facts"))fail("Fact-first hero summary or driver stats are missing");else ok("Hero opens with a plain-language driver summary and key facts");
 if(!html.includes('"@type": "FAQPage"'))fail("Homepage FAQ structured data is missing");else ok("Homepage visible FAQ has matching FAQPage structured data");
@@ -50,6 +51,7 @@ if(!html.includes("CURRENT PARTNER FOCUS")||!html.includes("Upgrade parts and sa
 
 for(const name of [...sponsorNames,"Andy Rocha Trucking"])if(!media.includes(name))fail("Media kit partner identity missing: "+name);
 if(!media.includes("2027 sponsor partners")&&!media.includes("Nine 2027"))fail("Media kit does not identify its 2027 partner group");else ok("Media kit partner group is identified");
+if(!driver.includes("<title>Mason Freitas #119 | NorCal SxS Driver Profile</title>")||!driver.includes('"@type":"ProfilePage"')||!driver.includes("Mason Freitas"))fail("Dedicated driver profile page or Person/ProfilePage structured data is missing");else ok("Dedicated driver page has a unique title, profile copy and structured data");
 if(!faq.includes("<title>Freitas Racing | Frequently Asked Questions</title>")||!faq.includes("18 or older"))fail("Standalone FAQ page or sponsor eligibility details are missing");else ok("Standalone FAQ page is present and explains adult sponsor inquiry eligibility");
 if((faq.match(/<summary>/g)||[]).length<5)fail("FAQ page has too few questions");else ok("FAQ page contains useful question-and-answer entries");
 
@@ -57,9 +59,9 @@ if(!html.includes('src="https://form.jotform.com/263581425753058"')||!html.inclu
 if(!contact.includes('src="https://form.jotform.com/263581425753058"'))fail("Contact page sponsor form embed is missing");else ok("Contact page retains the sponsor inquiry form");
 
 if(!robots.includes("User-agent: *")||!robots.includes("Allow: /")||!robots.includes("sitemap.xml"))fail("robots.txt is incomplete");else ok("Project robots.txt allows crawling and references the sitemap");
-const expectedUrls=["/freitas-racing/","results.html","schedule.html","partners.html","faq.html","updates.html","contact.html","media-kit.html"];
+const expectedUrls=["/freitas-racing/","driver.html","results.html","schedule.html","partners.html","faq.html","updates.html","contact.html","media-kit.html"];
 for(const url of expectedUrls)if(!sitemap.includes(url))fail("Sitemap is missing "+url);
-if((sitemap.match(/<url>/g)||[]).length!==8)fail("Sitemap should contain eight internal page URLs");else ok("Sitemap lists the homepage and all seven internal pages");
+if((sitemap.match(/<url>/g)||[]).length!==9)fail("Sitemap should contain nine internal page URLs");else ok("Sitemap lists the homepage and all eight internal pages");
 
 const navMatch=html.match(/<nav class="navlinks"[^>]*>([\s\S]*?)<\/nav>/);
 if(!navMatch)fail("Homepage primary navigation is missing");
@@ -98,7 +100,7 @@ for(const ref of refs){
 }
 if(!errors.some(error=>error.startsWith("Broken homepage anchor")||error.startsWith("Missing local target")))ok("Homepage local links, anchors and source/generated assets resolve");
 
-for(const [source,label] of [[html,"Homepage"],[media,"Media kit"],[faq,"FAQ"],[results,"Results"],[schedule,"Schedule"],[partners,"Partners"],[updates,"Updates"],[contact,"Contact"]]){
+for(const [source,label] of [[html,"Homepage"],[driver,"Driver"],[media,"Media kit"],[faq,"FAQ"],[results,"Results"],[schedule,"Schedule"],[partners,"Partners"],[updates,"Updates"],[contact,"Contact"]]){
   if(!/^<!doctype html>/i.test(source.trim()))fail(label+" missing HTML doctype");
   if(!/<html\b[^>]*lang=["']en["']/i.test(source))fail(label+" missing English document language");
   if(!/<meta[^>]+name=["']viewport["']/i.test(source))fail(label+" missing responsive viewport metadata");
