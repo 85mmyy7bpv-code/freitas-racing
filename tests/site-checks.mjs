@@ -37,7 +37,7 @@ if(!updates.includes("Limited email availability")||!contact.includes("Availabil
 
 if(!html.includes("02 / 2027 Program Status")||!html.includes("CONFIRMED VS. PLANNED")||!html.includes("Status reviewed December 29, 2026"))fail("Definitive dated 2027 program status block is incomplete");else ok("2027 status block is dated and separates planned from confirmed");
 if(!html.includes("Last reviewed December 29, 2026")||!results.includes("Evidence log · December 29, 2026"))fail("Results evidence log or last-reviewed callout is missing");else ok("Results page includes a dated evidence log");
-if(!results.includes("team-reported")||!results.includes("Event name, venue, race date, class"))fail("Results page overstates unverified event details");else ok("Unverified race details remain clearly qualified");
+if(!results.includes("One podium reported by team")||!results.includes("Event, date, venue and official position pending confirmation")||!results.includes("<table class=\"results-table\">"))fail("Results page lacks a clear verification-status table");else ok("Results page presents the team-reported podium with missing event facts clearly marked");
 if(!schedule.includes("Schedule reviewed December 29, 2026"))fail("Schedule last-reviewed date is missing");else ok("Schedule has a dated review callout");
 
 const sponsorLinks=[...html.matchAll(/<a class="sponsor-mark"/g)].length;
