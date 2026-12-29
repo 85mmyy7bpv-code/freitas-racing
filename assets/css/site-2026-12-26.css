@@ -25,14 +25,14 @@ header{background:rgba(4,8,13,.82);border-bottom-color:rgba(139,233,255,.16);box
  background-image:
   linear-gradient(90deg,rgba(3,7,12,.94) 0%,rgba(3,7,12,.78) 42%,rgba(3,7,12,.45) 100%),
   linear-gradient(180deg,rgba(3,7,12,.18),rgba(3,7,12,.62)),
-  url("../Manhattan%20Nights_%20Empire%20State%20Glow.webp");
+  linear-gradient(135deg,#07111b 0%,#0a1a26 48%,#05090e 100%);
  background-size:cover;
  background-position:center 43%;
  background-repeat:no-repeat;
  border-bottom:1px solid rgba(0,207,255,.12);
 }
 @media(max-width:800px){
- .hero{background-position:54% center;background-image:linear-gradient(180deg,rgba(3,7,12,.72),rgba(3,7,12,.88)),url("../Manhattan%20Nights_%20Empire%20State%20Glow.webp")}
+ .hero{background-position:54% center;background-image:linear-gradient(180deg,rgba(3,7,12,.72),rgba(3,7,12,.88)),linear-gradient(180deg,#07111b 0%,#05090e 100%)}
 }
 @media(max-width:560px){
  .hero{background-position:52% center;padding-top:58px;padding-bottom:62px}
