@@ -25,13 +25,15 @@ if(duplicates.length)fail("Duplicate homepage IDs: "+[...new Set(duplicates)].jo
 for(const id of ["driver","program","results","calendar","machine","faq","updates","support","partners","contact"]){
   if(ids.includes(id))ok("Homepage section #"+id);else fail("Missing homepage section #"+id);
 }
-if(!html.includes("Become a 2027 Partner")||!html.includes("View Racing Record"))fail("Hero sponsor and racing-record actions are missing");else ok("Hero has one clear sponsor CTA and a racing-record CTA");
+if(!html.includes("Partner inquiry")||!html.includes("View Racing Record"))fail("Hero sponsor and racing-record actions are missing");else ok("Hero has one clear sponsor CTA and a racing-record CTA");
 if(!html.includes("For Sponsors")||!html.includes("For Fans")||!html.includes("For Media"))fail("Audience paths are incomplete");else ok("Sponsor, fan and media audience paths are present");
+if(!html.includes("Mason Freitas is a Galt, California side-by-side racer")||!html.includes("hero-facts"))fail("Fact-first hero summary or driver stats are missing");else ok("Hero opens with a plain-language driver summary and key facts");
+if(!html.includes("\\\"@type\\\": \\\"FAQPage\\\"")&&!html.includes("\\"@type\\": \\"FAQPage\\""))fail("Homepage FAQ structured data is missing");else ok("Homepage visible FAQ has matching FAQPage structured data");
 const heroStart=html.indexOf('<section class="wrap hero"');
 const heroEnd=html.indexOf("</section>",heroStart);
 const hero=html.slice(heroStart,heroEnd);
 if(hero.includes("availability notice")||hero.includes("Limited email availability"))fail("Availability notice remains in the hero");else ok("Availability notice is not in the hero");
-if(!html.includes("Limited email availability")||!contact.includes("Availability notice"))fail("Availability information is missing from contact/update areas");else ok("Availability information is in contact and updates");
+if(!updates.includes("Limited email availability")||!contact.includes("Availability notice"))fail("Availability information is missing from contact/update areas");else ok("Availability information is in contact and updates");
 
 if(!html.includes("02 / 2027 Program Status")||!html.includes("CONFIRMED VS. PLANNED")||!html.includes("Status reviewed December 29, 2026"))fail("Definitive dated 2027 program status block is incomplete");else ok("2027 status block is dated and separates planned from confirmed");
 if(!html.includes("Last reviewed December 29, 2026")||!results.includes("Evidence log · December 29, 2026"))fail("Results evidence log or last-reviewed callout is missing");else ok("Results page includes a dated evidence log");
@@ -42,9 +44,9 @@ const sponsorLinks=[...html.matchAll(/<a class="sponsor-mark"\b/g)].length;
 if(sponsorLinks!==9)fail("Expected nine linked sponsor marks; found "+sponsorLinks);else ok("All nine sponsor logos are linked in the marquee");
 const sponsorNames=["Maxxis","Action Offroad","AMSOIL","HMF Racing","Focus X","Blud Lubricants","SPR Gear","Spider Graphix","CT Race Worx"];
 for(const name of sponsorNames)if(!html.includes(name))fail("Homepage partner identity missing: "+name);
-if(!html.includes("Andy Rocha Trucking")||!html.includes("Recognized separately as a team supporter"))fail("Andy Rocha Trucking is not clearly separated as a supporter");else ok("Andy Rocha Trucking is listed separately from sponsor partners");
+if(!html.includes("Andy Rocha Trucking")||!html.toLowerCase().includes("recognized separately as a team supporter"))fail("Andy Rocha Trucking is not clearly separated as a supporter");else ok("Andy Rocha Trucking is listed separately from sponsor partners");
 if(!html.includes("href=\"https://www.spider-graphix.com/\"")||!html.includes("Spider Graphix"))fail("Spider Graphix sponsor link is missing");else ok("Spider Graphix partner link is present");
-if(!html.includes("Thank you")||!html.includes("Venmo is the only payment method currently accepted")||html.includes("$20,200"))fail("Community support panel contains unclear or stale totals");else ok("Community support panel avoids unsupported totals and states current contact method");
+if(!html.includes("CURRENT PARTNER FOCUS")||!html.includes("Upgrade parts and safety equipment")||html.includes("$20,200"))fail("Equipment partnership panel contains unclear or stale support information");else ok("Support panel states the current RS1 equipment-partnership focus without unsupported totals");
 
 for(const name of [...sponsorNames,"Andy Rocha Trucking"])if(!media.includes(name))fail("Media kit partner identity missing: "+name);
 if(!media.includes("2027 sponsor partners")&&!media.includes("Nine 2027"))fail("Media kit does not identify its 2027 partner group");else ok("Media kit partner group is identified");
