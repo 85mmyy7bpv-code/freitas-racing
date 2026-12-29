@@ -40,7 +40,7 @@ if(!html.includes("Last reviewed December 29, 2026")||!results.includes("Evidenc
 if(!results.includes("team-reported")||!results.includes("Event name, venue, race date, class"))fail("Results page overstates unverified event details");else ok("Unverified race details remain clearly qualified");
 if(!schedule.includes("Schedule reviewed December 29, 2026"))fail("Schedule last-reviewed date is missing");else ok("Schedule has a dated review callout");
 
-const sponsorLinks=[...html.matchAll(/class="sponsor-mark"/g)].length;
+const sponsorLinks=[...html.matchAll(/<a class="sponsor-mark"/g)].length;
 if(sponsorLinks!==9)fail("Expected nine linked sponsor marks; found "+sponsorLinks);else ok("All nine sponsor logos are linked in the marquee");
 const sponsorNames=["Maxxis","Action Offroad","AMSOIL","HMF Racing","Focus X","Blud Lubricants","SPR Gear","Spider Graphix","CT Race Worx"];
 for(const name of sponsorNames)if(!html.includes(name))fail("Homepage partner identity missing: "+name);
