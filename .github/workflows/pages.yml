@@ -30,17 +30,20 @@ jobs:
           python - <<'PY'
           from pathlib import Path
           from PIL import Image, ImageOps
+          # Derived images are optional. Each source is converted only when it is
+          # present, so removing one from the repository cannot fail the deploy.
           wallpaper = Path("assets/Manhattan Nights_ Empire State Glow.png")
-          with Image.open(wallpaper) as source:
-              source.convert("RGB").save("assets/Manhattan Nights_ Empire State Glow.webp", "WEBP", quality=78, method=6)
+          if wallpaper.exists():
+              with Image.open(wallpaper) as source:
+                  source.convert("RGB").save("assets/Manhattan Nights_ Empire State Glow.webp", "WEBP", quality=78, method=6)
+              wallpaper.unlink()
           hero = Path("assets/images/hero-racing.png")
-          with Image.open(hero) as source:
-              rgb = source.convert("RGB")
-              preview = ImageOps.fit(rgb, (1200, 630), method=Image.Resampling.LANCZOS, centering=(0.5, 0.5))
-              preview.save("assets/images/hero-racing-social.jpg", "JPEG", quality=80, optimize=True, progressive=True)
-          # The optimized derivatives are used by the published pages.
-          wallpaper.unlink()
-          hero.unlink()
+          if hero.exists():
+              with Image.open(hero) as source:
+                  rgb = source.convert("RGB")
+                  preview = ImageOps.fit(rgb, (1200, 630), method=Image.Resampling.LANCZOS, centering=(0.5, 0.5))
+                  preview.save("assets/images/hero-racing-social.jpg", "JPEG", quality=80, optimize=True, progressive=True)
+              hero.unlink()
           # Keep original race photos in the Git repository, but omit them from
           # the deployed artifact while no page references them. This avoids
           # shipping 11 MB of unused images to every site visitor.
