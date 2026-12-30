@@ -81,3 +81,6 @@ button,.btn,.nav-cta,[role="button"]{
 .fr-intro-footnote{animation:fr-word-in 480ms 340ms ease-out both}
 .fr-intro-loading span{animation:fr-intro-load 2.35s 80ms cubic-bezier(.23,1,.32,1) forwards}
 #fr-intro.is-done{transition:opacity 260ms ease-out,visibility 260ms}
+
+/* Keyboard users can pause the decorative ticker by focusing its links. */
+.fr-ticker:focus-within .fr-ticker-track{animation-play-state:paused}
