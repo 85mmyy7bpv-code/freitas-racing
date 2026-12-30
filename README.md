@@ -2,31 +2,38 @@
 
 Official website and driver portfolio for Mason Freitas #119, a Northern California side-by-side racer.
 
-## Website
-- Live: https://85mmyy7bpv-code.github.io/freitas-racing/
-- Media kit: https://85mmyy7bpv-code.github.io/freitas-racing/media-kit.html
+## Live website
+- **Primary URL**: https://masonfreitasdev.github.io/freitas-racing/
+- Media kit: https://masonfreitasdev.github.io/freitas-racing/media-kit.html
 - Instagram: https://www.instagram.com/masonfreitas119/
 - Team contact: freitasracing.team@gmail.com
 
+The root domain https://masonfreitasdev.github.io/ redirects to the site above.
+
 ## Project structure
-- `index.html` — public team website.
-- `media-kit.html` — printable, responsive team media kit (use Print / Save PDF).
-- The homepage keeps a small critical-style block inline and loads its main stylesheet from `assets/css/`.
-- Homepage and media-kit interactions are maintained as deferred scripts in `assets/js/`.
-- The media kit keeps its presentation CSS inline so its print layout remains self-contained.
-- `assets/logos/` — partner logo/wordmark assets.
-- `assets/documents/` — archived PDF media kit.
-- `assets/images/` — existing photo assets retained in the repository.
+- `index.html` — main public homepage
+- `driver/` — driver profile page
+- `media-kit.html` — printable / save-as-PDF media kit
+- `schedule.html`, `results.html`, `partners.html`, `sponsorship.html`, `contact.html`, etc.
+- `assets/css/` — site stylesheets
+- `assets/js/` — interactive scripts
+- `assets/logos/` — partner logos
+- `assets/images/` — optimized web images + source photos
+- `assets/documents/` — media kit PDFs
+- `.github/workflows/` — Pages deploy, Lighthouse, quality checks, media optimization
 
 ## Quality checks
-GitHub Actions runs on pushes and pull requests. Static checks cover local links/assets, section anchors, required application links, sponsor count, duplicate IDs, image alt text, metadata, external font dependencies, and the retired stylesheet. Playwright + axe scans the homepage and media kit at mobile, tablet, and desktop widths. A separate scheduled/manual Lighthouse workflow tracks performance, accessibility, best practices, and SEO.
+GitHub Actions run on pushes and pull requests:
+- Static link/asset/metadata checks
+- Accessibility (axe) via Playwright
+- Lighthouse (performance, accessibility, best practices, SEO)
 
-Run static checks locally with:
+Local checks:
 ```bash
 node --check assets/js/site.js
-node --check assets/js/media-kit.js
 node tests/site-checks.mjs
 ```
 
 ## Publishing
-GitHub Pages publishes the default branch. No paid hosting or domain is required.
+GitHub Pages deploys from the `main` branch.  
+No paid hosting required for the current setup.
