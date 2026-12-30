@@ -140,7 +140,7 @@ header{backdrop-filter:none;-webkit-backdrop-filter:none;background:rgba(6,11,16
 @keyframes fr-sweep{0%{transform:translateX(-70vw);opacity:0}25%{opacity:1}100%{transform:translateX(70vw);opacity:0}}
 @keyframes fr-mark-in{0%{opacity:0;transform:scale(.72) rotate(-9deg);filter:blur(8px)}70%{opacity:1;transform:scale(1.06) rotate(1deg);filter:blur(0)}100%{transform:scale(1) rotate(0)}}
 @keyframes fr-word-in{from{opacity:0;transform:translateY(14px);letter-spacing:.42em}to{opacity:1;transform:translateY(0)}}
-@keyframes fr-hero-title{from{opacity:0;transform:translateY(24px);filter:blur(5px)}to{opacity:1;transform:translateY(0);filter:blur(0)}}
+@keyframes fr-hero-title{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:translateY(0)}}
 @keyframes fr-art-in{from{opacity:0;transform:translate3d(35px,0,0) scale(.96);clip-path:inset(0 0 0 18%)}to{opacity:1;transform:none;clip-path:inset(0)}}
 @keyframes fr-photo-glint{to{transform:translateX(120%)}}
 @keyframes fr-marquee{to{transform:translateX(-50%)}}
