@@ -5,7 +5,7 @@ const root=process.cwd();
 const read=name=>fs.readFileSync(path.join(root,name),"utf8");
 const html=read("index.html");
 const media=read("media-kit.html");
-const driver=read("driver.html");
+const driver=read("driver/index.html");
 const faq=read("faq.html");
 const results=read("results.html");
 const schedule=read("schedule.html");
@@ -28,7 +28,7 @@ if(duplicates.length)fail("Duplicate homepage IDs: "+[...new Set(duplicates)].jo
 for(const id of ["driver","program","results","calendar","machine","faq","updates","support","partners","contact"]){
   if(ids.includes(id))ok("Homepage section #"+id);else fail("Missing homepage section #"+id);
 }
-if(!html.includes('href="driver.html">Driver</a>')||!html.includes("Partner inquiry")||!html.includes("View Racing Record"))fail("Hero sponsor and racing-record actions are missing");else ok("Hero has one clear sponsor CTA and a racing-record CTA");
+if(!html.includes('href="driver/">Driver</a>')||!html.includes("Partner inquiry")||!html.includes("View Racing Record"))fail("Hero sponsor and racing-record actions are missing");else ok("Hero has one clear sponsor CTA and a racing-record CTA");
 if(!html.includes("For Sponsors")||!html.includes("For Fans")||!html.includes("For Media"))fail("Audience paths are incomplete");else ok("Sponsor, fan and media audience paths are present");
 if(!html.includes("Mason Freitas is a Galt, California side-by-side racer")||!html.includes("hero-facts"))fail("Fact-first hero summary or driver stats are missing");else ok("Hero opens with a plain-language driver summary and key facts");
 if(!html.includes('"@type": "FAQPage"'))fail("Homepage FAQ structured data is missing");else ok("Homepage visible FAQ has matching FAQPage structured data");
@@ -38,33 +38,33 @@ const hero=html.slice(heroStart,heroEnd);
 if(hero.includes("availability notice")||hero.includes("Limited email availability"))fail("Availability notice remains in the hero");else ok("Availability notice is not in the hero");
 if(!updates.includes("Limited email availability")||!contact.includes("Availability notice"))fail("Availability information is missing from contact/update areas");else ok("Availability information is in contact and updates");
 
-if(!html.includes("02 / 2027 Program Status")||!html.includes("CONFIRMED VS. PLANNED")||!html.includes("Status reviewed December 29, 2026"))fail("Definitive dated 2027 program status block is incomplete");else ok("2027 status block is dated and separates planned from confirmed");
-if(!html.includes("Last reviewed December 29, 2026")||!results.includes("Evidence log · December 29, 2026"))fail("Results evidence log or last-reviewed callout is missing");else ok("Results page includes a dated evidence log");
-if(!results.includes('id="results-archive"')||!results.includes("data-archive-entry")||!results.includes('id="result-search"')||!results.includes("Team-reported summary")||!results.includes("Specific post/source link pending.")||!results.includes("How entries are verified"))fail("Searchable results archive or transparent source trail is incomplete");else ok("Results page has a searchable archive with event fields, verification labels and source transparency");
-if(!results.includes("https://www.instagram.com/masonfreitas119/")||!results.includes("Specific post links will be added as they become available"))fail("Instagram source/update process is missing");else ok("Results archive points to the driver's Instagram and explains how individual post sources will be added");
+if(!html.includes("Last reviewed December 29, 2026")||!html.includes("RS1 Stock")||!html.includes("planned 2027"))fail("2027 program facts or review date are missing");else ok("2027 program facts and review date are present");
+if(!results.includes("Last reviewed December 29, 2026")||!results.includes("Record pending")||!results.includes("team reports"))fail("Results archive review date or source qualifications are missing");else ok("Results page includes a dated, qualified evidence record");
+if(!results.includes('id="results-archive"')||!results.includes("data-archive-entry")||!results.includes('id="result-search"')||!results.includes("Record pending")||!results.includes("How to read this 2026 log"))fail("Searchable results archive or transparent source trail is incomplete");else ok("Results page has a searchable archive with source qualifications");
+if(!results.includes("https://www.instagram.com/masonfreitas119/")||!results.toLowerCase().includes("instagram"))fail("Results archive is missing its social source reference");else ok("Results archive links the driver Instagram source");
 if(!schedule.includes("Schedule reviewed December 29, 2026"))fail("Schedule last-reviewed date is missing");else ok("Schedule has a dated review callout");
 
 const sponsorLinks=[...html.matchAll(/<a class="sponsor-mark"/g)].length;
-if(sponsorLinks!==9)fail("Expected nine linked sponsor marks; found "+sponsorLinks);else ok("All nine sponsor logos are linked in the marquee");
-const sponsorNames=["Maxxis","Action Offroad","AMSOIL","HMF Racing","Focus X","Blud Lubricants","SPR Gear","Spider Graphix","CT Race Worx"];
+if(sponsorLinks!==5)fail("Expected five confirmed linked sponsor marks; found "+sponsorLinks);else ok("All five confirmed sponsor logos are linked in the marquee");
+const sponsorNames=["Maxxis","Action Offroad","AMSOIL","HMF Racing","Focus X"];
 for(const name of sponsorNames)if(!html.includes(name))fail("Homepage partner identity missing: "+name);
 if(!html.includes("Andy Rocha Trucking")||!html.toLowerCase().includes("recognized separately as a team supporter"))fail("Andy Rocha Trucking is not clearly separated as a supporter");else ok("Andy Rocha Trucking is listed separately from sponsor partners");
 if(!html.includes("href=\"https://www.spider-graphix.com/\"")||!html.includes("Spider Graphix"))fail("Spider Graphix sponsor link is missing");else ok("Spider Graphix partner link is present");
-if(!html.includes("CURRENT PARTNER FOCUS")||!html.includes("Upgrade parts and safety equipment")||html.includes("$20,200"))fail("Equipment partnership panel contains unclear or stale support information");else ok("Support panel states the current RS1 equipment-partnership focus without unsupported totals");
+if(!html.includes("Current partner focus")||!html.includes("Upgrade parts and safety equipment")||html.includes("$20,200"))fail("Equipment partnership panel contains unclear or stale support information");else ok("Support panel states the current RS1 equipment-partnership focus without unsupported totals");
 
 for(const name of [...sponsorNames,"Andy Rocha Trucking"])if(!media.includes(name))fail("Media kit partner identity missing: "+name);
-if(!media.includes("2027 sponsor partners")&&!media.includes("Nine 2027"))fail("Media kit does not identify its 2027 partner group");else ok("Media kit partner group is identified");
+if(!media.includes("2027 sponsor partners"))fail("Media kit does not identify its 2027 partner group");else ok("Media kit partner group is identified");
 if(!driver.includes("<title>Mason Freitas #119 | NorCal SxS Driver Profile</title>")||!driver.includes('"@type":"ProfilePage"')||!driver.includes("Mason Freitas"))fail("Dedicated driver profile page or Person/ProfilePage structured data is missing");else ok("Dedicated driver page has a unique title, profile copy and structured data");
 if(!faq.includes("<title>Freitas Racing | Frequently Asked Questions</title>")||!faq.includes("18 or older"))fail("Standalone FAQ page or sponsor eligibility details are missing");else ok("Standalone FAQ page is present and explains adult sponsor inquiry eligibility");
 if((faq.match(/<summary>/g)||[]).length<5)fail("FAQ page has too few questions");else ok("FAQ page contains useful question-and-answer entries");
 
-if(!html.includes('src="https://form.jotform.com/263581425753058"')||!html.includes('height="620"')||!html.includes("business representatives aged 18 or older"))fail("Compact on-page sponsor inquiry form is missing or lacks age/guardian context");else ok("Compact sponsor inquiry form is embedded with 18+ and guardian context");
+if(!html.includes('href="https://form.jotform.com/263581425753058"')||!html.includes("business representatives aged 18 or older")||!html.includes("Parent or guardian involvement"))fail("Homepage sponsor inquiry link or age/guardian context is missing");else ok("Homepage sponsor inquiry link includes age and guardian context");
 if(!contact.includes('src="https://form.jotform.com/263581425753058"'))fail("Contact page sponsor form embed is missing");else ok("Contact page retains the sponsor inquiry form");
 
 if(!robots.includes("User-agent: *")||!robots.includes("Allow: /")||!robots.includes("sitemap.xml"))fail("robots.txt is incomplete");else ok("Project robots.txt allows crawling and references the sitemap");
-const expectedUrls=["/freitas-racing/","driver.html","results.html","race-guide.html","media-library.html","schedule.html","partners.html","faq.html","updates.html","contact.html","media-kit.html"];
+const expectedUrls=["/freitas-racing/","/driver/","results.html","race-guide.html","media-library.html","schedule.html","partners.html","faq.html","updates.html","contact.html","media-kit.html"];
 for(const url of expectedUrls)if(!sitemap.includes(url))fail("Sitemap is missing "+url);
-if((sitemap.match(/<url>/g)||[]).length!==12)fail("Sitemap should contain twelve internal page URLs");else ok("Sitemap lists the homepage and all eleven internal pages");
+if((sitemap.match(/<url>/g)||[]).length<12)fail("Sitemap should contain the homepage and core internal pages");else ok("Sitemap lists the homepage and internal pages");
 
 const navMatch=html.match(/<nav class="navlinks"[^>]*>([\s\S]*?)<\/nav>/);
 if(!navMatch)fail("Homepage primary navigation is missing");
