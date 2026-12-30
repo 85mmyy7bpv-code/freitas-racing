@@ -147,8 +147,7 @@
 .sponsor-proof-summary span{display:block;margin-top:5px;color:#b7c6d0;font-size:12px;line-height:1.5}
 .sponsor-proof-summary .proof-note{grid-column:1/-1;margin:2px 0 0;color:#91a5b3;font-size:11px}
 @media(max-width:650px){.sponsor-proof-summary{grid-template-columns:1fr;gap:7px}.sponsor-proof-summary>div{padding:8px 12px}}
-</style>
-<style>
+</style><style>
 .homepage-proof-four{grid-template-columns:repeat(4,minmax(0,1fr));margin-top:0}
 .homepage-proof-four .homepage-proof-item{min-width:0}
 @media(max-width:760px){.homepage-proof-four{grid-template-columns:repeat(2,minmax(0,1fr))}}
@@ -194,6 +193,21 @@
 </style>
 <link rel="stylesheet" href="assets/css/taste-refinement.css">
 <link rel="stylesheet" href="assets/css/mobile-motion-refinements.css">
+
+<style id="fr-mobile-single-menu-final">
+/* Final mobile navigation override: one compact header row, one menu button. */
+@media (max-width:800px){
+  html{scroll-padding-top:88px}
+  header .nav{display:grid!important;grid-template-columns:minmax(0,1fr) 44px!important;grid-template-rows:auto!important;align-items:center!important;gap:0 12px!important;min-height:0!important;padding:10px 0!important}
+  header .brand{grid-column:1!important;grid-row:1!important;min-width:0}
+  header .mobile-menu-toggle{display:flex!important;grid-column:2!important;grid-row:1!important}
+  header .nav-cta{display:none!important}
+  header .navlinks{display:none!important;grid-column:1/-1!important;grid-row:2!important;width:100%!important;max-height:min(70vh,520px);overflow-y:auto!important;overflow-x:hidden!important;white-space:normal!important}
+  header .navlinks.is-open{display:flex!important}
+  .mobile-section-index{display:none!important}
+}
+@media(prefers-reduced-motion:reduce){header .mobile-menu-toggle span{transition:none!important}}
+</style>
 </head>
 <body class="js-motion">
 
@@ -297,8 +311,7 @@
   <div class="partner-proof-copy"><span class="kicker">Partner proof / current network</span><h3 id="partner-proof-title">Nine current sponsor partners. One growing program.</h3><p>These are the businesses currently listed as Freitas Racing sponsor partners. Visit the partner directory for official company links.</p><div class="partner-proof-logos" aria-label="Current sponsor partner logos">
     <img src="assets/logos/maxxis.svg" alt="Maxxis" width="210" height="72" loading="lazy" decoding="async"><img src="assets/logos/action-offroad.svg" alt="Action Offroad" width="210" height="72" loading="lazy" decoding="async"><img src="assets/logos/amsoil.svg" alt="AMSOIL" width="210" height="72" loading="lazy" decoding="async"><img src="assets/logos/hmf-racing.svg" alt="HMF Racing" width="210" height="72" loading="lazy" decoding="async"><img src="assets/logos/focus-x.svg" alt="Focus X" width="210" height="72" loading="lazy" decoding="async"><img src="assets/logos/blud-lubricants.svg" alt="Blud Lubricants" width="210" height="72" loading="lazy" decoding="async"><img src="assets/logos/spr-gear.svg" alt="SPR Gear" width="210" height="72" loading="lazy" decoding="async"><img src="assets/logos/spider-graphix.svg" alt="Spider Graphix" width="210" height="72" loading="lazy" decoding="async"><img src="assets/logos/ct-race-worx.svg" alt="CT Race Worx" width="210" height="72" loading="lazy" decoding="async">
   </div><p class="partner-proof-note">Nine sponsor partner listings are live, with direct links to each company's official website. Andy Rocha Trucking is recognized separately as a team supporter.</p></div>
-  <div class="partner-placement" aria-label="Illustrative example of digital sponsor logo recognition">
-    <div class="placement-top"><span>Partner example</span><span>Website recognition</span></div>
+  <div class="partner-placement" aria-label="Illustrative example of digital sponsor logo recognition">    <div class="placement-top"><span>Partner example</span><span>Website recognition</span></div>
     <div class="placement-main"><strong>RACE WEEKEND<br>UPDATE</strong><span>Illustrative digital placement</span></div>
     <div class="placement-logos"><img src="assets/logos/maxxis.svg" alt="Maxxis logo example" width="210" height="72" loading="lazy" decoding="async"><img src="assets/logos/action-offroad.svg" alt="Action Offroad logo example" width="210" height="72" loading="lazy" decoding="async"><img src="assets/logos/amsoil.svg" alt="AMSOIL logo example" width="210" height="72" loading="lazy" decoding="async"></div>
     <small>Mockup only · not a photo of actual vehicle livery or a guaranteed placement.</small>
