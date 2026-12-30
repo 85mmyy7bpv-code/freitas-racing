@@ -44,6 +44,31 @@
     intro.remove();
   }
 
+
+  // Accessible single-button mobile navigation.
+  const menuToggle = document.querySelector('.mobile-menu-toggle');
+  const primaryNavigation = document.getElementById('primary-navigation');
+  if (menuToggle && primaryNavigation) {
+    const setMenuOpen = (open) => {
+      menuToggle.setAttribute('aria-expanded', String(open));
+      menuToggle.setAttribute('aria-label', open ? 'Close navigation menu' : 'Open navigation menu');
+      primaryNavigation.classList.toggle('is-open', open);
+    };
+    menuToggle.addEventListener('click', () => {
+      setMenuOpen(menuToggle.getAttribute('aria-expanded') !== 'true');
+    });
+    primaryNavigation.addEventListener('click', (event) => {
+      if (event.target.closest('a')) setMenuOpen(false);
+    });
+    document.addEventListener('keydown', (event) => {
+      if (event.key === 'Escape' && menuToggle.getAttribute('aria-expanded') === 'true') {
+        setMenuOpen(false);
+        menuToggle.focus();
+      }
+    });
+    window.matchMedia('(min-width: 801px)').addEventListener('change', () => setMenuOpen(false));
+  }
+
   const revealItems = document.querySelectorAll('.section-head,.stats,.driver-portfolio,.story-grid,.digital-feature,.race-hq,.cards,.results,.results-ledger,.program-tracker,.calendar-feature,.announcement-card,.partner-spotlight,.support-dashboard,.application-block,.partner-showcase,.sponsors,.partner-footer,.contact-panel,.media-kit');
   revealItems.forEach((item, index) => {
     item.setAttribute('data-reveal', index % 4 === 1 ? 'left' : index % 4 === 3 ? 'right' : 'up');
