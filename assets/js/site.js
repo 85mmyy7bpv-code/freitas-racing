@@ -9,15 +9,15 @@
     mainContent
   ].filter(Boolean);
 
-  // The intro is a one-shot sequence: it runs once per tab session, then is removed.
+  // The intro is a one-shot sequence: returning visitors skip it, then it is removed.
   let alreadySeen = false;
-  try { alreadySeen = sessionStorage.getItem('fr-logo-intro-seen') === '1'; } catch (_) {}
+  try { alreadySeen = localStorage.getItem('fr-logo-intro-seen') === '1'; } catch (_) {}
 
   if (intro && !reduced && !alreadySeen) {
     let introOpen = true;
     document.body.classList.add('js-intro');
     backgroundRegions.forEach(region => region.setAttribute('inert', ''));
-    try { sessionStorage.setItem('fr-logo-intro-seen', '1'); } catch (_) {}
+    try { localStorage.setItem('fr-logo-intro-seen', '1'); } catch (_) {}
 
     const closeIntro = () => {
       if (!introOpen) return;
@@ -39,7 +39,7 @@
     if (skipButton) skipButton.addEventListener('click', closeIntro, { once: true });
 
     // One finite entrance sequence. It closes once; no interval, recursive timer, or replay loop.
-    window.setTimeout(closeIntro, 3600);
+    window.setTimeout(closeIntro, 2000);
   } else if (intro) {
     intro.remove();
   }

@@ -749,8 +749,8 @@ main>.section:after{
 .contact-links a{transition:color .25s,transform .3s}
 .contact-links a:hover{transform:translateX(4px)}
 [data-reveal]{transition:opacity .9s cubic-bezier(.2,.75,.25,1),transform 1s cubic-bezier(.2,.75,.25,1),filter .9s cubic-bezier(.2,.75,.25,1)}
-[data-reveal]:not(.is-visible){filter:blur(3px)}
-[data-reveal].is-visible{filter:blur(0)}
+[data-reveal]:not(.is-visible){filter:none}
+[data-reveal].is-visible{filter:none}
 @media(prefers-reduced-motion:reduce){
  html{scroll-behavior:auto}
  [data-reveal],[data-reveal].is-visible,.stat,.card,.result,.application-card,.sponsor,.contact-links a{transition:none!important;filter:none!important;transform:none!important}
@@ -839,10 +839,10 @@ main>.section:nth-of-type(even){background:linear-gradient(180deg,#0b0e12 0%,#11
 [data-reveal="up"]{transform:translate3d(0,32px,0)}
 [data-reveal="left"]{transform:translate3d(-26px,0,0)}
 [data-reveal="right"]{transform:translate3d(26px,0,0)}
-[data-reveal]:not(.is-visible){filter:blur(2px)}
-[data-reveal].is-visible{filter:blur(0);transform:translate3d(0,0,0)}
-@keyframes fr-home-copy-in{from{opacity:0;transform:translateY(22px);filter:blur(4px)}to{opacity:1;transform:translateY(0);filter:blur(0)}}
-@keyframes fr-home-art-in{from{opacity:0;transform:translateX(24px) scale(.985);filter:blur(5px)}to{opacity:1;transform:translateX(0) scale(1);filter:blur(0)}}
+[data-reveal]:not(.is-visible){filter:none}
+[data-reveal].is-visible{filter:none;transform:translate3d(0,0,0)}
+@keyframes fr-home-copy-in{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:translateY(0)}}
+@keyframes fr-home-art-in{from{opacity:0;transform:translateX(24px) scale(.985)}to{opacity:1;transform:translateX(0) scale(1);filter:blur(0)}}
 @media(max-width:800px){.sponsors{grid-template-columns:repeat(2,minmax(0,1fr))!important}#partners{padding-top:90px;padding-bottom:90px}.section:after{width:calc(100% - 20px)}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto} [data-reveal],.hero-copy,.hero-art,.sponsor,.stat,.card,.result,.application-card{animation:none!important;transition:none!important;filter:none!important;transform:none!important}}
 
