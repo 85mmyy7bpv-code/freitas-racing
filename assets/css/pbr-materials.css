@@ -169,3 +169,66 @@ body::after {
     transition: none;
   }
 }
+
+
+/* PBR upgrade: preserve the existing palette and component geometry while
+   improving material response, specular definition and surface depth. */
+:root {
+  --fr-pbr-edge: rgba(210, 235, 248, .24);
+  --fr-pbr-reflection: rgba(190, 230, 248, .12);
+  --fr-pbr-shadow: rgba(0, 0, 0, .52);
+}
+
+/* Layered metallic response: broad reflection, tight highlight, deep falloff. */
+.stat, .card, .result, .sponsor, .application-card,
+.partner-snapshot, .race-hq, .driver-portfolio, .program-tracker,
+.results-ledger, .calendar-feature, .contact-panel, .footer-dedication {
+  background-image:
+    linear-gradient(118deg, transparent 8%, rgba(220, 242, 255, .055) 28%, transparent 48%),
+    linear-gradient(180deg, rgba(255,255,255,.035), transparent 26%),
+    linear-gradient(145deg, rgba(23, 39, 54, .97), rgba(5, 11, 18, .99));
+  border-color: var(--fr-pbr-edge);
+  box-shadow:
+    inset 0 1px 0 rgba(255,255,255,.19),
+    inset 0 -1px 0 rgba(0,0,0,.48),
+    0 18px 44px var(--fr-pbr-shadow);
+  background-size: 220% 100%, 100% 100%, 100% 100%;
+  background-position: 100% 0, 0 0, 0 0;
+}
+
+/* A restrained moving reflection makes the existing metal surfaces read less flat. */
+.stat:hover, .card:hover, .result:hover, .sponsor:hover,
+.application-card:hover, .partner-snapshot:hover {
+  background-position: 0 0, 0 0, 0 0;
+  border-color: rgba(66, 217, 255, .48);
+  box-shadow:
+    inset 0 1px 0 rgba(255,255,255,.27),
+    inset 0 -1px 0 rgba(0,0,0,.4),
+    0 0 0 1px rgba(66,217,255,.12),
+    0 22px 52px rgba(0,0,0,.48),
+    0 0 30px rgba(0,207,255,.075);
+}
+
+/* Sharper brushed-metal edge and physically-inspired glass depth. */
+.art-frame, .nav-cta, .btn.primary, .brand-mark {
+  -webkit-backdrop-filter: saturate(1.25);
+  backdrop-filter: saturate(1.25);
+}
+.art-frame {
+  outline: 1px solid rgba(220,245,255,.075);
+  outline-offset: -5px;
+}
+
+/* Improve surface texture without adding heavy image assets or changing colors. */
+.section, .footer-dedication {
+  background-blend-mode: screen, normal;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .stat, .card, .result, .sponsor, .application-card,
+  .partner-snapshot, .race-hq, .driver-portfolio, .program-tracker,
+  .results-ledger, .calendar-feature, .contact-panel, .footer-dedication {
+    background-position: 0 0, 0 0, 0 0 !important;
+    transition: none !important;
+  }
+}
