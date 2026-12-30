@@ -1,0 +1,89 @@
+/* Mobile-native and motion refinements — shared site layer */
+:root{
+  --fr-motion-ease:var(--fr-ease, cubic-bezier(0.23,1,0.32,1));
+}
+html{
+  scroll-padding-top:calc(96px + env(safe-area-inset-top,0px));
+}
+body{
+  padding-bottom:env(safe-area-inset-bottom,0px);
+}
+header{
+  padding-top:env(safe-area-inset-top,0px);
+}
+a,button,[role="button"],.btn,.nav-cta{
+  touch-action:manipulation;
+  -webkit-tap-highlight-color:transparent;
+}
+button,.btn,.nav-cta,[role="button"]{
+  -webkit-user-select:none;
+  user-select:none;
+}
+.btn,.nav-cta,.brand-mark,.card,.result,.application-card,.sponsor,.stat,.story-side,.roadmap article{
+  transition-property:transform,border-color,box-shadow,background-color,color;
+  transition-duration:160ms;
+  transition-timing-function:var(--fr-motion-ease);
+}
+.btn:active,.nav-cta:active,button:active,[role="button"]:active{
+  transform:scale(.97);
+}
+@media(hover:none){
+  .brand:hover .brand-mark,
+  .nav-cta:hover,
+  .availability-link:hover,
+  .btn:hover,
+  .hero-photo:hover .hero-background-image,
+  .card:hover,.result:hover,.application-card:hover,.sponsor:hover,.stat:hover,
+  .story-side:hover,.roadmap article:hover,.machine-photo:hover img,
+  .media-tile:hover img,.text-link:hover,.faq-list summary:hover,
+  .tracker-grid article:hover,.hero-proof a:hover{
+    transform:none;
+    filter:none;
+  }
+  .btn:hover:before{transform:translateX(-120%)}
+}
+@media(hover:hover) and (pointer:fine){
+  .btn:hover,.nav-cta:hover,.card:hover,.result:hover,
+  .application-card:hover,.sponsor:hover,.stat:hover{
+    will-change:transform;
+  }
+}
+@media(pointer:coarse){
+  input,textarea,select{
+    font-size:16px;
+  }
+}
+@media(max-width:800px){
+  .navlinks{
+    -webkit-overflow-scrolling:touch;
+    overscroll-behavior-x:contain;
+  }
+}
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto!important}
+  #fr-intro:before,#fr-intro:after,.fr-intro-hud,.fr-intro-mark,
+  .fr-intro-mark:before,.fr-intro-mark:after,.fr-intro-overline,
+  .fr-intro-name,.fr-intro-sub,.fr-intro-tagline,
+  .fr-intro-footnote,.fr-intro-loading span{
+    animation:none!important;
+    transition:none!important;
+  }
+  .fr-intro-loading span{transform:scaleX(1)}
+  .fr-ticker-track{animation:none!important;transform:none!important}
+}
+
+/* The intro is a one-time brand moment, not a loading screen. */
+#fr-intro{transition:opacity 260ms var(--fr-motion-ease),visibility 260ms}
+#fr-intro:before{animation:fr-intro-grid 900ms var(--fr-motion-ease) both}
+#fr-intro:after{animation:fr-sweep 650ms 100ms ease-out both}
+.fr-intro-hud{animation:fr-hud-in 420ms 80ms ease-out both}
+.fr-intro-mark{animation:fr-mark-in 620ms 100ms var(--fr-motion-ease) both}
+.fr-intro-mark:before{animation:fr-mark-frame 500ms 220ms ease-out both}
+.fr-intro-mark:after{animation:fr-mark-frame 560ms 260ms ease-out both}
+.fr-intro-overline{animation:fr-word-in 420ms 80ms ease-out both}
+.fr-intro-name{animation:fr-word-in 480ms 160ms ease-out both}
+.fr-intro-sub{animation:fr-word-in 480ms 220ms ease-out both}
+.fr-intro-tagline{animation:fr-word-in 480ms 280ms ease-out both}
+.fr-intro-footnote{animation:fr-word-in 480ms 340ms ease-out both}
+.fr-intro-loading span{animation:fr-intro-load 2.35s 80ms cubic-bezier(.23,1,.32,1) forwards}
+#fr-intro.is-done{transition:opacity 260ms ease-out,visibility 260ms}
