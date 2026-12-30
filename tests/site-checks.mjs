@@ -49,7 +49,7 @@ if(sponsorLinks!==5)fail("Expected five confirmed linked sponsor marks; found "+
 const sponsorNames=["Maxxis","Action Offroad","AMSOIL","HMF Racing","Focus X"];
 for(const name of sponsorNames)if(!html.includes(name))fail("Homepage partner identity missing: "+name);
 if(!html.includes("Andy Rocha Trucking")||!html.toLowerCase().includes("recognized separately as a team supporter"))fail("Andy Rocha Trucking is not clearly separated as a supporter");else ok("Andy Rocha Trucking is listed separately from sponsor partners");
-if(!html.includes("href=\"https://www.spider-graphix.com/\"")||!html.includes("Spider Graphix"))fail("Spider Graphix sponsor link is missing");else ok("Spider Graphix partner link is present");
+if(html.includes("Blud Lubricants")||html.includes("SPR Gear")||html.includes("Spider Graphix")||html.includes("CT Race Worx"))fail("Unconfirmed sponsor companies remain on the homepage");else ok("Homepage partner names match the confirmed roster");
 if(!html.includes("Current partner focus")||!html.includes("Upgrade parts and safety equipment")||html.includes("$20,200"))fail("Equipment partnership panel contains unclear or stale support information");else ok("Support panel states the current RS1 equipment-partnership focus without unsupported totals");
 
 for(const name of [...sponsorNames,"Andy Rocha Trucking"])if(!media.includes(name))fail("Media kit partner identity missing: "+name);
