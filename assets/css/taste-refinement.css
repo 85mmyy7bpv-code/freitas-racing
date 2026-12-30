@@ -216,3 +216,30 @@
 @media(prefers-reduced-motion:reduce){
   .hero,.hero-copy,.hero-art,.homepage-proof-item{animation:none!important;transition:none!important}
 }
+/* Readability pass: micro-labels stop being 8px tracked all-caps */
+.kicker{
+  font-size:12px;
+  font-weight:600;
+  letter-spacing:.01em;
+  text-transform:none;
+}
+.eyebrow{
+  font-size:12px;
+  font-weight:600;
+  letter-spacing:.02em;
+  text-transform:none;
+}
+.visual-data small{
+  font-size:10px;
+  font-weight:600;
+  letter-spacing:.06em;
+}
+@media(min-width:901px){
+  .homepage-proof{grid-template-columns:1.15fr 1fr 1fr 1.1fr}
+}
+.text-link{
+  font-size:13px;
+  font-weight:600;
+  letter-spacing:.01em;
+  text-transform:none;
+}
