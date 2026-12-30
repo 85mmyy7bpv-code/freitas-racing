@@ -39,7 +39,7 @@
     if (skipButton) skipButton.addEventListener('click', closeIntro, { once: true });
 
     // One finite entrance sequence. It closes once; no interval, recursive timer, or replay loop.
-    window.setTimeout(closeIntro, 15000);
+    window.setTimeout(closeIntro, 3600);
   } else if (intro) {
     intro.remove();
   }
