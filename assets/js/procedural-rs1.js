@@ -29,8 +29,10 @@ if (root) {
   renderer.toneMappingExposure = 1.15;
   renderer.shadowMap.enabled = true;
   renderer.shadowMap.type = THREE.PCFSoftShadowMap;
-  const environment = new THREE.RoomEnvironment();
-  const environmentMap = new THREE.PMREMGenerator(renderer).fromScene(environment, 0.04).texture;
+  const environment = new RoomEnvironment();
+  const pmremGenerator = new THREE.PMREMGenerator(renderer);
+  const environmentMap = pmremGenerator.fromScene(environment, 0.04).texture;
+  pmremGenerator.dispose();
   scene.environment = environmentMap;
   scene.environmentIntensity = 1.15;
   environment.dispose();
