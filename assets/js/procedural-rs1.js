@@ -1,5 +1,6 @@
 import * as THREE from "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js";
 import { OrbitControls } from "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/controls/OrbitControls.js";
+import { RoomEnvironment } from "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/environments/RoomEnvironment.js";
 
 const root = document.querySelector("[data-rs1-viewer]");
 if (root) {
@@ -26,6 +27,13 @@ if (root) {
   renderer.outputColorSpace = THREE.SRGBColorSpace;
   renderer.toneMapping = THREE.ACESFilmicToneMapping;
   renderer.toneMappingExposure = 1.15;
+  renderer.shadowMap.enabled = true;
+  renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+  const environment = new THREE.RoomEnvironment();
+  const environmentMap = new THREE.PMREMGenerator(renderer).fromScene(environment, 0.04).texture;
+  scene.environment = environmentMap;
+  scene.environmentIntensity = 1.15;
+  environment.dispose();
 
   scene.add(new THREE.HemisphereLight(0xcdeeff, 0x18202a, 2.0));
   const key = new THREE.DirectionalLight(0xffffff, 3.2);
@@ -40,9 +48,9 @@ if (root) {
 
   const vehicle = new THREE.Group();
   scene.add(vehicle);
-  const paint = new THREE.MeshPhysicalMaterial({ color: "#090d12", metalness: 0.78, roughness: 0.2, clearcoat: 1, clearcoatRoughness: 0.12 });
-  const accent = new THREE.MeshStandardMaterial({ color: "#b7e52b", metalness: 0.55, roughness: 0.28 });
-  const frameMat = new THREE.MeshStandardMaterial({ color: "#e8edf0", metalness: 0.82, roughness: 0.24 });
+  const paint = new THREE.MeshPhysicalMaterial({ color: "#090d12", metalness: 0.82, roughness: 0.19, clearcoat: 1, clearcoatRoughness: 0.1, envMapIntensity: 1.35 });
+  const accent = new THREE.MeshStandardMaterial({ color: "#b7e52b", metalness: 0.62, roughness: 0.24, envMapIntensity: 1.1 });
+  const frameMat = new THREE.MeshStandardMaterial({ color: "#e8edf0", metalness: 0.88, roughness: 0.2, envMapIntensity: 1.2 });
   const darkMetal = new THREE.MeshStandardMaterial({ color: "#303a43", metalness: 0.82, roughness: 0.3 });
   const rubber = new THREE.MeshStandardMaterial({ color: "#111316", roughness: 0.92 });
   const glass = new THREE.MeshPhysicalMaterial({ color: "#152b39", metalness: 0.45, roughness: 0.12, transparent: true, opacity: 0.52, clearcoat: 1 });
